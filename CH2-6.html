@@ -25,19 +25,19 @@
 <link rel="canonical" href="https://skypai0326.github.io/course-line-stickers/CH2-6.html">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--c-bg:#f5f3ee;--c-surface:#edeae3;--c-card:#ffffff;--c-border:#d8d4cb;--c-border-soft:#e8e4da;--c-text:#2c2b28;--c-muted:#7a766d;--c-faint:#bcb8ae;--c-main:#b5703a;--radius:4px;--radius-sm:3px;--content-w:780px}
+:root{--c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;--c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-main:#1e736b;--radius:4px;--radius-sm:3px;--content-w:780px}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-text);line-height:1.8;word-break:break-word;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--c-text);color:#fff;padding:10px 16px;border-radius:0 0 var(--radius) 0;font-size:.85rem;text-decoration:none}
 .skip-link:focus{left:0}
 a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(245,243,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
+.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(247,250,252,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
 .logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
 .topbar-divider{width:1px;height:18px;background:var(--c-border)}
 .topbar-sub{font-size:.8rem;color:var(--c-muted)}
 .spacer{flex:1}
-.topbar-tag{font-size:.72rem;color:var(--c-main);border:1px solid rgba(181,112,58,.3);background:transparent;padding:3px 12px;border-radius:99px;font-weight:500;letter-spacing:.06em}
+.topbar-tag{font-size:.72rem;color:var(--c-main);border:1px solid rgba(30,115,107,.3);background:transparent;padding:3px 12px;border-radius:99px;font-weight:500;letter-spacing:.06em}
 .progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
 .progress-fill{height:100%;background:var(--c-text);opacity:.75;width:0%;transition:width .1s}
 .page-hero{max-width:var(--content-w);margin:0 auto;padding:64px 48px 48px}
@@ -97,11 +97,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .scenario-task{font-size:.88rem;font-weight:500;color:var(--c-text);line-height:1.7;padding-right:16px}
 .scenario-pick{font-size:.88rem;color:var(--c-text);line-height:1.75}
 /* 代碼塊 */
-.code-block{background:#2c2b28;color:#e8e4dc;border-radius:var(--radius);padding:20px 24px;font-size:.82rem;line-height:1.8;margin:16px 0;overflow-x:auto;white-space:pre;font-family:'Courier New',monospace;position:relative}
+.code-block{background:#344552;color:#eef3f9;border-radius:var(--radius);padding:20px 24px;font-size:.82rem;line-height:1.8;margin:16px 0;overflow-x:auto;white-space:pre;font-family:'Courier New',monospace;position:relative}
 .code-block-wrapper{position:relative;margin:16px 0;padding-right:72px;}
-.copy-btn{position:absolute;top:10px;right:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#e8e4dc;font-size:.72rem;padding:4px 12px;border-radius:var(--radius-sm);cursor:pointer;letter-spacing:.04em;font-family:'Noto Sans TC',sans-serif;transition:background .2s}
+.copy-btn{position:absolute;top:10px;right:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#eef3f9;font-size:.72rem;padding:4px 12px;border-radius:var(--radius-sm);cursor:pointer;letter-spacing:.04em;font-family:'Noto Sans TC',sans-serif;transition:background .2s}
 .copy-btn:hover{background:rgba(255,255,255,.22)}
-.copy-btn.copied{background:rgba(90,122,90,.5);border-color:rgba(90,122,90,.6)}
+.copy-btn.copied{background:rgba(30,115,107,.5);border-color:rgba(30,115,107,.6)}
 /* 自查表格 */
 .verify-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:16px 0}
 .verify-table th{background:var(--c-surface);border:1px solid var(--c-border);padding:8px 12px;text-align:center;font-weight:500;font-family:'Shippori Mincho',serif;color:var(--c-text)}
@@ -123,7 +123,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .quiz-q{font-size:.92rem;font-weight:700;color:var(--c-text);padding:16px 20px;background:var(--c-surface);line-height:1.7}
 .quiz-opts{padding:12px 20px;display:flex;flex-direction:column;gap:8px;background:var(--c-card)}
 .quiz-opt{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);cursor:pointer;font-size:.88rem;color:var(--c-text);transition:border-color .15s,background .15s}
-.quiz-opt:hover{border-color:var(--c-main);background:rgba(181,112,58,.04)}
+.quiz-opt:hover{border-color:var(--c-main);background:rgba(30,115,107,.04)}
 .quiz-opt input[type="radio"]{margin:0;accent-color:var(--c-main)}
 .quiz-opt input[type="radio"]:checked + span{color:var(--c-main);font-weight:500}
 .quiz-ans{border-top:1px solid var(--c-border-soft)}
@@ -135,7 +135,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 blockquote.aside-tip{border-left:2px solid var(--c-text);padding:12px 20px;margin:16px 0;background:var(--c-surface);border-radius:0 var(--radius) var(--radius) 0;font-size:.88rem;color:var(--c-text);line-height:1.85}
 blockquote.aside-tip strong{color:var(--c-text)}
 /* 錨點標籤 */
-.anchor-label{font-size:.72rem;color:var(--c-main);border:1px solid rgba(181,112,58,.3);border-radius:99px;padding:2px 10px;letter-spacing:.06em;font-weight:500;display:inline-block;margin-bottom:12px}
+.anchor-label{font-size:.72rem;color:var(--c-main);border:1px solid rgba(30,115,107,.3);border-radius:99px;padding:2px 10px;letter-spacing:.06em;font-weight:500;display:inline-block;margin-bottom:12px}
 /* fill-form 互動填寫組件 */
 .fill-form{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:24px;margin:24px 0}
 .fill-form-title{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;color:var(--c-text);margin-bottom:6px}
@@ -149,14 +149,14 @@ textarea.fill-form-input{min-height:60px}
 .fill-form-build{margin-top:6px;background:var(--c-text);color:#fff;border:0;border-radius:var(--radius);padding:10px 20px;font-size:.85rem;font-family:'Noto Sans TC',sans-serif;cursor:pointer;letter-spacing:.04em;font-weight:500}
 .fill-form-build:hover{opacity:.85}
 .fill-form-build.done{background:var(--c-main)}
-.fill-form-preview{margin-top:16px;background:#2c2b28;color:#e8e4dc;font-family:'Courier New',monospace;font-size:.82rem;line-height:1.75;padding:16px;border-radius:var(--radius);white-space:pre-wrap;word-break:break-word;min-height:40px}
-.fill-form-preview:empty::before{content:"按下方按鈕後，組合好的 Prompt 會出現在這裡，並自動複製到剪貼簿";color:#7a766d;font-style:italic}
+.fill-form-preview{margin-top:16px;background:#344552;color:#eef3f9;font-family:'Courier New',monospace;font-size:.82rem;line-height:1.75;padding:16px;border-radius:var(--radius);white-space:pre-wrap;word-break:break-word;min-height:40px}
+.fill-form-preview:empty::before{content:"按下方按鈕後，組合好的 Prompt 會出現在這裡，並自動複製到剪貼簿";color:#586c80;font-style:italic}
 .print-btn{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--c-muted);background:transparent;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:5px 12px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;letter-spacing:.04em}
 .print-btn:hover{color:var(--c-text);border-color:var(--c-text)}
 /* handout 課堂紙本素材組件 */
 .handout-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:24px 28px;margin:20px 0}
 .handout-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--c-border-soft)}
-.handout-tag{display:inline-block;font-size:.7rem;color:var(--c-main);border:1px solid rgba(181,112,58,.3);border-radius:99px;padding:2px 10px;letter-spacing:.06em;font-weight:500;margin-bottom:8px}
+.handout-tag{display:inline-block;font-size:.7rem;color:var(--c-main);border:1px solid rgba(30,115,107,.3);border-radius:99px;padding:2px 10px;letter-spacing:.06em;font-weight:500;margin-bottom:8px}
 .handout-title{font-family:'Shippori Mincho',serif;font-size:1.2rem;font-weight:700;color:var(--c-text);line-height:1.4;margin:0}
 .handout-print{flex-shrink:0;background:var(--c-text);color:#fff;border:0;border-radius:var(--radius-sm);padding:6px 14px;font-size:.8rem;cursor:pointer;font-family:'Noto Sans TC',sans-serif;letter-spacing:.04em;font-weight:500}
 .handout-print:hover{background:var(--c-main)}
@@ -178,8 +178,8 @@ textarea.fill-form-input{min-height:60px}
 .handout-note{font-size:.8rem;color:var(--c-muted);line-height:1.7;margin-top:12px;padding-top:10px;border-top:1px dashed var(--c-border-soft)}
 .handout-footer{font-size:.75rem;color:var(--c-faint);margin-top:14px;letter-spacing:.04em;text-align:right}
 .nav-footer{max-width:var(--content-w);margin:0 auto;padding:32px 48px 64px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--c-main);text-decoration:none;padding:10px 20px;border:1px solid rgba(181,112,58,.3);border-radius:var(--radius);transition:background .2s,border-color .2s}
-.nav-btn:hover{background:rgba(181,112,58,.07);border-color:var(--c-main)}
+.nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--c-main);text-decoration:none;padding:10px 20px;border:1px solid rgba(30,115,107,.3);border-radius:var(--radius);transition:background .2s,border-color .2s}
+.nav-btn:hover{background:rgba(30,115,107,.07);border-color:var(--c-main)}
 .nav-btn.primary{background:var(--c-main);color:#fff;border-color:var(--c-main)}
 .nav-btn.primary:hover{filter:brightness(.92)}
 .footer{border-top:1px solid var(--c-border);padding:24px 48px;display:flex;align-items:center;gap:16px}
@@ -202,7 +202,7 @@ tr:nth-child(even) td{background:var(--c-surface)}
   .page-hero,.lesson-section{padding:16px 0!important;max-width:none!important;margin:0 auto}
   .lesson-title,.section-heading,.lesson-tagline,.outcomes{page-break-after:avoid}
   .tool-card,.scenario-grid,.scenario-row,.callout,.quiz-item,.fill-form,.step-block,pre,.code-block,.handout-card{page-break-inside:avoid}
-  .code-block,pre,.fill-form-preview{background:#f2f0ea!important;color:#1a1a1a!important;border:1px solid #d0ccc2!important}
+  .code-block,pre,.fill-form-preview{background:#eef3f9!important;color:#1a1a1a!important;border:1px solid #dee7ef!important}
   .fill-form-input{border:1px solid #999!important;min-height:32px;background:#fff!important}
   .fill-form-preview:empty::before{content:""}
 }
@@ -211,15 +211,15 @@ tr:nth-child(even) td{background:var(--c-surface)}
 </head>
 <body>
 <style id="_gs">
-#_gate{position:fixed;inset:0;z-index:9999;background:#f5f3ee;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
-#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fff;border:1px solid #d8d4cb;border-radius:6px;text-align:center}
-#_gate-title{font-family:'Noto Serif TC',serif;font-size:1.35rem;font-weight:700;color:#2c2b28;margin-bottom:8px}
-#_gate-sub{font-size:.8rem;color:#8c8880;margin-bottom:28px;line-height:1.7}
-#_gate-input{width:100%;padding:10px 14px;border:1px solid #d8d4cb;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f5f3ee;color:#2c2b28;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
-#_gate-input:focus{border-color:#6b7fa3;background:#fff}
-#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#6b7fa3;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
-#_gate-btn:hover{background:#5c6f91}
-#_gate-err{font-size:.76rem;color:#b5703a;margin-top:10px;min-height:16px}
+#_gate{position:fixed;inset:0;z-index:9999;background:#f7fafc;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fcfdfe;border:1px solid #dee7ef;border-radius:6px;text-align:center}
+#_gate-title{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:#344552;margin-bottom:8px}
+#_gate-sub{font-size:.8rem;color:#586c80;margin-bottom:28px;line-height:1.7}
+#_gate-input{width:100%;padding:10px 14px;border:1px solid #dee7ef;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f7fafc;color:#344552;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus{border-color:#1e736b;background:#fcfdfe}
+#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#1e736b;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:#155953}
+#_gate-err{font-size:.76rem;color:#9a463d;margin-top:10px;min-height:16px}
 </style>
 <div id="_gate">
   <div id="_gate-box">
@@ -891,7 +891,7 @@ tr:nth-child(even) td{background:var(--c-surface)}
         </tbody>
       </table>
       <div class="handout-divider">水母 + 小水母群 · 標準完整 Prompt</div>
-      <div style="background:#2c2b28;color:#e8e4dc;font-family:'Courier New',monospace;font-size:.8rem;line-height:1.8;padding:14px 18px;border-radius:var(--radius);margin:8px 0">保持這隻角色（粉紅水母，同第 1 張），現在加一群新角色：3 隻小水母，每隻是粉紅水母的 1/3 大、淺粉色透明傘、2–3 條短觸鬚。場景：大水母在畫面中央，3 隻小水母圍繞在旁邊（左、右、下各一隻）。重要比例：大水母的傘比每隻小水母的整個身體還大；小水母的傘頂大約只到大水母的觸鬚中段位置。所有水母都看著鏡頭微笑，半透明水彩風、柔和邊緣、粉色系。背景純白。</div>
+      <div style="background:#344552;color:#eef3f9;font-family:'Courier New',monospace;font-size:.8rem;line-height:1.8;padding:14px 18px;border-radius:var(--radius);margin:8px 0">保持這隻角色（粉紅水母，同第 1 張），現在加一群新角色：3 隻小水母，每隻是粉紅水母的 1/3 大、淺粉色透明傘、2–3 條短觸鬚。場景：大水母在畫面中央，3 隻小水母圍繞在旁邊（左、右、下各一隻）。重要比例：大水母的傘比每隻小水母的整個身體還大；小水母的傘頂大約只到大水母的觸鬚中段位置。所有水母都看著鏡頭微笑，半透明水彩風、柔和邊緣、粉色系。背景純白。</div>
       <div class="handout-note">一般角色版：把「大水母的傘 / 小水母身體 / 觸鬚位置」替換成「角色 A 的某部位 / 角色 B 的某部位」。例：橘貓 + 倉鼠的雙錨點是「橘貓的頭比倉鼠整個身體大；倉鼠頭頂到橘貓肚子位置」。</div>
       <div class="handout-footer">line-stickers CH 2.6 · 弄一下工作室 · 2026-Q2</div>
     </div>
@@ -932,7 +932,7 @@ tr:nth-child(even) td{background:var(--c-surface)}
         </li>
       </ul>
       <div class="handout-divider">補張 prompt 句型（漸變方向跑掉時）</div>
-      <div style="background:#2c2b28;color:#e8e4dc;font-family:'Courier New',monospace;font-size:.8rem;line-height:1.8;padding:14px 18px;border-radius:var(--radius);margin:8px 0">上一張背影的漸變方向反了，應該是頂端淺粉、傘緣深粉，請參考第 1 張的漸變方向重畫一次背影。觸鬚還是 4–6 條、傘還是半圓貝殼狀。</div>
+      <div style="background:#344552;color:#eef3f9;font-family:'Courier New',monospace;font-size:.8rem;line-height:1.8;padding:14px 18px;border-radius:var(--radius);margin:8px 0">上一張背影的漸變方向反了，應該是頂端淺粉、傘緣深粉，請參考第 1 張的漸變方向重畫一次背影。觸鬚還是 4–6 條、傘還是半圓貝殼狀。</div>
       <div class="handout-note">一般角色版：把「漸變方向 / 觸鬚數量 / 傘形」替換成你角色的「紋路 / 配件 / 尾巴」三組錨點。例：橘貓後面視角 = 「虎斑紋分布（淺橘 + 深橘）/ 白領巾尾端 / 橘色虎斑尾巴向上翹」。</div>
       <div class="handout-footer">line-stickers CH 2.6 · 弄一下工作室 · 2026-Q2</div>
     </div>
