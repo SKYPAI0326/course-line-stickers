@@ -742,7 +742,9 @@ figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:var(--
 <div class="vocab-term">形變範圍</div>
 <div class="vocab-def">跳起來類動作身體會壓縮 / 拉長，這類「動作必要的形變」標為允許範圍。但配色 / 視角 / 同隻這 3 條無論姿勢怎麼變都不能跑。</div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>★</p></section><section data-kind="重點"><p><strong>當堂硬目標</strong>：完成 1 組眨眼 5 幀並過 5 條判準（合規 LINE 最少 5 幀的最小可上架單位）。揮手 4 frame / 跳起來 5 frame 為進階挑戰，prompt 模板帶回家課後練習。</p></section></section><p data-kind="眉標">(02)</p><h2>眨眼 5 幀 Prompt 模板（當堂硬目標）</h2><p data-kind="導言">示範起點</p><p data-kind="導言">今天的 Gemini 對話不從零開始——延續 CH1-3 那個「橘貓 8 張表情」的對話。那個對話裡 AI 對橘貓的 context 已很穩，比重開新對話省至少 50% 額度。CH1-3 用 ChatGPT 或對話已關掉？看下方備援 SOP。</p><section data-kind="步驟" data-label="1"><h3>產 f01（睜眼 · 起點關鍵幀）</h3><p>產出後<strong>立刻 5 條判準自查</strong>，5 條過了再繼續 f03，沒過就補張重產 f01。</p><pre data-kind="複製">延續上面對話的橘貓上班族（同隻角色、同風格、同比例、同視角、同色域）。
+</div></figure><section data-kind="重點"><p>★
+<strong>當堂硬目標</strong>：完成 1 組眨眼 5 幀並過 5 條判準（合規 LINE 最少 5 幀的最小可上架單位）。揮手 4 frame / 跳起來 5 frame 為進階挑戰，prompt 模板帶回家課後練習。
+</p></section><p data-kind="眉標">(02)</p><h2>眨眼 5 幀 Prompt 模板（當堂硬目標）</h2><p data-kind="導言">示範起點</p><p data-kind="導言">今天的 Gemini 對話不從零開始——延續 CH1-3 那個「橘貓 8 張表情」的對話。那個對話裡 AI 對橘貓的 context 已很穩，比重開新對話省至少 50% 額度。CH1-3 用 ChatGPT 或對話已關掉？看下方備援 SOP。</p><section data-kind="步驟" data-label="1"><h3>產 f01（睜眼 · 起點關鍵幀）</h3><p>產出後<strong>立刻 5 條判準自查</strong>，5 條過了再繼續 f03，沒過就補張重產 f01。</p><pre data-kind="複製">延續上面對話的橘貓上班族（同隻角色、同風格、同比例、同視角、同色域）。
 這次請畫眨眼動畫的 f01：橘貓站立正面，眼睛完整睜開（圓睜的圓眼），
 表情中性，嘴巴微閉。背景純白。
 
@@ -946,7 +948,58 @@ figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:var(--
 <td>可能是判準放太鬆。把 f01 和 f05 並排，5 條重對一遍。5 張全 1 次過很少見，正常會補 1–2 張。</td>
 </tr>
 </tbody>
-</table><p data-kind="眉標">(06)</p><h2>3 個常見錯誤</h2><section data-kind="重點"><section data-kind="重點"><section data-kind="重點"><p>錯誤 1</p></section><section data-kind="重點"><p>中間幀畫太多（80% 當 50%）——把「補張中間幀」誤解成「再產一張新關鍵幀」</p></section></section><section data-kind="重點"><section data-kind="重點"><section data-kind="重點"><p>現象</p></section><section data-kind="重點"><p>f02 prompt 寫「眼睛半閉，介於 f01 和 f03 之間」，AI 給的是 80% 閉合幾乎是 f03 副本。5 張並排：0% → 80% → 100% → 80% → 0%，沒有平滑眨眼感。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>原因</p></section><section data-kind="重點"><p>AI 收到「半閉」這種模糊詞，偏向「更明顯的動作」（接近全閉）。學員沒寫死「眼皮蓋 50%、瞳孔露出下半」這種量化 + 視覺驗證點。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>解法</p></section><section data-kind="重點"><p>補張 prompt 必寫量化：「眼皮從上往下蓋正好 50%，黑色瞳孔露出下半。不要畫『幾乎全閉』」。產完後並排 f01/f02/f03，確認 0% → 50% → 100% 平滑過渡。</p></section></section></section></section><section data-kind="重點"><section data-kind="重點"><section data-kind="重點"><p>錯誤 2</p></section><section data-kind="重點"><p>眨眼中途重開新對話，f01–f03 變成 f04–f05 的不同角色</p></section></section><section data-kind="重點"><section data-kind="重點"><section data-kind="重點"><p>現象</p></section><section data-kind="重點"><p>產完 f01 + f03 覺得順利，關掉對話去喝水，回來開新對話接續產 f02 / f04。中間幀看起來不錯，但跟 f01 / f03 並排發現領巾位置變了、橘色偏紅了 5%、線條變細了。5 張是「2 隻橘貓交替眨眼」。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>原因</p></section><section data-kind="重點"><p>文字描述對「視覺一致」的力道遠不如「看過前面那張圖」。每開新對話，AI 都在角色描述空間重新找一個解，每次略不同——5 張就漂移到不同方向。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>解法</p></section><section data-kind="重點"><p>整個 Part 2 上半場（CH2-1 → CH2-2 → CH2-3）就用一個對話。對話不小心關掉：到 Gemini 左側對話歷史找回原對話，繼續續寫。找不回：開新對話，<strong>第一件事</strong>上傳 CH1-3 的 8 張表情圖當參考，再接續。<br/>口訣：「同隻角色 = 同個對話」。</p></section></section></section></section><section data-kind="重點"><section data-kind="重點"><section data-kind="重點"><p>錯誤 3</p></section><section data-kind="重點"><p>眨眼 5 幀連發不檢查，f02 跑掉繼續產 f03–f05，全錯</p></section></section><section data-kind="重點"><section data-kind="重點"><section data-kind="重點"><p>現象</p></section><section data-kind="重點"><p>5 個 prompt 連發，等 5 張全部產完才開始檢查。發現 f02 耳朵變尖，但 f03–f05 都已受到「尖耳朵 f02」的 context 污染，全錯。要救就要從 f02 重產。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>原因</p></section><section data-kind="重點"><p>Gemini 同對話的 context 是累積的——前面所有圖都被 AI 當作「這隻角色該長什麼樣」的參考。中間有一幀跑掉沒及時修，後面延續錯誤，一錯到底。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>解法</p></section><section data-kind="重點"><p>每幀產出後立刻 5 條判準自查 + 並排上一幀放大看臉部（耳朵、五官、領巾打結處）。發現跑掉立刻補張，不等全部產完才修。<br/>口訣：「動畫的判準是不可累積」。</p></section></section></section></section><p data-kind="眉標">(07)</p><h2>自查表 + 檢核題</h2><h3>眨眼 5 幀自查表（當堂硬目標 · 必填）</h3><table>
+</table><p data-kind="眉標">(06)</p><h2>3 個常見錯誤</h2><section data-kind="重點"><p>錯誤 1
+中間幀畫太多（80% 當 50%）——把「補張中間幀」誤解成「再產一張新關鍵幀」
+
+
+
+現象
+f02 prompt 寫「眼睛半閉，介於 f01 和 f03 之間」，AI 給的是 80% 閉合幾乎是 f03 副本。5 張並排：0% → 80% → 100% → 80% → 0%，沒有平滑眨眼感。
+
+
+原因
+AI 收到「半閉」這種模糊詞，偏向「更明顯的動作」（接近全閉）。學員沒寫死「眼皮蓋 50%、瞳孔露出下半」這種量化 + 視覺驗證點。
+
+
+解法
+補張 prompt 必寫量化：「眼皮從上往下蓋正好 50%，黑色瞳孔露出下半。不要畫『幾乎全閉』」。產完後並排 f01/f02/f03，確認 0% → 50% → 100% 平滑過渡。
+
+
+</p></section><section data-kind="重點"><p>錯誤 2
+眨眼中途重開新對話，f01–f03 變成 f04–f05 的不同角色
+
+
+
+現象
+產完 f01 + f03 覺得順利，關掉對話去喝水，回來開新對話接續產 f02 / f04。中間幀看起來不錯，但跟 f01 / f03 並排發現領巾位置變了、橘色偏紅了 5%、線條變細了。5 張是「2 隻橘貓交替眨眼」。
+
+
+原因
+文字描述對「視覺一致」的力道遠不如「看過前面那張圖」。每開新對話，AI 都在角色描述空間重新找一個解，每次略不同——5 張就漂移到不同方向。
+
+
+解法
+整個 Part 2 上半場（CH2-1 → CH2-2 → CH2-3）就用一個對話。對話不小心關掉：到 Gemini 左側對話歷史找回原對話，繼續續寫。找不回：開新對話，<strong>第一件事</strong>上傳 CH1-3 的 8 張表情圖當參考，再接續。<br/>口訣：「同隻角色 = 同個對話」。
+
+
+</p></section><section data-kind="重點"><p>錯誤 3
+眨眼 5 幀連發不檢查，f02 跑掉繼續產 f03–f05，全錯
+
+
+
+現象
+5 個 prompt 連發，等 5 張全部產完才開始檢查。發現 f02 耳朵變尖，但 f03–f05 都已受到「尖耳朵 f02」的 context 污染，全錯。要救就要從 f02 重產。
+
+
+原因
+Gemini 同對話的 context 是累積的——前面所有圖都被 AI 當作「這隻角色該長什麼樣」的參考。中間有一幀跑掉沒及時修，後面延續錯誤，一錯到底。
+
+
+解法
+每幀產出後立刻 5 條判準自查 + 並排上一幀放大看臉部（耳朵、五官、領巾打結處）。發現跑掉立刻補張，不等全部產完才修。<br/>口訣：「動畫的判準是不可累積」。
+
+
+</p></section><p data-kind="眉標">(07)</p><h2>自查表 + 檢核題</h2><h3>眨眼 5 幀自查表（當堂硬目標 · 必填）</h3><table>
 <thead>
 <tr>
 <th>幀</th>

@@ -654,7 +654,9 @@ figure[data-kind="示意"] .scenario-bd p:last-child,figure[data-kind="互動"] 
 <div class="outcome-item">能用 APNG Assembler 設定每幀 delay（120ms）+ loop count（4次）+ Maximum 壓縮，輸出合格 APNG</div>
 <div class="outcome-item">能用 EZGIF 預覽播放效果，判斷節奏 / 閃爍 / 循環是否正常，需要修改時知道回哪個工具</div>
 <div class="outcome-item">能照「壓縮 SOP 4 招」（全程維持 5 幀）把超標 APNG 壓到 ≤300KB</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>你手上有 5 張眨眼幀——現在要讓它動起來</h2><p data-kind="導言">從 CH2-2 帶來的</p><p data-kind="導言">你從 CH2-2 產出了 5 張橘貓眨眼關鍵幀，命名是 <code>orangecat_anim_blink_f01.png</code> 到 <code>orangecat_anim_blink_f05.png</code>。f01 眼睛全開、f02 瞇一半往下、f03 閉起來、f04 瞇一半往上、f05 全開（作為循環收尾）。5 張並排看起來完美，但 LINE 後台不收 5 張分開的 PNG——它要的是一個 <strong>.apng 副檔名的單一檔案</strong>，會自己循環播放。</p><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p><strong>CH2-2 沒做完 5 張？前 5 分鐘先補幀。壓縮 SOP 跟你直覺可能不一樣——全程不刪幀。</strong><br/>如果你只產了 2–3 張，回 CH2-2 補缺的幀，命名統一改成 <code>orangecat_anim_blink_f01.png</code> → <code>_f05.png</code>。<strong>LINE 動態貼圖規格鎖死最少 5 幀，少於 5 幀上架會被退件。</strong><br/>壓縮時你可能會想「砍幾幀啊」——但 LINE 規格鎖死，<strong>砍到 4 幀以下直接被退件</strong>。本節壓縮 4 招全程不刪幀，靠降尺寸 / 減色 / 縮動作幅度 / 拉長 delay 來省空間。</p></section></section><p>這 90 分鐘要解決三個問題：</p><ol>
+</div></figure><p data-kind="眉標">(01)</p><h2>你手上有 5 張眨眼幀——現在要讓它動起來</h2><p data-kind="導言">從 CH2-2 帶來的</p><p data-kind="導言">你從 CH2-2 產出了 5 張橘貓眨眼關鍵幀，命名是 <code>orangecat_anim_blink_f01.png</code> 到 <code>orangecat_anim_blink_f05.png</code>。f01 眼睛全開、f02 瞇一半往下、f03 閉起來、f04 瞇一半往上、f05 全開（作為循環收尾）。5 張並排看起來完美，但 LINE 後台不收 5 張分開的 PNG——它要的是一個 <strong>.apng 副檔名的單一檔案</strong>，會自己循環播放。</p><section data-kind="重點"><p>⚠
+<strong>CH2-2 沒做完 5 張？前 5 分鐘先補幀。壓縮 SOP 跟你直覺可能不一樣——全程不刪幀。</strong><br/>如果你只產了 2–3 張，回 CH2-2 補缺的幀，命名統一改成 <code>orangecat_anim_blink_f01.png</code> → <code>_f05.png</code>。<strong>LINE 動態貼圖規格鎖死最少 5 幀，少於 5 幀上架會被退件。</strong><br/>壓縮時你可能會想「砍幾幀啊」——但 LINE 規格鎖死，<strong>砍到 4 幀以下直接被退件</strong>。本節壓縮 4 招全程不刪幀，靠降尺寸 / 減色 / 縮動作幅度 / 拉長 delay 來省空間。
+</p></section><p>這 90 分鐘要解決三個問題：</p><ol>
 <li><strong>5 張怎麼疊起來才不會「跳一下」</strong>——AI 產出的 5 張橘貓位置不在同一像素上，眼睛是閉了但身體會抖</li>
 <li><strong>每張要停多久才像在眨眼</strong>——50ms 太快變閃光燈、500ms 太慢變慢動作、120ms 才是人類眨眼節奏</li>
 <li><strong>檔案壓縮到 ≤300KB</strong>——LINE 動態貼圖最硬的規格，70% 學員第一次組出來都是 800KB 起跳</li>
@@ -717,11 +719,15 @@ orangecat_anim_blink.apng       ← 上面 5 張組裝完的最終檔</pre><p da
 <tr><td>揮手（wave）</td><td>150–180ms</td><td>0.75–0.9 秒</td><td>3–3.6 秒</td></tr>
 <tr><td>跳起來（jump）</td><td>80–100ms</td><td>0.4–0.5 秒</td><td>1.6–2 秒</td></tr>
 </tbody>
-</table><p data-kind="眉標">(05)</p><h2>操作示範 3／4：EZGIF 線上預覽 + 確認（8 分鐘）</h2><section data-kind="重點"><section data-kind="重點"><p>ℹ</p></section><section data-kind="重點"><p><strong>Finder Quick Look 不會播 APNG</strong>——它只顯示第 1 frame 的靜態圖。瀏覽器裡 EZGIF 是唯一好用的即時預覽工具。</p></section></section><section data-kind="步驟" data-label="1"><h3>開 ezgif.com/apng-maker，上傳 APNG</h3><p>拖檔上傳 <code>orangecat_anim_blink.apng</code>，上傳後自動播放。</p></section><section data-kind="步驟" data-label="2"><h3>看三件事：節奏 / 閃爍 / 循環</h3><ul>
+</table><p data-kind="眉標">(05)</p><h2>操作示範 3／4：EZGIF 線上預覽 + 確認（8 分鐘）</h2><section data-kind="重點"><p>ℹ
+<strong>Finder Quick Look 不會播 APNG</strong>——它只顯示第 1 frame 的靜態圖。瀏覽器裡 EZGIF 是唯一好用的即時預覽工具。
+</p></section><section data-kind="步驟" data-label="1"><h3>開 ezgif.com/apng-maker，上傳 APNG</h3><p>拖檔上傳 <code>orangecat_anim_blink.apng</code>，上傳後自動播放。</p></section><section data-kind="步驟" data-label="2"><h3>看三件事：節奏 / 閃爍 / 循環</h3><ul>
 <li><strong>節奏對嗎？</strong>太快 → 回 APNG Assembler 把 delay 調到 150；太慢 → 調到 100</li>
 <li><strong>有閃爍嗎？</strong>幀切換瞬間跳一下 → Photopea 對齊沒對好，回去重對</li>
 <li><strong>循環平滑嗎？</strong>f05 跳回 f01 是否流暢？f05 == f01（眼睛全開）通常很順</li>
-</ul></section><section data-kind="步驟" data-label="3"><h3>需要修改 → 回 APNG Assembler 重組，不要在 EZGIF 改</h3><p>在 EZGIF 改檔會重新編碼降低品質。記下要改的點，回 APNG Assembler 改參數重組——確保最終檔案是同一條編碼鏈出來。</p></section><p data-kind="眉標">(06)</p><h2>操作示範 4／4：壓縮 SOP 4 招（12 分鐘 · 必教）</h2><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p><strong>這 4 招全程維持 5 幀、不刪幀。照順序試，能解就停。</strong><br/>LINE 規格鎖死「最少 5 幀」，<strong>砍到 4 幀以下直接被退件</strong>。坊間教學寫「先砍幀」是針對其他平台，LINE 不適用。<br/>為什麼有順序？4 招對動畫品質的傷害漸進：降尺寸（最無痛）→ 減色 → 縮動作 → 拉長 delay。能用第 1 招解就不用第 2 招。</p></section></section><figure data-kind="示意"><div class="sop-card">
+</ul></section><section data-kind="步驟" data-label="3"><h3>需要修改 → 回 APNG Assembler 重組，不要在 EZGIF 改</h3><p>在 EZGIF 改檔會重新編碼降低品質。記下要改的點，回 APNG Assembler 改參數重組——確保最終檔案是同一條編碼鏈出來。</p></section><p data-kind="眉標">(06)</p><h2>操作示範 4／4：壓縮 SOP 4 招（12 分鐘 · 必教）</h2><section data-kind="重點"><p>⚠
+<strong>這 4 招全程維持 5 幀、不刪幀。照順序試，能解就停。</strong><br/>LINE 規格鎖死「最少 5 幀」，<strong>砍到 4 幀以下直接被退件</strong>。坊間教學寫「先砍幀」是針對其他平台，LINE 不適用。<br/>為什麼有順序？4 招對動畫品質的傷害漸進：降尺寸（最無痛）→ 減色 → 縮動作 → 拉長 delay。能用第 1 招解就不用第 2 招。
+</p></section><figure data-kind="示意"><div class="sop-card">
 <div class="sop-card-header">
 <div class="sop-card-num">第 1 招</div>
 <div class="sop-card-title">降尺寸（370×320 → 320×270）——最無痛，先試這個</div>
@@ -813,11 +819,13 @@ orangecat_anim_blink.apng       ← 上面 5 張組裝完的最終檔</pre><p da
 <div class="sop-card-val">節奏變慢，眨眼從「快速 blink」變「半秒一次的長眨」。對橘貓這種放鬆角色反而更可愛。</div>
 </div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>▲</p></section><section data-kind="重點"><p><strong>4 招都用完還壓不到？回到原點重審</strong><br/>
+</div></figure><section data-kind="重點"><p>▲
+<strong>4 招都用完還壓不到？回到原點重審</strong><br/>
     ・是不是動作太複雜了？跳舞 / 跑步這種在自用課程根本不需要，回 CH2-2 改成 blink / wave / jump 三個基本動作之一（<strong>永遠維持 5 幀</strong>）<br/>
     ・8 張動態都要做嗎？LINE 規格允許「8 張裡只有部分是動態」，難壓縮的水彩風那幾張改回靜態 PNG，省力又合規<br/>
     ・⚠ 不要找 TinyPNG、ImageOptim 等第三方工具暴力壓縮 APNG——它們會破壞透明通道或 frame 順序，LINE 會退「動畫格式錯誤」<br/>
-    ・⚠ 不要砍幀低於 5 張——LINE 後台會直接退件「frame 數不足」</p></section></section><p data-kind="眉標">(07)</p><h2>3 個實際情境——你大概會遇到哪一個</h2><figure data-kind="示意"><div class="scenario-block">
+    ・⚠ 不要砍幀低於 5 張——LINE 後台會直接退件「frame 數不足」
+</p></section><p data-kind="眉標">(07)</p><h2>3 個實際情境——你大概會遇到哪一個</h2><figure data-kind="示意"><div class="scenario-block">
 <div class="scenario-hd">
 <div class="scenario-lbl">情境 A</div>
 <div class="scenario-ttl">橘貓眨眼順利通關（35 分鐘，剩 55 分鐘可以再做一個動作）</div>
@@ -876,7 +884,58 @@ orangecat_anim_blink.apng       ← 上面 5 張組裝完的最終檔</pre><p da
 <tr><td>壓縮後動畫看起來糊 / 色帶嚴重</td><td>第 2 招減色降太多，回 256 色，從第 1 招降尺寸補回去</td></tr>
 <tr><td>90 分鐘到了，APNG 還沒組好</td><td>Part 2 上半場有 30 分鐘 buffer 可以續用；buffer 也用完的話先進 CH2-4，動態貼圖下課後補完</td></tr>
 </tbody>
-</table><p data-kind="眉標">(09)</p><h2>常見錯誤 3 條——卡住先看這裡</h2><section data-kind="重點"><section data-kind="重點"><section data-kind="重點"><p>常見錯誤 01</p></section><section data-kind="重點"><p>APNG 4 招都用了還壓不到 300KB</p></section></section><section data-kind="重點"><section data-kind="重點"><section data-kind="重點"><p>現象</p></section><section data-kind="重點"><p>學員照壓縮 SOP 第 1–4 招全部跑完，從 720KB 分別經過降尺寸（540KB）、減色（450KB）、縮動作（350KB）、拉長 delay（350KB），還是 350KB 超過 300KB，<strong>但 5 幀全程沒砍</strong>。學員開始懷疑工具有問題。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>原因</p></section><section data-kind="重點"><p>通常不是工具問題，是動作本質太重：(1) 用了水彩漸變風——水彩風色彩過渡多、像素 delta 大，比扁平卡通風費 30–50% 空間；(2) 動作太複雜，選了跳舞 / 跑步這種 7+ frame 的長動作；(3) AI 產關鍵幀沒指定「同樣風格」，5 張其實是 5 個不同畫風，APNG 幾乎沒 delta 壓縮空間。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>解法</p></section><section data-kind="重點"><p><strong>短期：</strong>把難壓縮的這張改回靜態 PNG（8 張規格允許部分動態 + 部分靜態）。<strong>中期：</strong>回 CH2-2 重產，prompt 改成「眨眼動作 + 扁平卡通風」。<strong>長期：</strong>CH2-5 大型套組規劃時，8 張動態裡只挑 3–4 張做動畫，其他 4–5 張保持靜態——這是 LINE 通關的常見策略。</p></section></section></section></section><section data-kind="重點"><section data-kind="重點"><section data-kind="重點"><p>常見錯誤 02</p></section><section data-kind="重點"><p>EZGIF 預覽看到動畫閃爍（每幀切換時跳一下）</p></section></section><section data-kind="重點"><section data-kind="重點"><section data-kind="重點"><p>現象</p></section><section data-kind="重點"><p>APNG 能播但每幀切換瞬間有「閃一下」的感覺，像螢光燈快壞掉那樣。回 LINE PC 版試貼也一樣閃。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>原因</p></section><section data-kind="重點"><p>99% 不是工具問題，是 Photopea 對齊沒做好：(1) 背景沒統一透明，有 1 張被誤存成白底，切到那張整個「亮一下」；(2) 位置偏移 5+ px，那張跳出去再跳回來；(3) 配色不一致，某張色調偏冷，切到時色彩跳動。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>解法</p></section><section data-kind="重點"><p>白底那張 → 回 Photopea 確認 Layer 透明，重新 Export；位置偏移 → 回第 1 段 Photopea 對齊，半透明疊圖法每張都確認三錨點；配色不一致 → 回 CH2-2 重產那張，prompt 加「色彩與第 1 張完全相同，色溫不變」。</p></section></section></section></section><section data-kind="重點"><section data-kind="重點"><section data-kind="重點"><p>常見錯誤 03</p></section><section data-kind="重點"><p>Photopea 對齊後身體還是抖（Quick Look 切換時偏移明顯）</p></section></section><section data-kind="重點"><section data-kind="重點"><section data-kind="重點"><p>現象</p></section><section data-kind="重點"><p>花 20 分鐘認真對齊，每張半透明疊圖看起來有對好。Export 後 Quick Look 切 5 張，橘貓身體還是抖 3–5 px。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>原因</p></section><section data-kind="重點"><p>(1) 5 張原始尺寸不一致（1024×1024 / 800×800 混雜），Export 時各自用自己的尺寸，相對位置就跑掉；(2) Open &amp; Place 時自動縮放了，肉眼覺得對但實際座標偏移；(3) 不同 layer 的 anchor 不一致，匯出時各自以自己的 anchor 為原點。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>解法</p></section><section data-kind="重點"><p><strong>預防：</strong>5 張進 Photopea 前先全部統一尺寸（Image → Image Size 全部改 1024×1024）。<strong>救援：</strong>改用「複製貼上 layer」而非 Open &amp; Place——開 f01 → Cmd+A 全選 → Cmd+C → 開 f02 → Cmd+V，這樣 layer anchor 一定對齊。<strong>最後手段：</strong>逐 layer 匯出改成「File → Export As → PNG」整張畫布，避免 Photopea 把 layer 邊界當 PNG 範圍。</p></section></section></section></section><p data-kind="眉標">(10)</p><h2>檢核——確認你學到了什麼</h2><figure data-kind="示意"><div class="quiz-item">
+</table><p data-kind="眉標">(09)</p><h2>常見錯誤 3 條——卡住先看這裡</h2><section data-kind="重點"><p>常見錯誤 01
+APNG 4 招都用了還壓不到 300KB
+
+
+
+現象
+學員照壓縮 SOP 第 1–4 招全部跑完，從 720KB 分別經過降尺寸（540KB）、減色（450KB）、縮動作（350KB）、拉長 delay（350KB），還是 350KB 超過 300KB，<strong>但 5 幀全程沒砍</strong>。學員開始懷疑工具有問題。
+
+
+原因
+通常不是工具問題，是動作本質太重：(1) 用了水彩漸變風——水彩風色彩過渡多、像素 delta 大，比扁平卡通風費 30–50% 空間；(2) 動作太複雜，選了跳舞 / 跑步這種 7+ frame 的長動作；(3) AI 產關鍵幀沒指定「同樣風格」，5 張其實是 5 個不同畫風，APNG 幾乎沒 delta 壓縮空間。
+
+
+解法
+<strong>短期：</strong>把難壓縮的這張改回靜態 PNG（8 張規格允許部分動態 + 部分靜態）。<strong>中期：</strong>回 CH2-2 重產，prompt 改成「眨眼動作 + 扁平卡通風」。<strong>長期：</strong>CH2-5 大型套組規劃時，8 張動態裡只挑 3–4 張做動畫，其他 4–5 張保持靜態——這是 LINE 通關的常見策略。
+
+
+</p></section><section data-kind="重點"><p>常見錯誤 02
+EZGIF 預覽看到動畫閃爍（每幀切換時跳一下）
+
+
+
+現象
+APNG 能播但每幀切換瞬間有「閃一下」的感覺，像螢光燈快壞掉那樣。回 LINE PC 版試貼也一樣閃。
+
+
+原因
+99% 不是工具問題，是 Photopea 對齊沒做好：(1) 背景沒統一透明，有 1 張被誤存成白底，切到那張整個「亮一下」；(2) 位置偏移 5+ px，那張跳出去再跳回來；(3) 配色不一致，某張色調偏冷，切到時色彩跳動。
+
+
+解法
+白底那張 → 回 Photopea 確認 Layer 透明，重新 Export；位置偏移 → 回第 1 段 Photopea 對齊，半透明疊圖法每張都確認三錨點；配色不一致 → 回 CH2-2 重產那張，prompt 加「色彩與第 1 張完全相同，色溫不變」。
+
+
+</p></section><section data-kind="重點"><p>常見錯誤 03
+Photopea 對齊後身體還是抖（Quick Look 切換時偏移明顯）
+
+
+
+現象
+花 20 分鐘認真對齊，每張半透明疊圖看起來有對好。Export 後 Quick Look 切 5 張，橘貓身體還是抖 3–5 px。
+
+
+原因
+(1) 5 張原始尺寸不一致（1024×1024 / 800×800 混雜），Export 時各自用自己的尺寸，相對位置就跑掉；(2) Open &amp; Place 時自動縮放了，肉眼覺得對但實際座標偏移；(3) 不同 layer 的 anchor 不一致，匯出時各自以自己的 anchor 為原點。
+
+
+解法
+<strong>預防：</strong>5 張進 Photopea 前先全部統一尺寸（Image → Image Size 全部改 1024×1024）。<strong>救援：</strong>改用「複製貼上 layer」而非 Open &amp; Place——開 f01 → Cmd+A 全選 → Cmd+C → 開 f02 → Cmd+V，這樣 layer anchor 一定對齊。<strong>最後手段：</strong>逐 layer 匯出改成「File → Export As → PNG」整張畫布，避免 Photopea 把 layer 邊界當 PNG 範圍。
+
+
+</p></section><p data-kind="眉標">(10)</p><h2>檢核——確認你學到了什麼</h2><figure data-kind="示意"><div class="quiz-item">
 <div class="quiz-q">Q1（概念驗證）你把橘貓眨眼 5 frame 組成 APNG，第一次組裝出來 720KB，超過 LINE 300KB 上限。根據壓縮 SOP 4 招，你應該先試哪一招？為什麼？</div>
 <div class="quiz-opts">
 <div class="quiz-opt">A. 把幀數從 5 frame 砍到 3 frame，因為砍幀縮減幅度最大</div>
