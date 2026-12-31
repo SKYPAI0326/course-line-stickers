@@ -1,217 +1,665 @@
-<!DOCTYPE html>
-<!-- 弄一下工作室 — line-stickers CH2-7 多風格延伸（2026-05-09） -->
-<!--
-  教案：_lessons/line-stickers/CH2-7.md（slug: line-stickers, unit_id: CH2-7）
-  prerequisites: CH2-6
-  learning_objective: 能寫出 3 種風格（Q 版 / 寫實版 / 季節限定）的延伸 prompt 模板，當堂完成 1 張季節限定示範圖（粉紅水母）；在「同隻」這條判準鎖死的前提下做變化
-  platform_version: 2026-Q2（Gemini 2.5 Flash Image / ChatGPT GPT-Image-1 免費版 / LINE Creators Market 2026 介面 / Photopea v4.x）
--->
-<html lang="zh-TW">
+<!doctype html>
+<html lang="zh-Hant-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CH 2.7 多風格延伸——同角色 Q 版 / 寫實版 / 季節限定｜AI 自製 LINE 貼圖</title>
 <meta name="description" content="能寫出 3 種風格（Q 版 / 寫實版 / 季節限定）的延伸 prompt 模板，當堂完成 1 張季節限定示範圖（粉紅水母）；在「同隻」這條判準鎖死的前提下做變化，讓延伸版與原始日常版並排時，路人 3 秒內能秒認是同一隻角色">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="弄一下工作室">
-<meta property="og:title" content="CH 2.7 多風格延伸——同角色 Q 版 / 寫實版 / 季節限定｜AI 自製 LINE 貼圖">
-<meta property="og:description" content="能寫出 3 種風格（Q 版 / 寫實版 / 季節限定）的延伸 prompt 模板，當堂完成 1 張季節限定示範圖（粉紅水母）；在「同隻」這條判準鎖死的前提下做變化">
-<meta property="og:url" content="https://skypai0326.github.io/course-line-stickers/CH2-7.html">
-<meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CH 2.7 多風格延伸——同角色 Q 版 / 寫實版 / 季節限定｜AI 自製 LINE 貼圖">
-<meta name="twitter:description" content="能寫出 3 種風格延伸 prompt 模板，當堂完成 1 張季節限定示範圖（粉紅水母）">
-<meta name="twitter:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <link rel="canonical" href="https://skypai0326.github.io/course-line-stickers/CH2-7.html">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;--c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-main:#1e736b;--radius:4px;--radius-sm:3px;--content-w:780px}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-text);line-height:1.8;word-break:break-word;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--c-text);color:#fff;padding:10px 16px;border-radius:0 0 var(--radius) 0;font-size:.85rem;text-decoration:none}
-.skip-link:focus{left:0}
-a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(247,250,252,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
-.logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
-.topbar-divider{width:1px;height:18px;background:var(--c-border)}
-.topbar-sub{font-size:.8rem;color:var(--c-muted)}
-.spacer{flex:1}
-.topbar-tag{font-size:.72rem;color:var(--c-main);border:1px solid rgba(30,115,107,.3);background:transparent;padding:3px 12px;border-radius:99px;font-weight:500;letter-spacing:.06em}
-.progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
-.progress-fill{height:100%;background:var(--c-text);opacity:.75;width:0%;transition:width .1s}
-.page-hero{max-width:var(--content-w);margin:0 auto;padding:64px 48px 48px}
-.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--c-muted);text-decoration:none;margin-bottom:28px}
-.back-link:hover{color:var(--c-text)}
-.hero-eyebrow{font-family:'Shippori Mincho',serif;font-size:.82rem;color:var(--c-faint);letter-spacing:.1em;font-weight:500;margin-bottom:12px;font-variant-numeric:tabular-nums}
-.lesson-title{font-family:'Shippori Mincho',serif;font-size:2rem;font-weight:700;line-height:1.3;color:var(--c-text);margin-bottom:20px;letter-spacing:-.005em;max-width:22ch}
-.lesson-tagline{font-size:.95rem;color:var(--c-muted);line-height:1.9;margin-bottom:36px}
-.outcomes{display:flex;flex-direction:column;gap:10px;padding:4px 0 4px 24px;border-left:1px solid var(--c-text);margin-top:28px}
-.outcomes-label{font-size:.72rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:4px}
-.outcome-item{font-size:.88rem;color:var(--c-muted);line-height:1.8}
-.today-deliverables{margin-top:32px;padding:18px 22px;border:1px dashed var(--c-border);border-radius:var(--radius);background:var(--c-bg)}
-.today-deliverables-label{font-family:'Shippori Mincho',serif;font-size:.85rem;color:var(--c-text);letter-spacing:.08em;font-weight:700;margin-bottom:12px}
-.today-deliverables-list{list-style:decimal;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;color:var(--c-text);line-height:1.8}
-.today-deliverables-note{font-size:.82rem;color:var(--c-muted);margin-top:12px;font-style:italic;line-height:1.7}
-.lesson-section{max-width:var(--content-w);margin:0 auto;padding:32px 48px}
-.section-eyebrow{font-family:'Shippori Mincho',serif;font-size:.82rem;color:var(--c-faint);letter-spacing:.1em;font-weight:500;margin-bottom:10px;font-variant-numeric:tabular-nums}
-.section-heading{font-family:'Shippori Mincho',serif;font-size:1.45rem;font-weight:700;color:var(--c-text);margin-bottom:20px;line-height:1.4;letter-spacing:-.005em}
-.section-heading em{font-style:normal;color:var(--c-text)}
-.section-rule{border:0;border-top:1px solid var(--c-border-soft);margin:40px auto;max-width:var(--content-w)}
-.body-text{font-size:.92rem;color:var(--c-text);line-height:1.9;margin-bottom:16px}
-.intro-band{padding:4px 0 4px 24px;margin:0 0 32px;border-left:1px solid var(--c-text)}
-.intro-label{font-size:.72rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:10px}
-.intro-text{font-size:.92rem;color:var(--c-muted);line-height:1.9}
-.callout{display:flex;gap:16px;padding:18px 22px;border-radius:var(--radius);margin:24px 0;background:var(--c-surface);border-left:2px solid var(--c-text)}
-.callout.info,.callout.tip,.callout.key{background:var(--c-surface);border-left:2px solid var(--c-text)}
-.callout-icon{flex-shrink:0;font-size:1.1rem}
-.callout-body{font-size:.9rem;line-height:1.85}
-.callout-body strong{color:var(--c-text)}
-/* 一致性檢查清單 */
-.checklist-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;margin:24px 0}
-.checklist-card-header{background:var(--c-surface);padding:14px 20px;border-bottom:1px solid var(--c-border)}
-.checklist-card-title{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;color:var(--c-text)}
-.checklist-card-sub{font-size:.82rem;color:var(--c-muted);margin-top:4px}
-.checklist-list{padding:0;margin:0;list-style:none}
-.checklist-item{display:grid;grid-template-columns:32px 96px 1fr;gap:0;border-bottom:1px solid var(--c-border-soft);padding:12px 20px;align-items:start}
-.checklist-item:last-child{border-bottom:none}
-.checklist-num{font-family:'Shippori Mincho',serif;font-size:.82rem;color:var(--c-faint);font-weight:700;padding-top:2px}
-.checklist-key{font-size:.88rem;font-weight:700;color:var(--c-text);line-height:1.7}
-.checklist-desc{font-size:.85rem;color:var(--c-muted);line-height:1.75}
-/* tool-grid (概念卡) */
-.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
-.tool-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:18px 20px}
-.tool-name{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;color:var(--c-text);margin-bottom:6px}
-.tool-tag{font-size:.72rem;color:var(--c-muted);letter-spacing:.08em;margin-bottom:10px;font-weight:500}
-.tool-summary{font-size:.85rem;color:var(--c-text);line-height:1.8;margin-bottom:10px}
-.tool-list{display:flex;flex-direction:column;gap:6px}
-.tool-list-item{font-size:.82rem;color:var(--c-muted);line-height:1.7;display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start}
-.tool-check{color:var(--c-text);flex-shrink:0;font-weight:700}
-/* 步驟 */
-.steps-wrap{display:flex;flex-direction:column;gap:0;margin:20px 0}
-.step-block{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--c-border-soft)}
-.step-block:last-child{border-bottom:none}
-.step-circle{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--c-text);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;font-family:'Shippori Mincho',serif;margin-top:2px}
-.step-content{flex:1}
-.step-heading{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;color:var(--c-text);margin-bottom:8px;line-height:1.4}
-.step-body{font-size:.88rem;color:var(--c-text);line-height:1.9}
-/* scenario-grid (動手練習) */
-.scenario-grid{display:flex;flex-direction:column;gap:0;margin:16px 0}
-.scenario-row{display:grid;grid-template-columns:160px 1fr;gap:0;border-bottom:1px solid var(--c-border-soft);padding:12px 0}
-.scenario-row:last-child{border-bottom:none}
-.scenario-task{font-size:.88rem;font-weight:500;color:var(--c-text);line-height:1.7;padding-right:16px}
-.scenario-pick{font-size:.88rem;color:var(--c-text);line-height:1.75}
-/* compare-grid */
-.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
-.compare-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:18px 20px}
-.compare-label{font-family:'Shippori Mincho',serif;font-size:.88rem;font-weight:700;color:var(--c-text);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--c-border-soft)}
-.compare-item{font-size:.85rem;color:var(--c-text);line-height:1.8;margin-bottom:6px;display:flex;gap:8px;align-items:flex-start}
-.compare-item::before{content:"·";color:var(--c-faint);flex-shrink:0;font-weight:700}
-/* 程式碼 */
-.code-block{background:#344552;color:#eef3f9;border-radius:var(--radius);padding:20px 24px;font-size:.82rem;line-height:1.8;margin:16px 0;overflow-x:auto;white-space:pre;font-family:'Courier New',monospace;position:relative}
-.code-block-wrapper{position:relative;margin:16px 0;padding-right:72px;}
-.copy-btn{position:absolute;top:10px;right:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#eef3f9;font-size:.72rem;padding:4px 12px;border-radius:var(--radius-sm);cursor:pointer;letter-spacing:.04em;font-family:'Noto Sans TC',sans-serif;transition:background .2s}
-.copy-btn:hover{background:rgba(255,255,255,.22)}
-.copy-btn.copied{background:rgba(30,115,107,.5);border-color:rgba(30,115,107,.6)}
-/* pitfall 常見錯誤 */
-.pitfall-block{border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;margin:16px 0}
-.pitfall-header{background:var(--c-surface);padding:12px 20px;border-bottom:1px solid var(--c-border)}
-.pitfall-label{font-size:.72rem;color:var(--c-muted);letter-spacing:.12em;font-weight:500;margin-bottom:4px}
-.pitfall-title{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;color:var(--c-text);line-height:1.4}
-.pitfall-body{padding:16px 20px;display:flex;flex-direction:column;gap:10px}
-.pitfall-row{display:grid;grid-template-columns:64px 1fr;gap:0}
-.pitfall-key{font-size:.82rem;font-weight:500;color:var(--c-muted);padding-top:2px}
-.pitfall-val{font-size:.88rem;color:var(--c-text);line-height:1.85}
-/* 檢核題 */
-.quiz-item{margin:20px 0;border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden}
-.quiz-q{font-size:.92rem;font-weight:700;color:var(--c-text);padding:16px 20px;background:var(--c-surface);line-height:1.7}
-.quiz-opts{padding:12px 20px;display:flex;flex-direction:column;gap:8px;background:var(--c-card)}
-.quiz-opt{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);cursor:pointer;font-size:.88rem;color:var(--c-text);transition:border-color .15s,background .15s}
-.quiz-opt:hover{border-color:var(--c-main);background:rgba(30,115,107,.04)}
-.quiz-opt input[type="radio"]{margin:0;accent-color:var(--c-main)}
-.quiz-opt input[type="radio"]:checked + span{color:var(--c-main);font-weight:500}
-.quiz-ans{border-top:1px solid var(--c-border-soft)}
-.quiz-ans summary{cursor:pointer;font-weight:500;color:var(--c-muted);font-size:.85rem;padding:12px 20px;background:var(--c-surface)}
-.quiz-ans-body{padding:12px 20px;font-size:.88rem;color:var(--c-text);line-height:1.85}
-.check-list{list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;gap:8px}
-.check-list li{font-size:.88rem;color:var(--c-text);line-height:1.7;display:flex;gap:10px;align-items:flex-start}
-.check-list li::before{content:"[ ]";font-family:'Courier New',monospace;color:var(--c-muted);flex-shrink:0;font-size:.82rem;margin-top:2px}
-blockquote.aside-tip{border-left:2px solid var(--c-text);padding:12px 20px;margin:16px 0;background:var(--c-surface);border-radius:0 var(--radius) var(--radius) 0;font-size:.88rem;color:var(--c-text);line-height:1.85}
-blockquote.aside-tip strong{color:var(--c-text)}
-/* table */
-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.88rem}
-th{background:var(--c-surface);border:1px solid var(--c-border);padding:10px 14px;text-align:left;font-weight:500;font-family:'Shippori Mincho',serif;color:var(--c-text)}
-td{border:1px solid var(--c-border-soft);padding:10px 14px;color:var(--c-text);line-height:1.7;vertical-align:top}
-tr:nth-child(even) td{background:var(--c-surface)}
-/* fill-form */
-.fill-form{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:24px;margin:24px 0}
-.fill-form-title{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;color:var(--c-text);margin-bottom:6px}
-.fill-form-desc{font-size:.85rem;color:var(--c-muted);line-height:1.7;margin-bottom:18px}
-.fill-form-row{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-.fill-form-label{font-size:.85rem;font-weight:500;color:var(--c-text);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.fill-form-hint{font-size:.8rem;color:var(--c-faint);font-weight:400}
-.fill-form-input{font-family:'Noto Sans TC',sans-serif;font-size:.88rem;color:var(--c-text);background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:8px 12px;line-height:1.6;width:100%;resize:vertical}
-.fill-form-input:focus{outline:2px solid var(--c-text);outline-offset:1px;border-color:var(--c-text)}
-textarea.fill-form-input{min-height:60px}
-.fill-form-build{margin-top:6px;background:var(--c-text);color:#fff;border:0;border-radius:var(--radius);padding:10px 20px;font-size:.85rem;font-family:'Noto Sans TC',sans-serif;cursor:pointer;letter-spacing:.04em;font-weight:500}
-.fill-form-build:hover{opacity:.85}
-.fill-form-build.done{background:var(--c-main)}
-.fill-form-preview{margin-top:16px;background:#344552;color:#eef3f9;font-family:'Courier New',monospace;font-size:.82rem;line-height:1.75;padding:16px;border-radius:var(--radius);white-space:pre-wrap;word-break:break-word;min-height:40px}
-.fill-form-preview:empty::before{content:"按下方按鈕後，組合好的 Prompt 會出現在這裡，並自動複製到剪貼簿";color:#586c80;font-style:italic}
-.print-btn{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--c-muted);background:transparent;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:5px 12px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;letter-spacing:.04em}
-.print-btn:hover{color:var(--c-text);border-color:var(--c-text)}
-/* handout */
-.handout-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:24px 28px;margin:20px 0}
-.handout-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--c-border-soft)}
-.handout-tag{display:inline-block;font-size:.7rem;color:var(--c-main);border:1px solid rgba(30,115,107,.3);border-radius:99px;padding:2px 10px;letter-spacing:.06em;font-weight:500;margin-bottom:8px}
-.handout-title{font-family:'Shippori Mincho',serif;font-size:1.2rem;font-weight:700;color:var(--c-text);line-height:1.4;margin:0}
-.handout-print{flex-shrink:0;background:var(--c-text);color:#fff;border:0;border-radius:var(--radius-sm);padding:6px 14px;font-size:.8rem;cursor:pointer;font-family:'Noto Sans TC',sans-serif;letter-spacing:.04em;font-weight:500}
-.handout-print:hover{background:var(--c-main)}
-.handout-body{font-size:.88rem;line-height:1.8;color:var(--c-text)}
-.handout-intro{font-size:.88rem;color:var(--c-muted);line-height:1.8;margin-bottom:14px}
-.handout-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.85rem}
-.handout-table th{background:var(--c-surface);padding:10px 12px;text-align:left;font-weight:700;color:var(--c-text);border:1px solid var(--c-border);font-size:.82rem}
-.handout-table td{padding:10px 12px;border:1px solid var(--c-border-soft);color:var(--c-text);line-height:1.6;vertical-align:top}
-.handout-blank{height:38px;color:var(--c-faint)}
-.handout-hint{font-size:.72rem;color:var(--c-muted);font-weight:400}
-.handout-divider{margin:24px 0 12px;text-align:center;font-size:.82rem;color:var(--c-faint);letter-spacing:.08em;font-family:'Shippori Mincho',serif}
-.handout-list{padding-left:1.4em;margin:8px 0}
-.handout-list li{margin-bottom:6px;font-size:.88rem;color:var(--c-text);line-height:1.7}
-.handout-checklist{list-style:none;padding:0;margin:8px 0}
-.handout-checklist li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--c-border-soft)}
-.handout-checklist li:last-child{border-bottom:0}
-.handout-checklist .cb{font-size:1.2rem;color:var(--c-main);flex-shrink:0;line-height:1.2;margin-top:2px}
-.handout-checklist .reason{font-size:.8rem;color:var(--c-muted);line-height:1.7}
-.handout-compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
-.handout-compare-col{padding:14px;border:1px solid var(--c-border);border-radius:var(--radius)}
-.handout-good{background:var(--c-card)}
-.handout-bad{background:var(--c-surface)}
-.handout-compare-label{font-family:'Shippori Mincho',serif;font-size:.92rem;font-weight:700;color:var(--c-text);margin-bottom:10px}
-.handout-img-placeholder{font-size:.8rem;color:var(--c-muted);background:var(--c-bg);border:1px dashed var(--c-border);border-radius:var(--radius-sm);padding:18px 14px;text-align:center;line-height:1.7;min-height:72px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
-.handout-compare-points{padding-left:1.2em;font-size:.8rem;color:var(--c-text);line-height:1.7}
-.handout-compare-points li{margin-bottom:4px}
-.handout-note{font-size:.8rem;color:var(--c-muted);line-height:1.7;margin-top:12px;padding-top:10px;border-top:1px dashed var(--c-border-soft)}
-.handout-footer{font-size:.75rem;color:var(--c-faint);margin-top:14px;letter-spacing:.04em;text-align:right}
-/* nav + footer */
-.nav-footer{max-width:var(--content-w);margin:0 auto;padding:32px 48px 64px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--c-main);text-decoration:none;padding:10px 20px;border:1px solid rgba(30,115,107,.3);border-radius:var(--radius);transition:background .2s,border-color .2s}
-.nav-btn:hover{background:rgba(30,115,107,.07);border-color:var(--c-main)}
-.nav-btn.primary{background:var(--c-main);color:#fff;border-color:var(--c-main)}
-.nav-btn.primary:hover{filter:brightness(.92)}
-.footer{border-top:1px solid var(--c-border);padding:24px 48px;display:flex;align-items:center;gap:16px}
-.footer-logo{font-family:'Shippori Mincho',serif;font-size:.9rem;font-weight:700;color:var(--c-muted)}
-.footer-div{width:1px;height:14px;background:var(--c-border)}
-.footer-note{font-size:.75rem;color:var(--c-muted)}
-.footer-meta{font-size:.7rem;color:var(--c-faint);margin-left:auto;letter-spacing:.05em}
-/* 3秒測試 highlight */
-.test-box{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:22px 24px;margin:20px 0}
-.test-box-title{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;color:var(--c-text);margin-bottom:10px}
-.test-box-body{font-size:.88rem;color:var(--c-text);line-height:1.85}
-.test-result{margin:10px 0;padding:10px 14px;border-radius:var(--radius-sm);border:1px solid var(--c-border-soft);font-size:.88rem;line-height:1.7}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-width:600px){.topbar,.page-hero,.lesson-section,.nav-footer,.footer{padding-left:24px;padding-right:24px}.lesson-title{max-width:100%}.tool-grid{grid-template-columns:1fr}.compare-grid{grid-template-columns:1fr}.scenario-row{grid-template-columns:1fr}.checklist-item{grid-template-columns:28px 80px 1fr}.handout-compare-grid{grid-template-columns:1fr}.handout-header{flex-direction:column;align-items:flex-start}.handout-print{align-self:flex-end}}
-@media print{*{text-shadow:none!important}html,body{background:#fff!important;color:#000!important}.topbar,.progress-strip,.skip-link,.back-link,.nav-footer,footer,.print-btn,.fill-form-build,.copy-btn{display:none!important}.quiz-opt input[type="radio"]{display:none!important}.quiz-opt::before{content:"○ ";color:#666;margin-right:4px}a{color:#000!important;text-decoration:none!important}.page-hero,.lesson-section{padding:16px 0!important;max-width:none!important;margin:0 auto}.lesson-title,.section-heading,.lesson-tagline,.outcomes{page-break-after:avoid}.tool-card,.scenario-grid,.scenario-row,.callout,.quiz-item,.fill-form,.step-block,.code-block{page-break-inside:avoid}.code-block,.fill-form-preview{background:#eef3f9!important;color:#1a1a1a!important;border:1px solid #dee7ef!important}.fill-form-input{border:1px solid #999!important;min-height:32px;background:#fff!important}.fill-form-preview:empty::before{content:""}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>/* UI/UX 共學講義外殼：冷色系編輯風格，支援亮色／柔和暖白／深色主題與閱讀操作增強。
+   只管頁面外觀；講義示意圖畫的是學員在 Figma 做的設計，顏色由各頁自己的 CSS 決定，不在這裡改。
+   規範：無 box-shadow、無 gradient、無 repeat(auto-fit)、圓角上限 8px（膠囊 99px / 圓 50% 除外）。 */
+
+:root{
+  --bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;
+  --ink:#344552;--muted:#52667A;--faint:#5B6E82;
+  --accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;
+  --tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);
+  --bad:#B42318;
+  --warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;
+  --ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;
+  --kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;
+  --topbar-bg:rgba(247,250,252,.97);
+  --overlay-bg:rgba(15,23,32,.84);
+  --topbar-h:56px;
+  --w:780px;
+  --serif:'Shippori Mincho',serif;
+  --sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* 講義原始 CSS 用的變數名稱，對到色票，讓各頁示意圖的 var(--line) 等照常運作 */
+  --text:var(--ink);--primary:var(--accent);--soft:var(--surface);
+}
+html[data-theme="warm"]{
+  --bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;
+  --ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;
+  --accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;
+  --tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);
+  --warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;
+  --ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;
+  --kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;
+  --topbar-bg:rgba(250,247,241,.97);
+}
+html[data-theme="dark"]{
+  --bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;
+  --ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;
+  --accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;
+  --tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);
+  --bad:#F87171;
+  --warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;
+  --ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;
+  --kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;
+  --topbar-bg:rgba(19,25,32,.97);
+  --overlay-bg:rgba(7,11,16,.9);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:106.25%}
+html[data-font="sm"]{font-size:97%}
+html[data-font="lg"]{font-size:116%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}
+a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}
+a:where(:visited){color:var(--visited)}
+a:where(:hover,:active){color:var(--accent-dark)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}
+.skip-link{position:absolute;left:-9999px}
+.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}
+
+/* 頂部列 */
+.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}
+.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}
+.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}
+.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}
+button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}
+button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}
+.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ux-top-tools .tag{margin-left:0}
+.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}
+.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}
+
+/* 內容欄 */
+main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}
+main>.cap:first-child{margin:0 0 22px}
+main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}
+main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}
+h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}
+.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}
+h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}
+h2.sub{margin-top:52px}
+h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}
+p{margin:0 0 1.2em}
+ul,ol{padding-left:1.45rem;margin:14px 0 18px}
+li{margin:8px 0}
+.cap{font-size:.85rem;color:var(--muted);line-height:1.7}
+
+/* 段落標籤：開始前／跟著做／做完之後／第一段… */
+.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}
+.part[style*="margin-top:0"]{border-top:0;padding-top:0}
+
+/* 資訊框 */
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+
+/* 故事、比喻 */
+.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
+.eg p:last-child{margin-bottom:0}
+
+/* 步驟卡（第一章 .step） */
+.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}
+.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
+.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}
+.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}
+
+/* 做完會看到 */
+.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+.see b{color:var(--accent-dark)}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}
+th{background:var(--surface);color:var(--ink);font-weight:700}
+@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}
+/* 決定 41-2：正文元件樣式原本只寫給 main[data-正文]（講義、附錄）；舊課首頁、章目錄頁也放了原內容，
+   所以改成每個 main 都套。寫成 main:is([data-正文],:not([data-正文])) 是為了權重和原本的 main[data-正文] 一樣 */
+/* 舊課轉來的頁：正文裡的圖片不超出版面（原課 CSS 多寫全域 img{max-width:100%}，轉換後不帶）；
+   整塊照原樣保留的示意、互動在手機寬太寬時在區塊內左右捲動，不撐寬整頁（同上面表格的做法） */
+main img:not(figure[data-kind] img){max-width:100%;height:auto}
+@media (max-width:620px){figure[data-kind="示意"],figure[data-kind="互動"]{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}
+
+/* 複製框 */
+main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}
+
+/* 常見問題 */
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}
+details:hover{border-color:var(--line-strong)}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}
+details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+details[open] summary::after{content:"−"}
+details p:last-child{margin-bottom:0}
+
+/* 按鈕式連結 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}
+.btn:hover{background:var(--accent-dark)}
+.btn:active{background:var(--visited)}
+.btn::after{content:"↗";font-weight:400}
+.btn.go::after{content:"→"}
+
+/* 章目錄 */
+.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}
+.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}
+.toc li{margin:0;border-bottom:1px solid var(--line)}
+.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}
+.toc a:hover{background:var(--card)}
+.toc a:hover .t{color:var(--accent-dark)}
+.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}
+.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}
+.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}
+
+/* 對比檢查器 */
+.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}
+.checker .row{display:flex;flex-wrap:wrap;gap:12px}
+.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}
+.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}
+.checker input:hover{border-color:var(--faint)}
+.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}
+.checker .preview .p1{font-size:16px;line-height:24px}
+.checker .preview .p2{font-size:14px;line-height:22px}
+.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}
+.checker .pass{background:var(--accent)}
+.checker .fail{background:var(--bad);color:#fff}
+.checker .err{color:var(--bad);font-size:1rem}
+
+/* 上一節／下一節 */
+.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}
+.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}
+.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}
+.nav .nav-right a.primary{margin-left:0}
+.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+
+/* 頁尾 */
+.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}
+.footer small{margin-left:auto;color:var(--faint)}
+
+/* 課程首頁 */
+.home{max-width:980px;padding-top:0}
+.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}
+.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}
+.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}
+.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}
+.home .section{padding:48px 0;border-bottom:1px solid var(--line)}
+.home .section:last-child{border-bottom:0}
+.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}
+.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}
+.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}
+.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}
+.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}
+.start-copy{max-width:720px;color:var(--muted);margin:0}
+.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}
+.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}
+.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}
+.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}
+.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}
+.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}
+.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}
+.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}
+.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}
+.overview-table td{color:var(--muted);line-height:1.7}
+.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}
+.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}
+.overview-table .unit-status{width:16%;white-space:nowrap}
+.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}
+.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}
+.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}
+.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}
+.unit-parts li{margin:0 0 4px;break-inside:avoid}
+.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}
+.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}
+.status-open{border-color:var(--accent);color:var(--accent-dark)}
+.status-soon{color:var(--muted);background:var(--surface)}
+.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}
+
+/* 講義示意圖 */
+.pair figure{flex:1 1 0;min-width:0}
+.pair img{max-width:100%;height:auto}
+@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}
+
+/* ── 定稿頁（第二章起，main 帶 data-正文） ── */
+main:is([data-正文],:not([data-正文])) [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}
+main:is([data-正文],:not([data-正文])) [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}
+main:is([data-正文],:not([data-正文])) [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}
+main:is([data-正文],:not([data-正文])) [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
+main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
+main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
+main:is([data-正文],:not([data-正文])) blockquote p:last-of-type{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}
+main:is([data-正文],:not([data-正文])) [data-kind="圖說"],main:is([data-正文],:not([data-正文])) [data-kind="註"],main:is([data-正文],:not([data-正文])) figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}
+main:is([data-正文],:not([data-正文])) figure{margin:16px 0}
+main:is([data-正文],:not([data-正文])) figure>img,main:is([data-正文],:not([data-正文])) figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+main:is([data-正文],:not([data-正文])) figcaption{margin-top:6px}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:hover{background:var(--accent-dark)}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:active{background:var(--visited)}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]::after{content:"↗";font-weight:400}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}
+main:is([data-正文],:not([data-正文])) span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}
+main pre[data-kind="複製"],main code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}
+main pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}
+
+/* 定稿頁的示意圖 */
+figure[data-kind="示意"]{margin:20px 0}
+figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}
+figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}
+figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}
+figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}
+figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}
+
+/* ── 語意區塊視覺分化（由 course-ux.js 加上 class，不動靜態正文） ── */
+main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}
+main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}
+/* 概念段與步驟對照（concept-map.json）、回來時收合概念段 */
+.ux-uses{display:block;margin-top:4px;font-family:var(--sans);font-size:.8rem;font-weight:400;letter-spacing:0;color:var(--muted)}
+.ux-uses a,.ux-why a{color:var(--accent-dark);text-underline-offset:3px}
+.ux-why{margin:-2px 0 14px;font-size:.84rem;line-height:1.7;color:var(--muted)}
+main:is([data-正文],:not([data-正文])) [data-kind="段"].ux-sec-handson{border-top:2px solid var(--accent)}
+.ux-concept-toggle{margin-left:10px;vertical-align:middle;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:0;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-concept-toggle:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-concept-note{margin:40px 0 0;padding:10px 14px;border:1px dashed var(--line-strong);border-radius:6px;font-size:.86rem;color:var(--muted)}
+.ux-concept-body[hidden]{display:none}
+main:is([data-正文],:not([data-正文])) [data-kind="段"].ux-folded{margin:18px 0 0;padding-top:14px}
+
+main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}
+main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}
+main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}
+
+/* ── 外殼互動增強（course-ux.js 執行時繪製） ── */
+.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}
+.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}
+.ux-meta-item{font-variant-numeric:tabular-nums}
+.ux-meta-prog{color:var(--accent-dark);font-weight:700}
+.ux-meta-time{color:var(--muted)}
+.ux-meta-sep{color:var(--faint)}
+.ux-resume-step{background:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:700;color:var(--on-accent);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-resume-step:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.ux-resume-step[hidden]{display:none}
+.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}
+.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}
+.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}
+.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}
+.ux-jump-group-title:first-child{margin-top:0}
+.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+.ux-jump-list li{margin:0}
+.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}
+.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}
+.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}
+.ux-jump-link.is-done .ux-jt{color:var(--muted)}
+.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}
+.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}
+.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}
+.ux-jump-break{color:var(--accent-dark);font-weight:500}
+.ux-jump-rescue{color:var(--warn-ink);font-weight:700}
+
+/* 頂部列工具（步驟快跳＋顯示設定） */
+.ux-pop-wrap{position:relative}
+.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}
+.ux-popover .ux-jump-list{grid-template-columns:1fr}
+.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}
+.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}
+
+/* 顯示設定彈窗（主題／字級／作業系統快捷鍵） */
+.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}
+.ux-pref-group{margin-bottom:12px}
+.ux-pref-group:last-child{margin-bottom:0}
+.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}
+.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}
+.ux-seg button:hover{border-color:var(--accent)}
+.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}
+
+/* 寬螢幕可展開收合側邊大綱（≥1240px，預設收合避免影響閱讀） */
+.ux-side-rail{display:none}
+@media (min-width:1240px){
+  .ux-side-rail{display:flex;flex-direction:column;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:8px;z-index:10}
+  .ux-side-rail.is-collapsed{width:auto;max-width:calc(50vw - 428px);background:transparent;border:0;border-radius:99px;overflow:visible}
+  .ux-side-toggle{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--surface);padding:10px 14px;min-height:36px;font:inherit;color:var(--accent-dark);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;flex:none}
+  .ux-side-toggle:hover{background:var(--tint);color:var(--accent-dark)}
+  .ux-side-rail:not(.is-collapsed) .ux-side-toggle:focus-visible{outline-offset:-3px}
+  .ux-side-rail.is-collapsed .ux-side-toggle{width:auto;border:1px solid var(--line);border-radius:99px;background:var(--card);padding:6px 14px;min-height:34px;color:var(--muted)}
+  .ux-side-rail.is-collapsed .ux-side-toggle:hover{border-color:var(--accent);background:var(--card);color:var(--accent-dark)}
+  .ux-side-title{font-family:var(--serif);font-size:.85rem;font-weight:700;white-space:nowrap}
+  .ux-side-rail.is-collapsed .ux-side-title{font-family:var(--sans);font-size:.8rem;font-weight:500}
+  .ux-side-chevron{font-size:.75rem;color:var(--muted);white-space:nowrap}
+  .ux-side-toggle:hover .ux-side-chevron{color:var(--accent-dark)}
+  .ux-side-body{flex:1;min-height:0;overflow-y:auto;padding:12px 14px 16px}
+  .ux-side-body[hidden]{display:none}
+  .ux-side-rail .ux-jump-list{grid-template-columns:1fr}
+  .ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}
+  .ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}
+  .ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+}
+
+/* 步驟卡：進行中焦點、勾選、收合、底部動作列 */
+.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}
+.ux-step-now[hidden]{display:none}
+.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}
+.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}
+.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}
+.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+/* 步驟內子項目可點擊打勾 & 檢查清單可勾選 */
+.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}
+.ux-sub-li:hover{background:var(--tint)}
+.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}
+.ux-sub-li.is-checked{color:var(--muted)}
+.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
+.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
+.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+
+/* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
+kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
+html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}
+html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}
+
+/* 截圖放大檢視（Lightbox） */
+.ux-zoom-wrap{position:relative;margin:14px 0}
+.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}
+.ux-zoom-img{cursor:zoom-in}
+.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}
+.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.ux-lightbox[hidden]{display:none}
+.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}
+.ux-lb-actions{display:flex;align-items:center;gap:8px}
+.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}
+.ux-lb-btn:hover{background:rgba(255,255,255,.26)}
+.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}
+.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}
+.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}
+.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}
+.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}
+
+/* 中場暫停點 */
+.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}
+.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}
+.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}
+
+/* 一鍵複製與緊湊複製盤 */
+.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}
+.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}
+.ux-copy-p{align-items:center}
+.ux-copy-p>code{padding:6px 10px}
+.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}
+.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}
+.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}
+.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}
+code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}
+code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+/* 跨章節引用連結 */
+a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}
+a.ux-ref:hover{color:var(--accent)}
+a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline-block}
+
+/* 常見問題全部展開列 */
+.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* 頁尾完成切換列 */
+.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}
+.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+
+/* 目錄與首頁進度標籤、篩選與速查 */
+.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}
+.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}
+.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}
+.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}
+.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}
+
+.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}
+.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}
+.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}
+.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}
+.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}
+.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ux-filter-count{font-size:.82rem;color:var(--muted)}
+.ux-hidden{display:none !important}
+.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}
+.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}
+.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+/* 全課程章節切換抽屜 */
+.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}
+.ux-drawer-backdrop[hidden]{display:none}
+.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}
+.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}
+.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}
+.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}
+.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}
+.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}
+.ux-drawer-lessons{list-style:none;margin:0;padding:0}
+.ux-drawer-lessons li{margin:2px 0}
+.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}
+.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}
+.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}
+
+/* 進度匯出／匯入彈窗 */
+.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}
+.ux-modal-backdrop[hidden]{display:none}
+.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}
+.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}
+.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}
+.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}
+
+/* 浮動返回原步驟膠囊 & 複製提示 Toast */
+.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-return-pill:hover{background:var(--accent-dark)}
+.ux-return-pill[hidden]{display:none}
+.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}
+.ux-toast.is-show{opacity:1}
+
+@media (max-width:720px){
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{padding:18px 16px 8px}
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}
+  main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{padding:16px 18px}
+  .footer{display:block;padding:22px 20px}
+  .footer small{display:block;margin:6px 0 0}
+  h1{font-size:1.7rem;max-width:none}
+  h2{font-size:1.3rem}
+  .step{padding:18px 16px 8px}
+  .step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}
+  .step .num{width:28px;height:28px;font-size:.88rem}
+  .box{padding:16px 18px}
+  .toc a{grid-template-columns:64px 1fr;padding:12px 4px}
+  .home .hero{padding:40px 0 34px}
+  .home .hero h1{font-size:1.95rem}
+  .home .section{padding:40px 0}
+  .start-panel{padding:22px 18px}
+  .unit-parts{columns:1}
+  .overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}
+  .overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .overview-table tr{border-top:1px solid var(--line);padding:12px 0}
+  .overview-table td{border:0;padding:3px 12px;width:auto !important}
+  .overview-table tr:has(.phase-heading){border-top:0;padding:0}
+  .overview-table .phase-heading{border-top:2px solid var(--accent)}
+  .ux-jump-list{grid-template-columns:1fr}
+  .ux-top-tools{margin-left:0;width:100%}
+  .ux-return-pill{right:14px;bottom:14px}
+}
+@media (pointer:coarse){
+  .ux-step-done,.ux-step-fold,.ux-concept-toggle,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,.ux-side-toggle,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}
+  .ux-copy-inline{min-height:36px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+@media print{
+  .topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}
+  body{background:#fff;color:#000}
+  .ux-concept-body[hidden]{display:block !important}.ux-concept-toggle,.ux-concept-note{display:none !important}main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}
+}
+
+figure[data-kind="示意"],figure[data-kind="互動"]{--c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;--c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-main:#1e736b;--radius:4px;--radius-sm:3px;--content-w:780px}
+figure[data-kind="示意"] *,figure[data-kind="互動"] *,figure[data-kind="示意"] *::before,figure[data-kind="互動"] *::before,figure[data-kind="示意"] *::after,figure[data-kind="互動"] *::after{box-sizing:border-box;margin:0;padding:0}
+figure[data-kind="示意"],figure[data-kind="互動"]{font-family:'Noto Sans TC',sans-serif;color:var(--c-text);line-height:1.8;word-break:break-word}
+figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-visible,figure[data-kind="示意"] button:focus-visible,figure[data-kind="互動"] button:focus-visible,figure[data-kind="示意"] input:focus-visible,figure[data-kind="互動"] input:focus-visible,figure[data-kind="示意"] [tabindex]:focus-visible,figure[data-kind="互動"] [tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
+figure[data-kind="示意"] .progress-strip,figure[data-kind="互動"] .progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
+figure[data-kind="示意"] .outcomes,figure[data-kind="互動"] .outcomes{display:flex;flex-direction:column;gap:10px;padding:4px 0 4px 24px;border-left:1px solid var(--c-text);margin-top:28px}
+figure[data-kind="示意"] .outcomes-label,figure[data-kind="互動"] .outcomes-label{font-size:.72rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:4px}
+figure[data-kind="示意"] .outcome-item,figure[data-kind="互動"] .outcome-item{font-size:.88rem;color:var(--c-muted);line-height:1.8}
+figure[data-kind="示意"] .today-deliverables,figure[data-kind="互動"] .today-deliverables{margin-top:32px;padding:18px 22px;border:1px dashed var(--c-border);border-radius:var(--radius);background:var(--c-bg)}
+figure[data-kind="示意"] .today-deliverables-label,figure[data-kind="互動"] .today-deliverables-label{font-family:'Shippori Mincho',serif;font-size:.85rem;color:var(--c-text);letter-spacing:.08em;font-weight:700;margin-bottom:12px}
+figure[data-kind="示意"] .today-deliverables-list,figure[data-kind="互動"] .today-deliverables-list{list-style:decimal;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;color:var(--c-text);line-height:1.8}
+figure[data-kind="示意"] .today-deliverables-note,figure[data-kind="互動"] .today-deliverables-note{font-size:.82rem;color:var(--c-muted);margin-top:12px;font-style:italic;line-height:1.7}
+figure[data-kind="示意"] em,figure[data-kind="互動"] em{font-style:normal;color:var(--c-text)}
+figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:var(--c-text)}
+figure[data-kind="示意"] .checklist-card,figure[data-kind="互動"] .checklist-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;margin:24px 0}
+figure[data-kind="示意"] .checklist-card-header,figure[data-kind="互動"] .checklist-card-header{background:var(--c-surface);padding:14px 20px;border-bottom:1px solid var(--c-border)}
+figure[data-kind="示意"] .checklist-card-title,figure[data-kind="互動"] .checklist-card-title{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;color:var(--c-text)}
+figure[data-kind="示意"] .checklist-card-sub,figure[data-kind="互動"] .checklist-card-sub{font-size:.82rem;color:var(--c-muted);margin-top:4px}
+figure[data-kind="示意"] .checklist-list,figure[data-kind="互動"] .checklist-list{padding:0;margin:0;list-style:none}
+figure[data-kind="示意"] .checklist-item,figure[data-kind="互動"] .checklist-item{display:grid;grid-template-columns:32px 96px 1fr;gap:0;border-bottom:1px solid var(--c-border-soft);padding:12px 20px;align-items:start}
+figure[data-kind="示意"] .checklist-item:last-child,figure[data-kind="互動"] .checklist-item:last-child{border-bottom:none}
+figure[data-kind="示意"] .checklist-num,figure[data-kind="互動"] .checklist-num{font-family:'Shippori Mincho',serif;font-size:.82rem;color:var(--c-faint);font-weight:700;padding-top:2px}
+figure[data-kind="示意"] .checklist-key,figure[data-kind="互動"] .checklist-key{font-size:.88rem;font-weight:700;color:var(--c-text);line-height:1.7}
+figure[data-kind="示意"] .checklist-desc,figure[data-kind="互動"] .checklist-desc{font-size:.85rem;color:var(--c-muted);line-height:1.75}
+figure[data-kind="示意"] .tool-card,figure[data-kind="互動"] .tool-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:18px 20px}
+figure[data-kind="示意"] .tool-name,figure[data-kind="互動"] .tool-name{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;color:var(--c-text);margin-bottom:6px}
+figure[data-kind="示意"] .tool-tag,figure[data-kind="互動"] .tool-tag{font-size:.72rem;color:var(--c-muted);letter-spacing:.08em;margin-bottom:10px;font-weight:500}
+figure[data-kind="示意"] .tool-summary,figure[data-kind="互動"] .tool-summary{font-size:.85rem;color:var(--c-text);line-height:1.8;margin-bottom:10px}
+figure[data-kind="示意"] .tool-list,figure[data-kind="互動"] .tool-list{display:flex;flex-direction:column;gap:6px}
+figure[data-kind="示意"] .tool-list-item,figure[data-kind="互動"] .tool-list-item{font-size:.82rem;color:var(--c-muted);line-height:1.7;display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start}
+figure[data-kind="示意"] .tool-check,figure[data-kind="互動"] .tool-check{color:var(--c-text);flex-shrink:0;font-weight:700}
+figure[data-kind="示意"] .code-block,figure[data-kind="互動"] .code-block{background:#344552;color:#eef3f9;border-radius:var(--radius);padding:20px 24px;font-size:.82rem;line-height:1.8;margin:16px 0;overflow-x:auto;white-space:pre;font-family:'Courier New',monospace;position:relative}
+figure[data-kind="示意"] .code-block-wrapper,figure[data-kind="互動"] .code-block-wrapper{position:relative;margin:16px 0;padding-right:72px;}
+figure[data-kind="示意"] .quiz-item,figure[data-kind="互動"] .quiz-item{margin:20px 0;border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden}
+figure[data-kind="示意"] .quiz-q,figure[data-kind="互動"] .quiz-q{font-size:.92rem;font-weight:700;color:var(--c-text);padding:16px 20px;background:var(--c-surface);line-height:1.7}
+figure[data-kind="示意"] .quiz-opts,figure[data-kind="互動"] .quiz-opts{padding:12px 20px;display:flex;flex-direction:column;gap:8px;background:var(--c-card)}
+figure[data-kind="示意"] .quiz-opt,figure[data-kind="互動"] .quiz-opt{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);cursor:pointer;font-size:.88rem;color:var(--c-text);transition:border-color .15s,background .15s}
+figure[data-kind="示意"] .quiz-opt:hover,figure[data-kind="互動"] .quiz-opt:hover{border-color:var(--c-main);background:rgba(30,115,107,.04)}
+figure[data-kind="示意"] .quiz-opt input[type="radio"],figure[data-kind="互動"] .quiz-opt input[type="radio"]{margin:0;accent-color:var(--c-main)}
+figure[data-kind="示意"] .quiz-opt input[type="radio"]:checked + span,figure[data-kind="互動"] .quiz-opt input[type="radio"]:checked + span{color:var(--c-main);font-weight:500}
+figure[data-kind="示意"] .quiz-ans,figure[data-kind="互動"] .quiz-ans{border-top:1px solid var(--c-border-soft)}
+figure[data-kind="示意"] .quiz-ans summary,figure[data-kind="互動"] .quiz-ans summary{cursor:pointer;font-weight:500;color:var(--c-muted);font-size:.85rem;padding:12px 20px;background:var(--c-surface)}
+figure[data-kind="示意"] .quiz-ans-body,figure[data-kind="互動"] .quiz-ans-body{padding:12px 20px;font-size:.88rem;color:var(--c-text);line-height:1.85}
+figure[data-kind="示意"] li,figure[data-kind="互動"] li{font-size:.88rem;color:var(--c-text);line-height:1.7;display:flex;gap:10px;align-items:flex-start}
+figure[data-kind="示意"] li::before,figure[data-kind="互動"] li::before{content:"[ ]";font-family:'Courier New',monospace;color:var(--c-muted);flex-shrink:0;font-size:.82rem;margin-top:2px}
+figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:var(--c-text)}
+figure[data-kind="示意"] table,figure[data-kind="互動"] table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.88rem}
+figure[data-kind="示意"] th,figure[data-kind="互動"] th{background:var(--c-surface);border:1px solid var(--c-border);padding:10px 14px;text-align:left;font-weight:500;font-family:'Shippori Mincho',serif;color:var(--c-text)}
+figure[data-kind="示意"] td,figure[data-kind="互動"] td{border:1px solid var(--c-border-soft);padding:10px 14px;color:var(--c-text);line-height:1.7;vertical-align:top}
+figure[data-kind="示意"] tr:nth-child(even) td,figure[data-kind="互動"] tr:nth-child(even) td{background:var(--c-surface)}
+figure[data-kind="示意"] .fill-form,figure[data-kind="互動"] .fill-form{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:24px;margin:24px 0}
+figure[data-kind="示意"] .fill-form-title,figure[data-kind="互動"] .fill-form-title{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;color:var(--c-text);margin-bottom:6px}
+figure[data-kind="示意"] .fill-form-desc,figure[data-kind="互動"] .fill-form-desc{font-size:.85rem;color:var(--c-muted);line-height:1.7;margin-bottom:18px}
+figure[data-kind="示意"] .fill-form-row,figure[data-kind="互動"] .fill-form-row{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+figure[data-kind="示意"] .fill-form-label,figure[data-kind="互動"] .fill-form-label{font-size:.85rem;font-weight:500;color:var(--c-text);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+figure[data-kind="示意"] .fill-form-hint,figure[data-kind="互動"] .fill-form-hint{font-size:.8rem;color:var(--c-faint);font-weight:400}
+figure[data-kind="示意"] .fill-form-input,figure[data-kind="互動"] .fill-form-input{font-family:'Noto Sans TC',sans-serif;font-size:.88rem;color:var(--c-text);background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:8px 12px;line-height:1.6;width:100%;resize:vertical}
+figure[data-kind="示意"] .fill-form-input:focus,figure[data-kind="互動"] .fill-form-input:focus{outline:2px solid var(--c-text);outline-offset:1px;border-color:var(--c-text)}
+figure[data-kind="示意"] textarea.fill-form-input,figure[data-kind="互動"] textarea.fill-form-input{min-height:60px}
+figure[data-kind="示意"] .fill-form-build,figure[data-kind="互動"] .fill-form-build{margin-top:6px;background:var(--c-text);color:#fff;border:0;border-radius:var(--radius);padding:10px 20px;font-size:.85rem;font-family:'Noto Sans TC',sans-serif;cursor:pointer;letter-spacing:.04em;font-weight:500}
+figure[data-kind="示意"] .fill-form-build:hover,figure[data-kind="互動"] .fill-form-build:hover{opacity:.85}
+figure[data-kind="示意"] .fill-form-build.done,figure[data-kind="互動"] .fill-form-build.done{background:var(--c-main)}
+figure[data-kind="示意"] .fill-form-preview,figure[data-kind="互動"] .fill-form-preview{margin-top:16px;background:#344552;color:#eef3f9;font-family:'Courier New',monospace;font-size:.82rem;line-height:1.75;padding:16px;border-radius:var(--radius);white-space:pre-wrap;word-break:break-word;min-height:40px}
+figure[data-kind="示意"] .fill-form-preview:empty::before,figure[data-kind="互動"] .fill-form-preview:empty::before{content:"按下方按鈕後，組合好的 Prompt 會出現在這裡，並自動複製到剪貼簿";color:#586c80;font-style:italic}
+figure[data-kind="示意"] .print-btn,figure[data-kind="互動"] .print-btn{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--c-muted);background:transparent;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:5px 12px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;letter-spacing:.04em}
+figure[data-kind="示意"] .print-btn:hover,figure[data-kind="互動"] .print-btn:hover{color:var(--c-text);border-color:var(--c-text)}
+figure[data-kind="示意"] .handout-card,figure[data-kind="互動"] .handout-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:24px 28px;margin:20px 0}
+figure[data-kind="示意"] .handout-header,figure[data-kind="互動"] .handout-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--c-border-soft)}
+figure[data-kind="示意"] .handout-tag,figure[data-kind="互動"] .handout-tag{display:inline-block;font-size:.7rem;color:var(--c-main);border:1px solid rgba(30,115,107,.3);border-radius:99px;padding:2px 10px;letter-spacing:.06em;font-weight:500;margin-bottom:8px}
+figure[data-kind="示意"] .handout-title,figure[data-kind="互動"] .handout-title{font-family:'Shippori Mincho',serif;font-size:1.2rem;font-weight:700;color:var(--c-text);line-height:1.4;margin:0}
+figure[data-kind="示意"] .handout-print,figure[data-kind="互動"] .handout-print{flex-shrink:0;background:var(--c-text);color:#fff;border:0;border-radius:var(--radius-sm);padding:6px 14px;font-size:.8rem;cursor:pointer;font-family:'Noto Sans TC',sans-serif;letter-spacing:.04em;font-weight:500}
+figure[data-kind="示意"] .handout-print:hover,figure[data-kind="互動"] .handout-print:hover{background:var(--c-main)}
+figure[data-kind="示意"] .handout-body,figure[data-kind="互動"] .handout-body{font-size:.88rem;line-height:1.8;color:var(--c-text)}
+figure[data-kind="示意"] .handout-intro,figure[data-kind="互動"] .handout-intro{font-size:.88rem;color:var(--c-muted);line-height:1.8;margin-bottom:14px}
+figure[data-kind="示意"] .handout-table,figure[data-kind="互動"] .handout-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.85rem}
+figure[data-kind="示意"] .handout-table th,figure[data-kind="互動"] .handout-table th{background:var(--c-surface);padding:10px 12px;text-align:left;font-weight:700;color:var(--c-text);border:1px solid var(--c-border);font-size:.82rem}
+figure[data-kind="示意"] .handout-table td,figure[data-kind="互動"] .handout-table td{padding:10px 12px;border:1px solid var(--c-border-soft);color:var(--c-text);line-height:1.6;vertical-align:top}
+figure[data-kind="示意"] .handout-blank,figure[data-kind="互動"] .handout-blank{height:38px;color:var(--c-faint)}
+figure[data-kind="示意"] .handout-checklist,figure[data-kind="互動"] .handout-checklist{list-style:none;padding:0;margin:8px 0}
+figure[data-kind="示意"] .handout-checklist li,figure[data-kind="互動"] .handout-checklist li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--c-border-soft)}
+figure[data-kind="示意"] .handout-checklist li:last-child,figure[data-kind="互動"] .handout-checklist li:last-child{border-bottom:0}
+figure[data-kind="示意"] .handout-checklist .cb,figure[data-kind="互動"] .handout-checklist .cb{font-size:1.2rem;color:var(--c-main);flex-shrink:0;line-height:1.2;margin-top:2px}
+figure[data-kind="示意"] .handout-checklist .reason,figure[data-kind="互動"] .handout-checklist .reason{font-size:.8rem;color:var(--c-muted);line-height:1.7}
+figure[data-kind="示意"] .handout-compare-grid,figure[data-kind="互動"] .handout-compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+figure[data-kind="示意"] .handout-compare-col,figure[data-kind="互動"] .handout-compare-col{padding:14px;border:1px solid var(--c-border);border-radius:var(--radius)}
+figure[data-kind="示意"] .handout-good,figure[data-kind="互動"] .handout-good{background:var(--c-card)}
+figure[data-kind="示意"] .handout-bad,figure[data-kind="互動"] .handout-bad{background:var(--c-surface)}
+figure[data-kind="示意"] .handout-compare-label,figure[data-kind="互動"] .handout-compare-label{font-family:'Shippori Mincho',serif;font-size:.92rem;font-weight:700;color:var(--c-text);margin-bottom:10px}
+figure[data-kind="示意"] .handout-img-placeholder,figure[data-kind="互動"] .handout-img-placeholder{font-size:.8rem;color:var(--c-muted);background:var(--c-bg);border:1px dashed var(--c-border);border-radius:var(--radius-sm);padding:18px 14px;text-align:center;line-height:1.7;min-height:72px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+figure[data-kind="示意"] .handout-compare-points,figure[data-kind="互動"] .handout-compare-points{padding-left:1.2em;font-size:.8rem;color:var(--c-text);line-height:1.7}
+figure[data-kind="示意"] .handout-compare-points li,figure[data-kind="互動"] .handout-compare-points li{margin-bottom:4px}
+figure[data-kind="示意"] .handout-note,figure[data-kind="互動"] .handout-note{font-size:.8rem;color:var(--c-muted);line-height:1.7;margin-top:12px;padding-top:10px;border-top:1px dashed var(--c-border-soft)}
+figure[data-kind="示意"] .handout-footer,figure[data-kind="互動"] .handout-footer{font-size:.75rem;color:var(--c-faint);margin-top:14px;letter-spacing:.04em;text-align:right}
+figure[data-kind="示意"] .test-box,figure[data-kind="互動"] .test-box{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:22px 24px;margin:20px 0}
+figure[data-kind="示意"] .test-box-title,figure[data-kind="互動"] .test-box-title{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;color:var(--c-text);margin-bottom:10px}
+figure[data-kind="示意"] .test-box-body,figure[data-kind="互動"] .test-box-body{font-size:.88rem;color:var(--c-text);line-height:1.85}
+figure[data-kind="示意"] .test-result,figure[data-kind="互動"] .test-result{margin:10px 0;padding:10px 14px;border-radius:var(--radius-sm);border:1px solid var(--c-border-soft);font-size:.88rem;line-height:1.7}
+@media(prefers-reduced-motion:reduce){figure[data-kind="示意"] *,figure[data-kind="互動"] *{animation:none!important;transition:none!important}}
+@media(max-width:600px){figure[data-kind="示意"] .checklist-item,figure[data-kind="互動"] .checklist-item{grid-template-columns:28px 80px 1fr}}
+@media(max-width:600px){figure[data-kind="示意"] .handout-compare-grid,figure[data-kind="互動"] .handout-compare-grid{grid-template-columns:1fr}}
+@media(max-width:600px){figure[data-kind="示意"] .handout-header,figure[data-kind="互動"] .handout-header{flex-direction:column;align-items:flex-start}}
+@media(max-width:600px){figure[data-kind="示意"] .handout-print,figure[data-kind="互動"] .handout-print{align-self:flex-end}}
+@media print{figure[data-kind="示意"] *,figure[data-kind="互動"] *{text-shadow:none!important}}
+@media print{figure[data-kind="示意"],figure[data-kind="互動"]{color:#000!important}}
+@media print{figure[data-kind="示意"] .progress-strip,figure[data-kind="互動"] .progress-strip,figure[data-kind="示意"] footer,figure[data-kind="互動"] footer,figure[data-kind="示意"] .print-btn,figure[data-kind="互動"] .print-btn,figure[data-kind="示意"] .fill-form-build,figure[data-kind="互動"] .fill-form-build{display:none!important}}
+@media print{figure[data-kind="示意"] .quiz-opt input[type="radio"],figure[data-kind="互動"] .quiz-opt input[type="radio"]{display:none!important}}
+@media print{figure[data-kind="示意"] .quiz-opt::before,figure[data-kind="互動"] .quiz-opt::before{content:"○ ";color:#666;margin-right:4px}}
+@media print{figure[data-kind="示意"] a,figure[data-kind="互動"] a{color:#000!important;text-decoration:none!important}}
+@media print{figure[data-kind="示意"] .outcomes,figure[data-kind="互動"] .outcomes{page-break-after:avoid}}
+@media print{figure[data-kind="示意"] .tool-card,figure[data-kind="互動"] .tool-card,figure[data-kind="示意"] .quiz-item,figure[data-kind="互動"] .quiz-item,figure[data-kind="示意"] .fill-form,figure[data-kind="互動"] .fill-form,figure[data-kind="示意"] .code-block,figure[data-kind="互動"] .code-block{page-break-inside:avoid}}
+@media print{figure[data-kind="示意"] .code-block,figure[data-kind="互動"] .code-block,figure[data-kind="示意"] .fill-form-preview,figure[data-kind="互動"] .fill-form-preview{background:#eef3f9!important;color:#1a1a1a!important;border:1px solid #dee7ef!important}}
+@media print{figure[data-kind="示意"] .fill-form-input,figure[data-kind="互動"] .fill-form-input{border:1px solid #999!important;min-height:32px;background:#fff!important}}
+@media print{figure[data-kind="示意"] .fill-form-preview:empty::before,figure[data-kind="互動"] .fill-form-preview:empty::before{content:""}}</style>
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('line-stickers_prefs_v1')||'{}'),r=document.documentElement;if(p.theme&&p.theme!=='light')r.setAttribute('data-theme',p.theme);if(p.font&&p.font!=='md')r.setAttribute('data-font',p.font);if(p.os&&p.os!=='all')r.setAttribute('data-os',p.os)}catch(e){}})()</script>
 </head>
 <body>
 <style id="_gs">
@@ -236,194 +684,75 @@ textarea.fill-form-input{min-height:60px}
 </div>
 <script>
 (function(){const K='linestickers_auth',H='0d9099fca21f914a1d4ad2b6dc42dd3e26e1cc9dc10996c235a9e3d8b6e36ab2';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
-
 <a href="#main" class="skip-link">跳至主要內容</a>
-
-<header class="topbar">
-  <a href="https://skypai0326.github.io/courses/index.html" class="logo">弄一下工作室</a>
-  <div class="topbar-divider"></div>
-  <span class="topbar-sub">AI 自製 LINE 貼圖</span>
-  <div class="spacer"></div>
-  <span class="topbar-tag">Part 2 · 進階班</span>
-</header>
-<div class="progress-strip" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="prog"></div></div>
-
-<main id="main">
-
-<div class="page-hero">
-  <a href="module2.html" class="back-link"><span aria-hidden="true">←</span> 返回 Part 2 進階班</a>
-  <div class="hero-eyebrow">(07) · CH 2.7 · 40 分鐘</div>
-  <h1 class="lesson-title">多風格延伸——同角色 Q 版 / 寫實版 / 季節限定</h1>
-  <p class="lesson-tagline">「季節限定」不是「另一隻角色」。這 40 分鐘學一件事：在同一張角色設定卡的基礎上，延伸出 3 種風格的 prompt 模板，讓延伸版與原始日常版並排時，路人 3 秒內能認出是同一隻。</p>
-  <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap"><button class="print-btn" type="button" onclick="window.print()">列印這頁帶走</button><a href="#handout-section" class="print-btn" style="text-decoration:none">跳到 4 張紙本素材（可單張列印）</a></div>
-  <div class="outcomes">
-    <div class="outcomes-label">學習成果</div>
-    <div class="outcome-item">能寫出 3 種風格（Q 版 / 寫實版 / 季節限定）的延伸 prompt 模板，用「鎖 + 改」兩段結構</div>
-    <div class="outcome-item">當堂完成 1 張季節限定示範圖（粉紅水母），在「同隻」判準鎖死的前提下做變化</div>
-    <div class="outcome-item">能用 5 指標（水母）或 4 指標（橘貓）自查「同一隻」，通過路人 3 秒測試</div>
-  </div>
-  <div class="today-deliverables">
-    <div class="today-deliverables-label">下課前，你會帶走</div>
-    <ol class="today-deliverables-list">
-      <li>自己角色的日常 Q 版第 1 張 + 季節限定版第 1 張（同一個 Gemini 對話視窗內）</li>
-      <li>3 套延伸 prompt 模板（季節限定 / Q 版進階 / 寫實版）——課後延伸練習用</li>
-      <li>5 指標（水母）或 4 指標（橘貓）× 3 風格的勾選表（至少季節限定欄填完）</li>
-    </ol>
-    <p class="today-deliverables-note">Q 版進階版與寫實版的產出是課後延伸練習，當堂只做季節限定 1 張。</p>
-  </div>
-</div>
-
-<hr class="section-rule">
-
-<!-- ============================
-     SECTION 01 · 破題
-     ============================ -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(01) · 破題 · 4 分鐘</div>
-  <h2 class="section-heading">粉紅水母過聖誕節——你想做，但做出來變成另一隻</h2>
-  <div class="intro-band">
-    <div class="intro-label">為什麼這很重要</div>
-    <div class="intro-text">你在 LINE 商店看到一組「橘貓上班族聖誕限定」，買了，回去發現跟「橘貓上班族日常版」根本是兩隻貓——你覺得是詐騙。你現在要自己做多套貼圖，這件事不能讓你的用戶有同樣的感覺。</div>
-  </div>
-
-  <p class="body-text">粉紅水母今天要過聖誕節。你想做一張「水母纏著紅綠絲帶」當 12 月限定貼圖，送給朋友。你打開 Gemini，在跟 CH1-3 同一個對話視窗內續寫：「同一隻粉紅水母，觸手纏紅綠聖誕絲帶，比讚」。AI 給你一張——可愛是可愛，但你愣了一下：</p>
-
-  <div class="compare-grid">
-    <div class="compare-card">
-      <div class="compare-label">你以為 AI 記得的</div>
-      <div class="compare-item"><span>圓滑半球傘狀（原本的）</span></div>
-      <div class="compare-item"><span>半透明粉色 + 漸變水彩</span></div>
-      <div class="compare-item"><span>6 條觸手（原本的）</span></div>
-      <div class="compare-item"><span>半瞇圓眼神情溫和</span></div>
-    </div>
-    <div class="compare-card">
-      <div class="compare-label">AI 實際給你的</div>
-      <div class="compare-item"><span>傘狀變得比較尖</span></div>
-      <div class="compare-item"><span>半透明感不見了（變不透明粉紅色塊）</span></div>
-      <div class="compare-item"><span>觸手從 6 條變成 4 條</span></div>
-      <div class="compare-item"><span>漸變水彩變成扁平卡通</span></div>
-    </div>
-  </div>
-
-  <blockquote class="aside-tip">
-    <strong>CH2-7 核心規則：「鎖 1 條 + 動 4 條」</strong><br><br>
-    CH1-3 的 5 條判準（同隻 / 同風格 / 同比例 / 同視角 / 同色域）在多風格延伸時這樣用：<br>
-    第 1 條「同一隻」絕對鎖死——水母靠 <strong>5 個指標</strong>（傘狀 / 眼睛 / 配色 / 觸手條數 / <strong>透明度</strong>）守住。<br>
-    第 2–5 條（同風格 / 同比例 / 同視角 / 同色域）才是這單元<strong>主動改</strong>的對象。<br><br>
+<header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="index.html">AI 自製 LINE 貼圖 從 0 到上架的 1</a><span class="tag">第二章 · 2-7</span></header>
+<main data-正文="" id="main"><p data-kind="眉標">(07) · CH 2.7 · 40 分鐘</p><h1>多風格延伸——同角色 Q 版 / 寫實版 / 季節限定</h1><p data-kind="導言">「季節限定」不是「另一隻角色」。這 40 分鐘學一件事：在同一張角色設定卡的基礎上，延伸出 3 種風格的 prompt 模板，讓延伸版與原始日常版並排時，路人 3 秒內能認出是同一隻。</p><figure data-kind="互動" data-value="CH2-7.html#1"><button class="print-btn" onclick="window.print()" type="button">列印這頁帶走</button></figure><p><a href="#handout-section">跳到 4 張紙本素材（可單張列印）</a>
+</p><figure data-kind="示意"><div class="outcomes">
+<div class="outcomes-label">學習成果</div>
+<div class="outcome-item">能寫出 3 種風格（Q 版 / 寫實版 / 季節限定）的延伸 prompt 模板，用「鎖 + 改」兩段結構</div>
+<div class="outcome-item">當堂完成 1 張季節限定示範圖（粉紅水母），在「同隻」判準鎖死的前提下做變化</div>
+<div class="outcome-item">能用 5 指標（水母）或 4 指標（橘貓）自查「同一隻」，通過路人 3 秒測試</div>
+</div></figure><figure data-kind="示意"><div class="today-deliverables">
+<div class="today-deliverables-label">下課前，你會帶走</div>
+<ol class="today-deliverables-list">
+<li>自己角色的日常 Q 版第 1 張 + 季節限定版第 1 張（同一個 Gemini 對話視窗內）</li>
+<li>3 套延伸 prompt 模板（季節限定 / Q 版進階 / 寫實版）——課後延伸練習用</li>
+<li>5 指標（水母）或 4 指標（橘貓）× 3 風格的勾選表（至少季節限定欄填完）</li>
+</ol>
+<p class="today-deliverables-note">Q 版進階版與寫實版的產出是課後延伸練習，當堂只做季節限定 1 張。</p>
+</div></figure><p data-kind="眉標">(01) · 破題 · 4 分鐘</p><h2>粉紅水母過聖誕節——你想做，但做出來變成另一隻</h2><p data-kind="導言">為什麼這很重要</p><p data-kind="導言">你在 LINE 商店看到一組「橘貓上班族聖誕限定」，買了，回去發現跟「橘貓上班族日常版」根本是兩隻貓——你覺得是詐騙。你現在要自己做多套貼圖，這件事不能讓你的用戶有同樣的感覺。</p><p>粉紅水母今天要過聖誕節。你想做一張「水母纏著紅綠絲帶」當 12 月限定貼圖，送給朋友。你打開 Gemini，在跟 CH1-3 同一個對話視窗內續寫：「同一隻粉紅水母，觸手纏紅綠聖誕絲帶，比讚」。AI 給你一張——可愛是可愛，但你愣了一下：</p><p data-kind="範例">你以為 AI 記得的<br/>圓滑半球傘狀（原本的）<br/>半透明粉色 + 漸變水彩<br/>6 條觸手（原本的）<br/>半瞇圓眼神情溫和</p><p data-kind="範例">AI 實際給你的<br/>傘狀變得比較尖<br/>半透明感不見了（變不透明粉紅色塊）<br/>觸手從 6 條變成 4 條<br/>漸變水彩變成扁平卡通</p><blockquote><p><strong>CH2-7 核心規則：「鎖 1 條 + 動 4 條」</strong><br/><br/>
+    CH1-3 的 5 條判準（同隻 / 同風格 / 同比例 / 同視角 / 同色域）在多風格延伸時這樣用：<br/>
+    第 1 條「同一隻」絕對鎖死——水母靠 <strong>5 個指標</strong>（傘狀 / 眼睛 / 配色 / 觸手條數 / <strong>透明度</strong>）守住。<br/>
+    第 2–5 條（同風格 / 同比例 / 同視角 / 同色域）才是這單元<strong>主動改</strong>的對象。<br/><br/>
     不是「破壞一致性」，是「升級一致性」——角色辨識度與視覺風格可以分開動。
-  </blockquote>
-</section>
-
-<hr class="section-rule">
-
-<!-- ============================
-     SECTION 02 · 觀念
-     ============================ -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(02) · 觀念 · 8 分鐘</div>
-  <h2 class="section-heading">5 指標守同隻——水母版比橘貓多一個</h2>
-
-  <p class="body-text">CH1-3 教的「角色一致性檢查清單 5 條判準」，在多風格延伸時，第 1 條「同一隻」靠以下指標守住。</p>
-
-  <!-- 水母 5 指標 -->
-  <div class="checklist-card">
-    <div class="checklist-card-header">
-      <div class="checklist-card-title">粉紅水母「同一隻」5 指標（水母版獨有第 5 條）</div>
-      <div class="checklist-card-sub">3 種風格延伸時，這 5 個全部不能動</div>
-    </div>
-    <ul class="checklist-list">
-      <li class="checklist-item">
-        <span class="checklist-num">01</span>
-        <span class="checklist-key">傘狀形狀</span>
-        <span class="checklist-desc">圓滑半球傘狀——不能變尖錐、方形或扁平。Q 版傘狀佔身體 70%；寫實版傘狀佔 50%，但形狀仍要圓滑，不能突然變成尖頭水母。</span>
-      </li>
-      <li class="checklist-item">
-        <span class="checklist-num">02</span>
-        <span class="checklist-key">眼睛形狀</span>
-        <span class="checklist-desc">半瞇圓眼神情溫和——不能突然變成大圓眼、細線眼或無表情（寫實版最容易把這個跑掉）。</span>
-      </li>
-      <li class="checklist-item">
-        <span class="checklist-num">03</span>
-        <span class="checklist-key">配色</span>
-        <span class="checklist-desc">主色粉 #F8A6C0 + 副色淡紫 #E0C9F0。不能換成白色（寫實版天敵）、不能換成紅色（聖誕版天敵）。色相必須是粉色到淡紫這個區間。</span>
-      </li>
-      <li class="checklist-item">
-        <span class="checklist-num">04</span>
-        <span class="checklist-key">觸手條數</span>
-        <span class="checklist-desc">6 條，少一條或多一條都不過。Q 版觸手可以變短變粗，寫實版可以變細變長，但條數不能動。</span>
-      </li>
-      <li class="checklist-item">
-        <span class="checklist-num">05</span>
-        <span class="checklist-key" style="color:var(--c-main)">透明度一致</span>
-        <span class="checklist-desc"><strong>水母版獨有</strong>——傘狀與觸手必須保持 60–70% 不透明度的半透明感 + 漸變水彩風。這是水母的視覺 DNA。跑掉的水母（變成不透明粉紅色塊）等於變成粉紅軟糖，即使傘狀眼睛配色觸手條數都對，視覺上也不是「這隻」。</span>
-      </li>
-    </ul>
-  </div>
-
-  <blockquote class="aside-tip">
-    <strong>橘貓組：4 指標就夠</strong><br>橘貓的 4 指標：耳朵形狀 / 眼睛形狀 / 配色（橘色虎斑 + 白領巾）/ 配件（白領巾不能消失）。沒有透明度指標，因為橘貓是不透明扁平卡通風。本單元示範用水母，但「鎖 + 改」結構通用，差別只在你填哪幾個指標。
-  </blockquote>
-
-  <!-- 3 種風格定義 -->
-  <h3 style="font-family:'Shippori Mincho',serif;font-size:1.1rem;font-weight:700;color:var(--c-text);margin:28px 0 12px;line-height:1.4">3 種風格：動什麼、不動什麼</h3>
-
-  <div class="tool-grid">
-    <div class="tool-card">
-      <div class="tool-name">Q 版進階水母</div>
-      <div class="tool-tag">難度：中（在扁平與漸變間取平衡）</div>
-      <div class="tool-summary">動：傘狀更大更圓佔身體 75–80%、外輪廓加粗 4–5px、眼睛放大放圓、觸手變短變粗</div>
-      <div class="tool-list">
-        <div class="tool-list-item"><span class="tool-check">鎖</span><span class="tool-text"><span>配色（粉色）/ 觸手條數 6 條 / 半透明感 + 漸變水彩 / 傘狀基本形狀</span></span></div>
-        <div class="tool-list-item"><span class="tool-check">警</span><span class="tool-text"><span>Q 版的扁平簡化容易把半透明改成不透明——鎖段必須強調「漸變水彩風保留」</span></span></div>
-      </div>
-    </div>
-    <div class="tool-card">
-      <div class="tool-name">寫實版水母</div>
-      <div class="tool-tag">難度：高（最容易把「同隻」跑掉）</div>
-      <div class="tool-summary">動：傘狀佔 50%（接近真實水母比例）、觸手細長、移除外輪廓、加水流質感與立體光影</div>
-      <div class="tool-list">
-        <div class="tool-list-item"><span class="tool-check">鎖</span><span class="tool-text"><span>配色（粉色，不是透明白）/ 半瞇圓眼個性 / 觸手條數 6 條 / 半透明 + 漸變水彩</span></span></div>
-        <div class="tool-list-item"><span class="tool-check">警</span><span class="tool-text"><span>AI 看到「寫實水母」自動腦補 National Geographic 那種透明白無表情——配色 / 個性 / 透明度必須粗體強調</span></span></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="tool-card" style="margin-top:0">
-    <div class="tool-name">季節限定水母（當堂示範）</div>
-    <div class="tool-tag">難度：中（比前兩種相對簡單，當堂先做這個）</div>
-    <div class="tool-summary">動：加節慶道具（聖誕絲帶 / 紅包 / 蛋糕）、可改視角（3/4 面）、色域加節慶飽和色</div>
-    <div class="tool-list">
-      <div class="tool-list-item"><span class="tool-check">鎖</span><span class="tool-text"><span>角色本體 5 指標全部不動 / 體型比例用 Q 版基底 / 風格維持扁平卡通 + 漸變水彩</span></span></div>
-      <div class="tool-list-item"><span class="tool-check">警</span><span class="tool-text"><span>粉色與聖誕紅綠衝突——節慶色只用在道具與背景，主體粉色與半透明感保留</span></span></div>
-    </div>
-  </div>
-</section>
-
-<hr class="section-rule">
-
-<!-- ============================
-     SECTION 03 · 操作示範
-     ============================ -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(03) · 操作示範 · 15 分鐘</div>
-  <h2 class="section-heading">示範：粉紅水母聖誕限定——「鎖 + 改」結構延伸 prompt</h2>
-
-  <p class="body-text">我在 Gemini 同一個對話內，從粉紅水母 CH1-3 完成的「日常 Q 版 8 張」基礎上，延伸出聖誕限定 1 張。Q 版進階版與寫實版我口頭講操作要點，prompt 模板在紙本素材帶走課後練習。</p>
-
-  <div class="callout tip">
-    <div class="callout-icon" aria-hidden="true">💬</div>
-    <div class="callout-body"><strong>示範前提</strong>：你的 Gemini 對話視窗如果保留了 CH1-3 的 8 張水母 context，直接接著示範最強。如果對話遺失（關過視窗），用 CH2-6 教過的「上傳參考圖」手法救回：把 CH1-3 / CH2-6 存的水母 PNG 上傳到新對話，請 AI「依這隻畫聖誕限定版」。</div>
-  </div>
-
-  <div class="steps-wrap">
-    <div class="step-block">
-      <div class="step-circle">1</div>
-      <div class="step-content">
-        <div class="step-heading">寫「鎖 + 改」兩段延伸 prompt</div>
-        <div class="step-body">
-          <p style="font-size:.88rem;color:var(--c-text);line-height:1.9;margin-bottom:12px">延伸 prompt 的結構是兩段：第一段「鎖」寫不能動的 5 指標，第二段「改」才寫新增的節慶元素。不是自由發揮，是填空。</p>
-          <div class="code-block-wrapper">
-            <div class="code-block" id="prompt-xmas">保持原本那隻粉紅水母的所有設定：
+  </p></blockquote><p data-kind="眉標">(02) · 觀念 · 8 分鐘</p><h2>5 指標守同隻——水母版比橘貓多一個</h2><p>CH1-3 教的「角色一致性檢查清單 5 條判準」，在多風格延伸時，第 1 條「同一隻」靠以下指標守住。</p><figure data-kind="示意"><div class="checklist-card">
+<div class="checklist-card-header">
+<div class="checklist-card-title">粉紅水母「同一隻」5 指標（水母版獨有第 5 條）</div>
+<div class="checklist-card-sub">3 種風格延伸時，這 5 個全部不能動</div>
+</div>
+<ul class="checklist-list">
+<li class="checklist-item">
+<span class="checklist-num">01</span>
+<span class="checklist-key">傘狀形狀</span>
+<span class="checklist-desc">圓滑半球傘狀——不能變尖錐、方形或扁平。Q 版傘狀佔身體 70%；寫實版傘狀佔 50%，但形狀仍要圓滑，不能突然變成尖頭水母。</span>
+</li>
+<li class="checklist-item">
+<span class="checklist-num">02</span>
+<span class="checklist-key">眼睛形狀</span>
+<span class="checklist-desc">半瞇圓眼神情溫和——不能突然變成大圓眼、細線眼或無表情（寫實版最容易把這個跑掉）。</span>
+</li>
+<li class="checklist-item">
+<span class="checklist-num">03</span>
+<span class="checklist-key">配色</span>
+<span class="checklist-desc">主色粉 #F8A6C0 + 副色淡紫 #E0C9F0。不能換成白色（寫實版天敵）、不能換成紅色（聖誕版天敵）。色相必須是粉色到淡紫這個區間。</span>
+</li>
+<li class="checklist-item">
+<span class="checklist-num">04</span>
+<span class="checklist-key">觸手條數</span>
+<span class="checklist-desc">6 條，少一條或多一條都不過。Q 版觸手可以變短變粗，寫實版可以變細變長，但條數不能動。</span>
+</li>
+<li class="checklist-item">
+<span class="checklist-num">05</span>
+<span class="checklist-key" style="color:var(--c-main)">透明度一致</span>
+<span class="checklist-desc"><strong>水母版獨有</strong>——傘狀與觸手必須保持 60–70% 不透明度的半透明感 + 漸變水彩風。這是水母的視覺 DNA。跑掉的水母（變成不透明粉紅色塊）等於變成粉紅軟糖，即使傘狀眼睛配色觸手條數都對，視覺上也不是「這隻」。</span>
+</li>
+</ul>
+</div></figure><blockquote><p><strong>橘貓組：4 指標就夠</strong><br/>橘貓的 4 指標：耳朵形狀 / 眼睛形狀 / 配色（橘色虎斑 + 白領巾）/ 配件（白領巾不能消失）。沒有透明度指標，因為橘貓是不透明扁平卡通風。本單元示範用水母，但「鎖 + 改」結構通用，差別只在你填哪幾個指標。
+  </p></blockquote><h3>3 種風格：動什麼、不動什麼</h3><h3>Q 版進階水母 難度：中（在扁平與漸變間取平衡）</h3><p>動：傘狀更大更圓佔身體 75–80%、外輪廓加粗 4–5px、眼睛放大放圓、觸手變短變粗</p><figure data-kind="示意"><div class="tool-list">
+<div class="tool-list-item"><span class="tool-check">鎖</span><span class="tool-text"><span>配色（粉色）/ 觸手條數 6 條 / 半透明感 + 漸變水彩 / 傘狀基本形狀</span></span></div>
+<div class="tool-list-item"><span class="tool-check">警</span><span class="tool-text"><span>Q 版的扁平簡化容易把半透明改成不透明——鎖段必須強調「漸變水彩風保留」</span></span></div>
+</div></figure><h3>寫實版水母 難度：高（最容易把「同隻」跑掉）</h3><p>動：傘狀佔 50%（接近真實水母比例）、觸手細長、移除外輪廓、加水流質感與立體光影</p><figure data-kind="示意"><div class="tool-list">
+<div class="tool-list-item"><span class="tool-check">鎖</span><span class="tool-text"><span>配色（粉色，不是透明白）/ 半瞇圓眼個性 / 觸手條數 6 條 / 半透明 + 漸變水彩</span></span></div>
+<div class="tool-list-item"><span class="tool-check">警</span><span class="tool-text"><span>AI 看到「寫實水母」自動腦補 National Geographic 那種透明白無表情——配色 / 個性 / 透明度必須粗體強調</span></span></div>
+</div></figure><figure data-kind="示意"><div class="tool-card" style="margin-top:0">
+<div class="tool-name">季節限定水母（當堂示範）</div>
+<div class="tool-tag">難度：中（比前兩種相對簡單，當堂先做這個）</div>
+<div class="tool-summary">動：加節慶道具（聖誕絲帶 / 紅包 / 蛋糕）、可改視角（3/4 面）、色域加節慶飽和色</div>
+<div class="tool-list">
+<div class="tool-list-item"><span class="tool-check">鎖</span><span class="tool-text"><span>角色本體 5 指標全部不動 / 體型比例用 Q 版基底 / 風格維持扁平卡通 + 漸變水彩</span></span></div>
+<div class="tool-list-item"><span class="tool-check">警</span><span class="tool-text"><span>粉色與聖誕紅綠衝突——節慶色只用在道具與背景，主體粉色與半透明感保留</span></span></div>
+</div>
+</div></figure><p data-kind="眉標">(03) · 操作示範 · 15 分鐘</p><h2>示範：粉紅水母聖誕限定——「鎖 + 改」結構延伸 prompt</h2><p>我在 Gemini 同一個對話內，從粉紅水母 CH1-3 完成的「日常 Q 版 8 張」基礎上，延伸出聖誕限定 1 張。Q 版進階版與寫實版我口頭講操作要點，prompt 模板在紙本素材帶走課後練習。</p><section data-kind="重點"><section data-kind="重點"><p>💬</p></section><section data-kind="重點"><p><strong>示範前提</strong>：你的 Gemini 對話視窗如果保留了 CH1-3 的 8 張水母 context，直接接著示範最強。如果對話遺失（關過視窗），用 CH2-6 教過的「上傳參考圖」手法救回：把 CH1-3 / CH2-6 存的水母 PNG 上傳到新對話，請 AI「依這隻畫聖誕限定版」。</p></section></section><section data-kind="步驟" data-label="1"><h3>寫「鎖 + 改」兩段延伸 prompt</h3><p>延伸 prompt 的結構是兩段：第一段「鎖」寫不能動的 5 指標，第二段「改」才寫新增的節慶元素。不是自由發揮，是填空。</p><pre data-kind="複製">保持原本那隻粉紅水母的所有設定：
 - 傘狀：圓滑半球（不能變尖錐或方形）
 - 眼睛：半瞇圓眼神情溫和
 - 配色：粉 #F8A6C0 主色 + 淡紫 #E0C9F0 副色（漸變水彩風）
@@ -441,83 +770,49 @@ textarea.fill-form-input{min-height:60px}
 特別強調：傘狀與觸手必須維持半透明感（60-70% 不透明度），
 不要變成不透明色塊。粉色主色不能被聖誕紅蓋掉。
 
-其他不變。產 1 張。</div>
-            <button class="copy-btn" type="button" onclick="copyCode('prompt-xmas',this)">複製</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="step-block">
-      <div class="step-circle">2</div>
-      <div class="step-content">
-        <div class="step-heading">產出後立刻 5 指標自查</div>
-        <div class="step-body">
-          <p style="font-size:.88rem;color:var(--c-text);line-height:1.9;margin-bottom:12px">把延伸版（聖誕）跟原始日常 Q 版第 1 張並排。逐一比對下面 5 個指標，全過才算「同一隻」。</p>
-          <div class="checklist-card">
-            <div class="checklist-card-header">
-              <div class="checklist-card-title">3 風格辨識度自查表（水母版）</div>
-              <div class="checklist-card-sub">通過標準：5 個指標全過才算「同隻」，任一條跑掉立刻補張</div>
-            </div>
-            <ul class="checklist-list">
-              <li class="checklist-item">
-                <span class="checklist-num">01</span>
-                <span class="checklist-key">傘狀形狀</span>
-                <span class="checklist-desc">看傘狀輪廓是否仍是圓滑半球，不能變成尖錐、方形或扁平。</span>
-              </li>
-              <li class="checklist-item">
-                <span class="checklist-num">02</span>
-                <span class="checklist-key">眼睛形狀</span>
-                <span class="checklist-desc">看是否仍是半瞇圓眼神情溫和，不能突然變成大圓眼或細線。</span>
-              </li>
-              <li class="checklist-item">
-                <span class="checklist-num">03</span>
-                <span class="checklist-key">配色</span>
-                <span class="checklist-desc">主色粉 #F8A6C0 + 副色淡紫 #E0C9F0。色相必須在粉色到淡紫區間，不能換成紅色或白色。</span>
-              </li>
-              <li class="checklist-item">
-                <span class="checklist-num">04</span>
-                <span class="checklist-key">觸手條數</span>
-                <span class="checklist-desc">數觸手是否仍是 6 條。少 1 條或多 1 條 = 不及格，立刻補張。</span>
-              </li>
-              <li class="checklist-item">
-                <span class="checklist-num">05</span>
-                <span class="checklist-key" style="color:var(--c-main)">透明度一致</span>
-                <span class="checklist-desc"><strong>水母版獨有</strong>——傘狀與觸手是否保持半透明（60–70% 不透明度）+ 漸變水彩風。不能變成不透明色塊，漸變水彩不能變成扁平色塊或厚塗。</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="step-block">
-      <div class="step-circle">3</div>
-      <div class="step-content">
-        <div class="step-heading">路人 3 秒測試（最終驗收）</div>
-        <div class="step-body">
-          <div class="test-box">
-            <div class="test-box-title">3 秒測試執行方式</div>
-            <div class="test-box-body">
-              <p style="margin-bottom:10px">把日常 Q 版第 1 張 + 延伸版（聖誕版）並排，找一個<strong>沒看過你角色的人</strong>（家人、隔壁排學員、講師），讓他看 3 秒，問一句：</p>
-              <p style="font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;text-align:center;margin:14px 0;color:var(--c-text)">「這兩張是同一隻嗎？」</p>
-              <div class="test-result" style="background:var(--c-bg)">答「是」→ 通過</div>
-              <div class="test-result" style="background:var(--c-surface)">答「不確定」/「好像是」→ 補張，5 指標重查</div>
-              <div class="test-result" style="background:var(--c-surface)">答「不是」→ 整個延伸版重做，回去檢查延伸 prompt 的「鎖」段有沒有漏寫（水母特別檢查透明度）</div>
-            </div>
-          </div>
-          <p class="body-text">3 秒不是隨便定的。LINE 用戶在貼圖商店瀏覽時就是 3 秒掃一張縮圖。3 秒認不出是同一隻 = 辨識度不夠強。</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 課後延伸 prompt 模板 (口頭講) -->
-  <h3 style="font-family:'Shippori Mincho',serif;font-size:1.1rem;font-weight:700;color:var(--c-text);margin:28px 0 12px;line-height:1.4">Q 版進階版 + 寫實版：口頭講要點，模板帶走</h3>
-  <p class="body-text">當堂不做這 2 種，但要知道怎麼寫。模板在第 6 節紙本素材，帶回去課後練習。</p>
-
-  <div class="code-block-wrapper">
-    <div class="code-block" id="prompt-chibi">【Q 版進階版水母 — 課後練習用】
+其他不變。產 1 張。</pre></section><section data-kind="步驟" data-label="2"><h3>產出後立刻 5 指標自查</h3><p>把延伸版（聖誕）跟原始日常 Q 版第 1 張並排。逐一比對下面 5 個指標，全過才算「同一隻」。</p><figure data-kind="示意"><div class="checklist-card">
+<div class="checklist-card-header">
+<div class="checklist-card-title">3 風格辨識度自查表（水母版）</div>
+<div class="checklist-card-sub">通過標準：5 個指標全過才算「同隻」，任一條跑掉立刻補張</div>
+</div>
+<ul class="checklist-list">
+<li class="checklist-item">
+<span class="checklist-num">01</span>
+<span class="checklist-key">傘狀形狀</span>
+<span class="checklist-desc">看傘狀輪廓是否仍是圓滑半球，不能變成尖錐、方形或扁平。</span>
+</li>
+<li class="checklist-item">
+<span class="checklist-num">02</span>
+<span class="checklist-key">眼睛形狀</span>
+<span class="checklist-desc">看是否仍是半瞇圓眼神情溫和，不能突然變成大圓眼或細線。</span>
+</li>
+<li class="checklist-item">
+<span class="checklist-num">03</span>
+<span class="checklist-key">配色</span>
+<span class="checklist-desc">主色粉 #F8A6C0 + 副色淡紫 #E0C9F0。色相必須在粉色到淡紫區間，不能換成紅色或白色。</span>
+</li>
+<li class="checklist-item">
+<span class="checklist-num">04</span>
+<span class="checklist-key">觸手條數</span>
+<span class="checklist-desc">數觸手是否仍是 6 條。少 1 條或多 1 條 = 不及格，立刻補張。</span>
+</li>
+<li class="checklist-item">
+<span class="checklist-num">05</span>
+<span class="checklist-key" style="color:var(--c-main)">透明度一致</span>
+<span class="checklist-desc"><strong>水母版獨有</strong>——傘狀與觸手是否保持半透明（60–70% 不透明度）+ 漸變水彩風。不能變成不透明色塊，漸變水彩不能變成扁平色塊或厚塗。</span>
+</li>
+</ul>
+</div></figure></section><section data-kind="步驟" data-label="3"><h3>路人 3 秒測試（最終驗收）</h3><figure data-kind="示意"><div class="test-box">
+<div class="test-box-title">3 秒測試執行方式</div>
+<div class="test-box-body">
+<p style="margin-bottom:10px">把日常 Q 版第 1 張 + 延伸版（聖誕版）並排，找一個<strong>沒看過你角色的人</strong>（家人、隔壁排學員、講師），讓他看 3 秒，問一句：</p>
+<p style="font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;text-align:center;margin:14px 0;color:var(--c-text)">「這兩張是同一隻嗎？」</p>
+<div class="test-result" style="background:var(--c-bg)">答「是」→ 通過</div>
+<div class="test-result" style="background:var(--c-surface)">答「不確定」/「好像是」→ 補張，5 指標重查</div>
+<div class="test-result" style="background:var(--c-surface)">答「不是」→ 整個延伸版重做，回去檢查延伸 prompt 的「鎖」段有沒有漏寫（水母特別檢查透明度）</div>
+</div>
+</div></figure><p>3 秒不是隨便定的。LINE 用戶在貼圖商店瀏覽時就是 3 秒掃一張縮圖。3 秒認不出是同一隻 = 辨識度不夠強。</p></section><h3>Q 版進階版 + 寫實版：口頭講要點，模板帶走</h3><p>當堂不做這 2 種，但要知道怎麼寫。模板在第 6 節紙本素材，帶回去課後練習。</p><figure data-kind="示意"><div class="code-block-wrapper">
+<div class="code-block" id="prompt-chibi">【Q 版進階版水母 — 課後練習用】
 保持原本那隻粉紅水母的所有設定（5 指標：傘狀、眼睛、配色、
 觸手條數 6 條、半透明 + 漸變水彩風全部不變），
 這次做【超 Q 版】：
@@ -529,11 +824,9 @@ textarea.fill-form-input{min-height:60px}
 特別強調：Q 版不等於完全扁平——漸變水彩風與半透明感仍要保留。
 
 其他不變。產 1 張。</div>
-    <button class="copy-btn" type="button" onclick="copyCode('prompt-chibi',this)">複製</button>
-  </div>
 
-  <div class="code-block-wrapper">
-    <div class="code-block" id="prompt-realistic">【寫實版水母 — 課後練習用（難度最高）】
+</div></figure><figure data-kind="示意"><div class="code-block-wrapper">
+<div class="code-block" id="prompt-realistic">【寫實版水母 — 課後練習用（難度最高）】
 保持原本那隻粉紅水母的所有設定：
 - 配色：粉 #F8A6C0 主色 + 淡紫 #E0C9F0 副色
   （必須是粉色，不是 National Geographic 真實水母的透明白）
@@ -551,159 +844,72 @@ textarea.fill-form-input{min-height:60px}
 只是比例與質感更細緻。不是 National Geographic 那種透實水母。
 
 其他不變。產 1 張。</div>
-    <button class="copy-btn" type="button" onclick="copyCode('prompt-realistic',this)">複製</button>
-  </div>
 
-  <div class="callout key">
-    <div class="callout-icon" aria-hidden="true">⚠️</div>
-    <div class="callout-body"><strong>寫實版難度警告</strong>：5 指標中「同隻」最難守。AI 看到「寫實水母」會自動腦補成透明白無表情的 National Geographic 風，把配色與個性全部洗掉。產出後 5 指標必須逐一比對，跑掉就補張，補 3 次還跑就在 prompt 把「配色不變」「半瞇圓眼不變」「半透明感保留」用粗體大寫強調。</div>
-  </div>
-
-  <!-- fill-form 互動 -->
-  <h3 style="font-family:'Shippori Mincho',serif;font-size:1.1rem;font-weight:700;color:var(--c-text);margin:28px 0 12px;line-height:1.4">互動填空：組合自己的延伸 Prompt</h3>
-  <p class="body-text">選好風格和季節主題，填入你角色的指標，按「組合 Prompt」一鍵複製到剪貼簿。</p>
-
-  <div class="fill-form">
-    <div class="fill-form-title">3 風格延伸 Prompt 組合器</div>
-    <div class="fill-form-desc">你的角色是水母？橘貓？還是自選角色？填入對應指標就能生成「鎖 + 改」結構的延伸 Prompt。</div>
-
-    <div class="fill-form-row">
-      <label class="fill-form-label">角色名稱 <span class="fill-form-hint">例如：粉紅水母、橘貓、柴犬上班族</span></label>
-      <input type="text" class="fill-form-input" id="ff-char" placeholder="粉紅水母">
-    </div>
-
-    <div class="fill-form-row">
-      <label class="fill-form-label">「同一隻」鎖定指標 <span class="fill-form-hint">水母填 5 個、橘貓填 4 個、自選角色填關鍵特徵</span></label>
-      <textarea class="fill-form-input" id="ff-lock" placeholder="傘狀：圓滑半球&#10;眼睛：半瞇圓眼&#10;配色：粉 #F8A6C0 + 淡紫 #E0C9F0&#10;觸手條數：6 條&#10;透明度：60-70% 半透明 + 漸變水彩"></textarea>
-    </div>
-
-    <div class="fill-form-row">
-      <label class="fill-form-label">風格選擇 <span class="fill-form-hint">季節限定 / Q 版進階 / 寫實版</span></label>
-      <select class="fill-form-input" id="ff-style">
-        <option value="seasonal">季節限定（當堂練習）</option>
-        <option value="chibi">Q 版進階（課後練習）</option>
-        <option value="realistic">寫實版（課後練習）</option>
-      </select>
-    </div>
-
-    <div class="fill-form-row" id="ff-season-row">
-      <label class="fill-form-label">季節主題 <span class="fill-form-hint">聖誕 / 新年 / 生日 選一個</span></label>
-      <select class="fill-form-input" id="ff-season">
-        <option value="xmas">聖誕節（紅綠絲帶 + 雪花）</option>
-        <option value="newyear">新年（紅包吊飾 + 金色）</option>
-        <option value="birthday">生日（蛋糕飄浮頭頂 + 蠟燭）</option>
-      </select>
-    </div>
-
-    <button class="fill-form-build" type="button" id="ff-build-btn" onclick="buildPrompt()">組合 Prompt 並複製</button>
-    <div class="fill-form-preview" id="ff-preview"></div>
-  </div>
-</section>
-
-<hr class="section-rule">
-
-<!-- ============================
-     SECTION 04 · 動手練習
-     ============================ -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(04) · 動手練習 · 10 分鐘</div>
-  <h2 class="section-heading">換你做：用自己的角色產 1 張季節限定版</h2>
-
-  <div class="callout info">
-    <div class="callout-icon" aria-hidden="true">🎯</div>
-    <div class="callout-body"><strong>當堂只做 1 件事</strong>：用你 CH1-3 的角色（不是水母示範角色）+ 延伸 prompt → 產出 1 張季節限定版。Q 版進階版與寫實版是課後延伸練習，當堂時間不夠做 3 種。</div>
-  </div>
-
-  <div class="scenario-grid">
-    <div class="scenario-row">
-      <div class="scenario-task">第 0–3 分鐘</div>
-      <div class="scenario-pick">寫延伸 prompt（用「鎖 + 改」結構，把模板貼到你的對話視窗）。最常卡的地方：「鎖」段忘記寫透明度（水母組）或忘記寫配件（橘貓組）。</div>
-    </div>
-    <div class="scenario-row">
-      <div class="scenario-task">第 3–6 分鐘</div>
-      <div class="scenario-pick">產出第 1 張，立刻 5 指標自查（水母）或 4 指標自查（橘貓）。不要跳到下一張——先查上一張。</div>
-    </div>
-    <div class="scenario-row">
-      <div class="scenario-task">第 6–8 分鐘</div>
-      <div class="scenario-pick">跑掉就補張（CH1-3 教過的「上一張的 X 跟原本不一樣，請參考原本 X 重畫」句型）；沒跑掉就找旁邊排的學員做 3 秒測試。</div>
-    </div>
-    <div class="scenario-row">
-      <div class="scenario-task">第 8–10 分鐘</div>
-      <div class="scenario-pick">通過 3 秒測試的可以試另一個季節（生日 / 新年）；還沒通過的繼續補張。時間到還沒完成不用慌——當堂硬產出是「能寫出 3 套 prompt 模板 + 1 張季節限定」，不是「完美一張」。</div>
-    </div>
-  </div>
-
-  <!-- 季節主題選項 -->
-  <h3 style="font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;color:var(--c-text);margin:24px 0 10px;line-height:1.4">季節主題自選 1 個</h3>
-  <table>
-    <thead>
-      <tr><th>主題</th><th>水母版道具</th><th>橘貓版道具</th><th>色域加什麼</th></tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>聖誕節</strong></td><td>紅綠絲帶纏觸手（2–3 條）+ 淡綠雪花背景</td><td>聖誕帽 + 白色雪花背景</td><td>飽和紅綠（道具用，主體色保留）</td></tr>
-      <tr><td><strong>新年</strong></td><td>紅包做成吊飾（傘狀下方）+ 金色點綴</td><td>春聯橫幅 + 鞭炮</td><td>紅金色（道具用）</td></tr>
-      <tr><td><strong>生日</strong></td><td>蛋糕飄浮在傘狀頭頂（水母變蛋糕底座）+ 蠟燭</td><td>派對帽 + 彩帶</td><td>粉黃藍彩色（蠟燭火光 + 彩帶）</td></tr>
-    </tbody>
-  </table>
-
-  <!-- 額度耗盡備援 -->
-  <div class="callout tip">
-    <div class="callout-icon" aria-hidden="true">🔋</div>
-    <div class="callout-body">
-      <strong>額度耗盡備援</strong><br>
-      第 1 備援：切 ChatGPT，上傳 CH1-3 第 1 張當參考圖，請它畫季節限定版。<br>
-      第 2 備援：下載講師預備的「水母 3 風格延伸示範圖包」當素材，課後額度恢復再補自己的。<br>
+</div></figure><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p><strong>寫實版難度警告</strong>：5 指標中「同隻」最難守。AI 看到「寫實水母」會自動腦補成透明白無表情的 National Geographic 風，把配色與個性全部洗掉。產出後 5 指標必須逐一比對，跑掉就補張，補 3 次還跑就在 prompt 把「配色不變」「半瞇圓眼不變」「半透明感保留」用粗體大寫強調。</p></section></section><h3>互動填空：組合自己的延伸 Prompt</h3><p>選好風格和季節主題，填入你角色的指標，按「組合 Prompt」一鍵複製到剪貼簿。</p><figure data-kind="互動" data-value="CH2-7.html#2"><div class="fill-form">
+<div class="fill-form-title">3 風格延伸 Prompt 組合器</div>
+<div class="fill-form-desc">你的角色是水母？橘貓？還是自選角色？填入對應指標就能生成「鎖 + 改」結構的延伸 Prompt。</div>
+<div class="fill-form-row">
+<label class="fill-form-label">角色名稱 <span class="fill-form-hint">例如：粉紅水母、橘貓、柴犬上班族</span></label>
+<input class="fill-form-input" id="ff-char" placeholder="粉紅水母" type="text"/>
+</div>
+<div class="fill-form-row">
+<label class="fill-form-label">「同一隻」鎖定指標 <span class="fill-form-hint">水母填 5 個、橘貓填 4 個、自選角色填關鍵特徵</span></label>
+<textarea class="fill-form-input" id="ff-lock" placeholder="傘狀：圓滑半球
+眼睛：半瞇圓眼
+配色：粉 #F8A6C0 + 淡紫 #E0C9F0
+觸手條數：6 條
+透明度：60-70% 半透明 + 漸變水彩"></textarea>
+</div>
+<div class="fill-form-row">
+<label class="fill-form-label">風格選擇 <span class="fill-form-hint">季節限定 / Q 版進階 / 寫實版</span></label>
+<select class="fill-form-input" id="ff-style">
+<option value="seasonal">季節限定（當堂練習）</option>
+<option value="chibi">Q 版進階（課後練習）</option>
+<option value="realistic">寫實版（課後練習）</option>
+</select>
+</div>
+<div class="fill-form-row" id="ff-season-row">
+<label class="fill-form-label">季節主題 <span class="fill-form-hint">聖誕 / 新年 / 生日 選一個</span></label>
+<select class="fill-form-input" id="ff-season">
+<option value="xmas">聖誕節（紅綠絲帶 + 雪花）</option>
+<option value="newyear">新年（紅包吊飾 + 金色）</option>
+<option value="birthday">生日（蛋糕飄浮頭頂 + 蠟燭）</option>
+</select>
+</div>
+<button class="fill-form-build" id="ff-build-btn" onclick="buildPrompt()" type="button">組合 Prompt 並複製</button>
+<div class="fill-form-preview" id="ff-preview"></div>
+</div></figure><p data-kind="眉標">(04) · 動手練習 · 10 分鐘</p><h2>換你做：用自己的角色產 1 張季節限定版</h2><section data-kind="重點"><section data-kind="重點"><p>🎯</p></section><section data-kind="重點"><p><strong>當堂只做 1 件事</strong>：用你 CH1-3 的角色（不是水母示範角色）+ 延伸 prompt → 產出 1 張季節限定版。Q 版進階版與寫實版是課後延伸練習，當堂時間不夠做 3 種。</p></section></section><table><tbody><tr><th>第 0–3 分鐘</th><td>寫延伸 prompt（用「鎖 + 改」結構，把模板貼到你的對話視窗）。最常卡的地方：「鎖」段忘記寫透明度（水母組）或忘記寫配件（橘貓組）。</td></tr><tr><th>第 3–6 分鐘</th><td>產出第 1 張，立刻 5 指標自查（水母）或 4 指標自查（橘貓）。不要跳到下一張——先查上一張。</td></tr><tr><th>第 6–8 分鐘</th><td>跑掉就補張（CH1-3 教過的「上一張的 X 跟原本不一樣，請參考原本 X 重畫」句型）；沒跑掉就找旁邊排的學員做 3 秒測試。</td></tr><tr><th>第 8–10 分鐘</th><td>通過 3 秒測試的可以試另一個季節（生日 / 新年）；還沒通過的繼續補張。時間到還沒完成不用慌——當堂硬產出是「能寫出 3 套 prompt 模板 + 1 張季節限定」，不是「完美一張」。</td></tr></tbody></table><h3>季節主題自選 1 個</h3><table>
+<thead>
+<tr><th>主題</th><th>水母版道具</th><th>橘貓版道具</th><th>色域加什麼</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>聖誕節</strong></td><td>紅綠絲帶纏觸手（2–3 條）+ 淡綠雪花背景</td><td>聖誕帽 + 白色雪花背景</td><td>飽和紅綠（道具用，主體色保留）</td></tr>
+<tr><td><strong>新年</strong></td><td>紅包做成吊飾（傘狀下方）+ 金色點綴</td><td>春聯橫幅 + 鞭炮</td><td>紅金色（道具用）</td></tr>
+<tr><td><strong>生日</strong></td><td>蛋糕飄浮在傘狀頭頂（水母變蛋糕底座）+ 蠟燭</td><td>派對帽 + 彩帶</td><td>粉黃藍彩色（蠟燭火光 + 彩帶）</td></tr>
+</tbody>
+</table><section data-kind="重點"><section data-kind="重點"><p>🔋</p></section><section data-kind="重點"><p><strong>額度耗盡備援</strong><br/>
+      第 1 備援：切 ChatGPT，上傳 CH1-3 第 1 張當參考圖，請它畫季節限定版。<br/>
+      第 2 備援：下載講師預備的「水母 3 風格延伸示範圖包」當素材，課後額度恢復再補自己的。<br/>
       第 3 選項：放棄當堂，回家額度恢復後做。CH2-8 結訓不依賴本單元產出。
-    </div>
-  </div>
-</section>
-
-<hr class="section-rule">
-
-<!-- ============================
-     SECTION 05 · 檢核
-     ============================ -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(05) · 檢核 · 3 分鐘</div>
-  <h2 class="section-heading">下課前自查：5 題，至少 4 題「能」才合格</h2>
-
-  <ul class="check-list">
-    <li>能寫出「鎖 + 改」結構的延伸 prompt（不只是「水母纏聖誕絲帶」，而是有明確列出鎖的指標 + 改的風格部分）</li>
-    <li>能說出多風格延伸的「鎖 1 條動 4 條」原則：5 條判準裡只有第 1 條「同隻」鎖死，其他 4 條（同風格 / 同比例 / 同視角 / 同色域）才是這單元主動改的</li>
-    <li>能說出水母版的 5 指標：傘狀形狀 / 眼睛形狀 / 配色 / 觸手條數 / 透明度一致（橘貓組則是 4 指標：耳朵 / 眼睛 / 配色 / 配件）</li>
-    <li>能執行 3 秒測試：找一個沒看過你角色的人看 3 秒，問「這兩張是同一隻嗎」</li>
-    <li>能說出 3 種風格各自的 prompt 要點：Q 版（更圓更短像玩具）、寫實版（接近真實比例但配色個性不變）、季節限定（加道具不改本體）；且當堂優先完成 1 張季節限定，Q 版 / 寫實版作課後延伸練習</li>
-  </ul>
-
-  <blockquote class="aside-tip">
-    <strong>可被講師檢查的成果</strong><br>你的 Gemini 對話視窗有「日常 Q 版第 1 張 + 季節限定 1 張」並排（當堂硬產出）。能對著兩張圖口述「這兩張通過指標自查 / 沒通過第 X 指標所以要補張」。帶走 3 套延伸 prompt 模板（季節限定 / Q 版進階 / 寫實版）。
-  </blockquote>
-</section>
-
-<hr class="section-rule">
-
-<!-- ============================
-     SECTION 06 · 紙本素材
-     ============================ -->
-<section class="lesson-section" id="handout-section">
-  <div class="section-eyebrow">(06) · 紙本素材 · 帶走</div>
-  <h2 class="section-heading">4 張課堂紙本素材</h2>
-  <p class="body-text">以下 4 份素材可在頁面頂端按「列印這頁帶走」一次列印，或點各素材右上角的列印按鈕單獨列印。</p>
-
-  <!-- Handout A：季節限定 prompt 模板 -->
-  <div class="handout-card" id="handout-seasonal">
-    <div class="handout-header">
-      <div>
-        <div class="handout-tag">素材 A · 列印帶走</div>
-        <h3 class="handout-title">3 風格 Prompt 模板（水母版）</h3>
-      </div>
-      <button class="handout-print" type="button" onclick="window.print()">列印</button>
-    </div>
-    <div class="handout-body">
-      <div class="handout-intro">「鎖 + 改」兩段結構，<strong>鎖段</strong>填不能動的指標，改段填這次新增的東西。水母版必須在鎖段加透明度那一行。</div>
-
-      <p style="font-size:.85rem;font-weight:700;color:var(--c-text);margin-bottom:6px">模板 1：季節限定版（當堂練習，最簡單）</p>
-      <pre style="background:#eef3f9;border:1px solid var(--c-border-soft);border-radius:var(--radius);padding:14px 16px;font-size:.8rem;line-height:1.75;white-space:pre-wrap;word-break:break-word;margin-bottom:14px">保持原本那隻＿＿（角色名）的所有設定：
+    </p></section></section><p data-kind="眉標">(05) · 檢核 · 3 分鐘</p><h2>下課前自查：5 題，至少 4 題「能」才合格</h2><ul>
+<li>能寫出「鎖 + 改」結構的延伸 prompt（不只是「水母纏聖誕絲帶」，而是有明確列出鎖的指標 + 改的風格部分）</li>
+<li>能說出多風格延伸的「鎖 1 條動 4 條」原則：5 條判準裡只有第 1 條「同隻」鎖死，其他 4 條（同風格 / 同比例 / 同視角 / 同色域）才是這單元主動改的</li>
+<li>能說出水母版的 5 指標：傘狀形狀 / 眼睛形狀 / 配色 / 觸手條數 / 透明度一致（橘貓組則是 4 指標：耳朵 / 眼睛 / 配色 / 配件）</li>
+<li>能執行 3 秒測試：找一個沒看過你角色的人看 3 秒，問「這兩張是同一隻嗎」</li>
+<li>能說出 3 種風格各自的 prompt 要點：Q 版（更圓更短像玩具）、寫實版（接近真實比例但配色個性不變）、季節限定（加道具不改本體）；且當堂優先完成 1 張季節限定，Q 版 / 寫實版作課後延伸練習</li>
+</ul><blockquote><p><strong>可被講師檢查的成果</strong><br/>你的 Gemini 對話視窗有「日常 Q 版第 1 張 + 季節限定 1 張」並排（當堂硬產出）。能對著兩張圖口述「這兩張通過指標自查 / 沒通過第 X 指標所以要補張」。帶走 3 套延伸 prompt 模板（季節限定 / Q 版進階 / 寫實版）。
+  </p></blockquote><p data-kind="眉標">(06) · 紙本素材 · 帶走</p><h2>4 張課堂紙本素材</h2><p>以下 4 份素材可在頁面頂端按「列印這頁帶走」一次列印，或點各素材右上角的列印按鈕單獨列印。</p><figure data-kind="示意"><div class="handout-card" id="handout-seasonal">
+<div class="handout-header">
+<div>
+<div class="handout-tag">素材 A · 列印帶走</div>
+<h3 class="handout-title">3 風格 Prompt 模板（水母版）</h3>
+</div>
+<button class="handout-print" type="button">列印</button>
+</div>
+<div class="handout-body">
+<div class="handout-intro">「鎖 + 改」兩段結構，<strong>鎖段</strong>填不能動的指標，改段填這次新增的東西。水母版必須在鎖段加透明度那一行。</div>
+<p style="font-size:.85rem;font-weight:700;color:var(--c-text);margin-bottom:6px">模板 1：季節限定版（當堂練習，最簡單）</p>
+<pre style="background:#eef3f9;border:1px solid var(--c-border-soft);border-radius:var(--radius);padding:14px 16px;font-size:.8rem;line-height:1.75;white-space:pre-wrap;word-break:break-word;margin-bottom:14px">保持原本那隻＿＿（角色名）的所有設定：
 - 形狀指標：＿＿
 - 眼睛指標：＿＿
 - 配色：＿＿
@@ -719,9 +925,8 @@ textarea.fill-form-input{min-height:60px}
 
 特別強調：半透明感保留，主體配色不能被節慶色蓋掉。
 其他不變。產 1 張。</pre>
-
-      <p style="font-size:.85rem;font-weight:700;color:var(--c-text);margin-bottom:6px">模板 2：Q 版進階版（課後練習）</p>
-      <pre style="background:#eef3f9;border:1px solid var(--c-border-soft);border-radius:var(--radius);padding:14px 16px;font-size:.8rem;line-height:1.75;white-space:pre-wrap;word-break:break-word;margin-bottom:14px">保持 5 指標（傘狀 / 眼睛 / 配色 / 觸手條數 6 條 / 半透明 + 漸變水彩）。
+<p style="font-size:.85rem;font-weight:700;color:var(--c-text);margin-bottom:6px">模板 2：Q 版進階版（課後練習）</p>
+<pre style="background:#eef3f9;border:1px solid var(--c-border-soft);border-radius:var(--radius);padding:14px 16px;font-size:.8rem;line-height:1.75;white-space:pre-wrap;word-break:break-word;margin-bottom:14px">保持 5 指標（傘狀 / 眼睛 / 配色 / 觸手條數 6 條 / 半透明 + 漸變水彩）。
 這次做超 Q 版：
 - 傘狀佔身體 75-80%（更圓更大像玩具）
 - 觸手變短變粗
@@ -729,9 +934,8 @@ textarea.fill-form-input{min-height:60px}
 - 眼睛放大到佔傘狀 1/3
 特別強調：Q 版不等於完全扁平，漸變水彩與半透明感保留。
 其他不變。產 1 張。</pre>
-
-      <p style="font-size:.85rem;font-weight:700;color:var(--c-text);margin-bottom:6px">模板 3：寫實版（課後練習，難度最高）</p>
-      <pre style="background:#eef3f9;border:1px solid var(--c-border-soft);border-radius:var(--radius);padding:14px 16px;font-size:.8rem;line-height:1.75;white-space:pre-wrap;word-break:break-word">保持：配色（粉 #F8A6C0 + 淡紫 #E0C9F0，不是透明白）、半瞇圓眼個性、觸手條數 6 條、半透明感。
+<p style="font-size:.85rem;font-weight:700;color:var(--c-text);margin-bottom:6px">模板 3：寫實版（課後練習，難度最高）</p>
+<pre style="background:#eef3f9;border:1px solid var(--c-border-soft);border-radius:var(--radius);padding:14px 16px;font-size:.8rem;line-height:1.75;white-space:pre-wrap;word-break:break-word">保持：配色（粉 #F8A6C0 + 淡紫 #E0C9F0，不是透明白）、半瞇圓眼個性、觸手條數 6 條、半透明感。
 這次做寫實版：
 - 傘狀佔身體 50%（接近真實水母比例）
 - 觸手變細變長
@@ -739,319 +943,201 @@ textarea.fill-form-input{min-height:60px}
 - 加立體光影
 特別強調：不是 National Geographic 那種透明白真實水母，仍是粉色 + 可愛個性。
 其他不變。產 1 張。</pre>
-    </div>
-    <div class="handout-footer">AI 自製 LINE 貼圖 · CH2-7 · 多風格延伸 · 弄一下工作室</div>
-  </div>
-
-  <!-- Handout B：5 指標守同隻速查 -->
-  <div class="handout-card" id="handout-5check">
-    <div class="handout-header">
-      <div>
-        <div class="handout-tag">素材 B · 列印帶走</div>
-        <h3 class="handout-title">5 指標守同隻速查卡（水母版）</h3>
-      </div>
-      <button class="handout-print" type="button" onclick="window.print()">列印</button>
-    </div>
-    <div class="handout-body">
-      <div class="handout-intro">3 種風格延伸時，這 5 個指標全部守住才算「同一隻」。每產出一張延伸版，逐行勾一次。</div>
-      <table class="handout-table">
-        <thead>
-          <tr>
-            <th>指標</th>
-            <th>粉紅水母的標準</th>
-            <th>季節限定</th>
-            <th>Q 版進階</th>
-            <th>寫實版</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>01 傘狀形狀</strong></td>
-            <td>圓滑半球，不能尖錐 / 方形 / 扁平</td>
-            <td class="handout-blank">□ 通過</td>
-            <td class="handout-blank">□ 通過</td>
-            <td class="handout-blank">□ 通過</td>
-          </tr>
-          <tr>
-            <td><strong>02 眼睛形狀</strong></td>
-            <td>半瞇圓眼神情溫和，不能大圓眼 / 細線 / 無表情</td>
-            <td class="handout-blank">□ 通過</td>
-            <td class="handout-blank">□ 通過</td>
-            <td class="handout-blank">□ 通過</td>
-          </tr>
-          <tr>
-            <td><strong>03 配色</strong></td>
-            <td>主色粉 #F8A6C0 + 副色淡紫 #E0C9F0，不能換紅色或白色</td>
-            <td class="handout-blank">□ 通過</td>
-            <td class="handout-blank">□ 通過</td>
-            <td class="handout-blank">□ 通過</td>
-          </tr>
-          <tr>
-            <td><strong>04 觸手條數</strong></td>
-            <td>6 條（數！），少 1 多 1 = 不及格</td>
-            <td class="handout-blank">□ 通過</td>
-            <td class="handout-blank">□ 通過</td>
-            <td class="handout-blank">□ 通過</td>
-          </tr>
-          <tr>
-            <td style="color:var(--c-main)"><strong>05 透明度一致</strong><br><span style="font-size:.72rem;color:var(--c-muted)">水母獨有</span></td>
-            <td>傘狀與觸手保持 60–70% 不透明度 + 漸變水彩風，不能變不透明色塊</td>
-            <td class="handout-blank">□ 通過</td>
-            <td class="handout-blank">□ 通過</td>
-            <td class="handout-blank">□ 通過</td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="handout-note">全 5 指標通過 → 做 3 秒測試。任 1 指標不過 → 立刻補張。橘貓組用簡化版（4 指標：耳朵 / 眼睛 / 配色 / 配件 × 3 風格 = 12 格）。</div>
-    </div>
-    <div class="handout-footer">AI 自製 LINE 貼圖 · CH2-7 · 5 指標速查 · 弄一下工作室</div>
-  </div>
-
-  <!-- Handout C：路人 3 秒測試卡 -->
-  <div class="handout-card" id="handout-3sec">
-    <div class="handout-header">
-      <div>
-        <div class="handout-tag">素材 C · 列印帶走</div>
-        <h3 class="handout-title">路人 3 秒測試卡</h3>
-      </div>
-      <button class="handout-print" type="button" onclick="window.print()">列印</button>
-    </div>
-    <div class="handout-body">
-      <div class="handout-intro">把兩張圖（日常版 + 延伸版）並排給路人看，嚴格執行以下流程。</div>
-      <ul class="handout-checklist">
-        <li>
-          <span class="cb">①</span>
-          <div>
-            <strong>找對人：</strong>沒看過你角色的人（不是你自己、不是同組學員、不是看你做了 30 分鐘的旁邊人）<br>
-            <span class="reason">家人 / 隔壁排學員 / 講師都可以。你的同組學員整堂課都互看螢幕，他不算「沒看過」。</span>
-          </div>
-        </li>
-        <li>
-          <span class="cb">②</span>
-          <div>
-            <strong>給他看 3 秒：</strong>日常版 + 延伸版並排（縮圖大小模擬 LINE 商店）<br>
-            <span class="reason">3 秒後把畫面移走，問一句：「這兩張是同一隻嗎？」</span>
-          </div>
-        </li>
-        <li>
-          <span class="cb">③</span>
-          <div>
-            <strong>答「是」</strong> → 通過，可進下一張<br>
-            <span class="reason">辨識度夠強，這張延伸版合格。</span>
-          </div>
-        </li>
-        <li>
-          <span class="cb">④</span>
-          <div>
-            <strong>答「不確定」/「好像是」</strong> → 補張，5 指標重查<br>
-            <span class="reason">辨識度不夠。回去找哪個指標跑掉了再補張。</span>
-          </div>
-        </li>
-        <li>
-          <span class="cb">⑤</span>
-          <div>
-            <strong>答「不是」</strong> → 整個延伸版重做<br>
-            <span class="reason">回去檢查延伸 prompt 的「鎖」段是不是漏了哪個指標（水母特別查透明度）。</span>
-          </div>
-        </li>
-      </ul>
-      <div class="handout-note">課後延伸練習：3 種風格全做完後，各找 1 個不同的朋友做 3 秒測試——3 個都答「是」才算 CH2-7 完整通關。</div>
-    </div>
-    <div class="handout-footer">AI 自製 LINE 貼圖 · CH2-7 · 3 秒測試 · 弄一下工作室</div>
-  </div>
-
-  <!-- Handout D：水母季節限定示範對照 -->
-  <div class="handout-card" id="handout-compare">
-    <div class="handout-header">
-      <div>
-        <div class="handout-tag">素材 D · 列印帶走</div>
-        <h3 class="handout-title">水母季節限定示範——過關 vs 跑掉對照</h3>
-      </div>
-      <button class="handout-print" type="button" onclick="window.print()">列印</button>
-    </div>
-    <div class="handout-body">
-      <div class="handout-intro">同一個延伸 prompt，有沒有寫「鎖」段的差異——對照你自己的產出用。</div>
-      <div class="handout-compare-grid">
-        <div class="handout-compare-col handout-good">
-          <div class="handout-compare-label">A 組：過關（5 指標全守）</div>
-          <div class="handout-img-placeholder">v07-jellyfish-xmas.png<br>（聖誕限定版示範圖 — 講師課前準備）</div>
-          <ul class="handout-compare-points">
-            <li>傘狀圓滑半球（同基準）</li>
-            <li>半瞇圓眼神情溫和（同基準）</li>
-            <li>粉色主體保留，聖誕紅綠只在絲帶</li>
-            <li>6 條觸手可數</li>
-            <li>傘狀仍半透明漸變水彩</li>
-          </ul>
-        </div>
-        <div class="handout-compare-col handout-bad">
-          <div class="handout-compare-label">B 組：跑掉（透明度指標不過）</div>
-          <div class="handout-img-placeholder">B 組示範圖<br>（prompt 漏寫透明度指標的結果 — 講師課前準備）</div>
-          <ul class="handout-compare-points">
-            <li>傘狀變成不透明粉紅色塊</li>
-            <li>漸變水彩消失，變成扁平色塊</li>
-            <li>聖誕紅蓋住粉色主體</li>
-            <li>觸手條數可能也跑掉</li>
-            <li>路人 3 秒會說「不確定是不是同一隻」</li>
-          </ul>
-        </div>
-      </div>
-      <div class="handout-note">B 組的問題根源：延伸 prompt 只寫「同一隻粉紅水母，觸手纏聖誕絲帶」，沒有「鎖」段明確列出 5 指標。解法：補鎖段，特別是「透明度：60-70% 半透明 + 漸變水彩風」那一行。</div>
-    </div>
-    <div class="handout-footer">AI 自製 LINE 貼圖 · CH2-7 · 示範對照 · 弄一下工作室</div>
-  </div>
-</section>
-
-<hr class="section-rule">
-
-<!-- ============================
-     SECTION 07 · 常見錯誤
-     ============================ -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(07) · 常見錯誤 · 3 條</div>
-  <h2 class="section-heading">3 個最容易踩的坑</h2>
-
-  <!-- 錯誤 1 -->
-  <div class="pitfall-block">
-    <div class="pitfall-header">
-      <div class="pitfall-label">錯誤 01</div>
-      <div class="pitfall-title">延伸 prompt 只寫「水母纏聖誕絲帶」，沒有「鎖」段，產出來的聖誕水母變成另一隻</div>
-    </div>
-    <div class="pitfall-body">
-      <div class="pitfall-row">
-        <div class="pitfall-key">現象</div>
-        <div class="pitfall-val">學員直覺季節限定很簡單，prompt 寫：「同一隻粉紅水母，觸手纏聖誕絲帶，比讚。」產出來的圖：觸手有纏絲帶，但半透明感不見了、觸手條數從 6 條變 4 條、傘狀變尖、漸變水彩變扁平卡通。</div>
-      </div>
-      <div class="pitfall-row">
-        <div class="pitfall-key">原因</div>
-        <div class="pitfall-val">延伸 prompt 不寫「鎖」段，等於告訴 AI「這次是新一輪創作」。「同一隻」這個詞太抽象——AI 對抽象詞有自由發揮空間，對「圓滑半球傘狀 / 半瞇圓眼 / 粉 #F8A6C0 / 6 條觸手 / 半透明 60–70%」這種具體列舉才守得住。</div>
-      </div>
-      <div class="pitfall-row">
-        <div class="pitfall-key">水母特有</div>
-        <div class="pitfall-val">橘貓的 4 指標（耳朵 / 眼睛 / 配色 / 配件）都是視覺上明顯可見的物件，AI 較容易守住；水母的「透明度」是視覺感受不是物件，最容易跑掉——產出來變成不透明粉紅塊還是「水母」，但已經不是「這隻水母」。</div>
-      </div>
-      <div class="pitfall-row">
-        <div class="pitfall-key">解法</div>
-        <div class="pitfall-val">延伸 prompt 永遠用「鎖 + 改」兩段結構，鎖段明確列舉 5 個指標，「透明度一致」必須單獨列一行。產出後立刻 5 指標自查，任一條跑掉就補張。</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 錯誤 2 -->
-  <div class="pitfall-block">
-    <div class="pitfall-header">
-      <div class="pitfall-label">錯誤 02</div>
-      <div class="pitfall-title">寫實版只改線條沒改比例，產出來「Q 版水母但畫風寫實」，朋友看覺得怪但說不上來</div>
-    </div>
-    <div class="pitfall-body">
-      <div class="pitfall-row">
-        <div class="pitfall-key">現象</div>
-        <div class="pitfall-val">學員寫寫實版 prompt：「這次做寫實版：移除外輪廓，改色塊上色加水流質感。其他不變。」產出的圖：Q 版傘狀佔 70% 的水母，但畫風是寫實風（無線條 / 有水流 / 有立體光影）。比例還是 Q 版，畫風是寫實——非驢非馬。</div>
-      </div>
-      <div class="pitfall-row">
-        <div class="pitfall-key">原因</div>
-        <div class="pitfall-val">「寫實版」包含兩個獨立變化：風格變寫實（線條移除 / 加質感）+ 比例變寫實（傘狀佔比從 70% 改 50%、觸手變細變長）。學員只改了第 1 個沒改第 2 個，視覺上出現「寫實質感的卡通比例」，門外漢看到覺得「怪」但說不上來。</div>
-      </div>
-      <div class="pitfall-row">
-        <div class="pitfall-key">解法</div>
-        <div class="pitfall-val">寫實版延伸 prompt 必須同時改兩件事：線條（移除外輪廓 + 加水流陰影）+ 比例（傘狀佔身體 50% + 觸手變細變長）。寫實版範本在素材 A 的模板 3，照抄即可。</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 錯誤 3 -->
-  <div class="pitfall-block">
-    <div class="pitfall-header">
-      <div class="pitfall-label">錯誤 03</div>
-      <div class="pitfall-title">3 種風格全做完後沒做 3 秒測試，自己越看越覺得「都是同一隻」，結果朋友說「這 3 隻不一樣吧」</div>
-    </div>
-    <div class="pitfall-body">
-      <div class="pitfall-row">
-        <div class="pitfall-key">現象</div>
-        <div class="pitfall-val">學員 3 風格全做完，自己越看越滿意。傳給朋友看，朋友回：「咦這 3 隻不一樣對吧？特別是中間那隻看起來像粉紅軟糖，旁邊那隻看起來像章魚。」</div>
-      </div>
-      <div class="pitfall-row">
-        <div class="pitfall-key">原因</div>
-        <div class="pitfall-val">「創作者盲區」——你花 30 分鐘盯著自己的角色，視覺記憶會「腦補」一致性。朋友只看 3 秒，跟 LINE 商店用戶一樣。更具體的原因：延伸 prompt 可能漏寫了某個指標（最常見：寫實版漏寫「半透明感保留」，Q 版進階漏寫「6 條觸手」），但你用主套組記憶自動補回缺失感，朋友沒這個記憶。</div>
-      </div>
-      <div class="pitfall-row">
-        <div class="pitfall-key">解法</div>
-        <div class="pitfall-val">3 風格全做完，必須找一個沒看過你角色的人（不是你、不是同組學員）做 3 秒測試。答「是」才通過；答「不確定」就補張，回去查哪個指標跑掉了（特別查「透明度一致」與「觸手條數 6 條」）。課後找 3 個朋友各做一次，3 個都答「是」才算完整通關。</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<hr class="section-rule">
-
-<!-- ============================
-     SECTION 08 · 檢核題
-     ============================ -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(08) · 檢核題 · 2 條</div>
-  <h2 class="section-heading">想清楚再按下一頁</h2>
-
-  <!-- Q1 -->
-  <div class="quiz-item">
-    <div class="quiz-q">Q1（概念驗證）：CH1-3 教的「角色一致性檢查清單 5 條判準」（同隻 / 同風格 / 同比例 / 同視角 / 同色域），在 CH2-7 多風格延伸時，下列哪一條的應用方式正確？</div>
-    <div class="quiz-opts">
-      <label class="quiz-opt"><input type="radio" name="q1" value="A"> <span>A. 5 條判準全部要守（跟 CH1-3 一樣），所以多風格延伸最後的 3 種風格圖必須完全一樣，只是動作不同</span></label>
-      <label class="quiz-opt"><input type="radio" name="q1" value="B"> <span>B. 5 條判準全部不重要（因為要做不同風格），延伸時可以自由發揮</span></label>
-      <label class="quiz-opt"><input type="radio" name="q1" value="C"> <span>C. 第 1 條「同一隻角色」絕對守住（水母靠 5 指標；橘貓靠 4 指標），第 2–5 條（同風格 / 同比例 / 同視角 / 同色域）才是這單元主動改變的對象</span></label>
-      <label class="quiz-opt"><input type="radio" name="q1" value="D"> <span>D. 第 1 條和第 5 條要守，第 2–4 條可以動。因為色域是視覺的根基</span></label>
-    </div>
-    <details class="quiz-ans">
-      <summary>看答案與解析</summary>
-      <div class="quiz-ans-body">
-        <p><strong>正確答案：C</strong></p>
-        <p style="margin-top:10px">A 錯：如果 5 條全守，Q 版 / 寫實版 / 季節限定根本做不出來——3 種風格的差異就建立在第 2–5 條的差異上。</p>
-        <p style="margin-top:8px">B 錯：5 條判準不是「不重要」，第 1 條仍要守。完全不守 = 變成另一隻角色。</p>
-        <p style="margin-top:8px">C 對：CH2-7 的核心結構就是「鎖 1 條（同隻）+ 動 4 條」。第 1 條靠指標守（水母 5 個 / 橘貓 4 個），第 2–5 條主動改才能做出 3 種風格差異。</p>
-        <p style="margin-top:8px">D 錯：第 5 條色域<strong>反而是這單元主動改的</strong>——季節限定要加節慶飽和色，寫實版要往低飽和走。色域不動 = 季節限定看起來像日常款只是換了道具。</p>
-      </div>
-    </details>
-  </div>
-
-  <!-- Q2 -->
-  <div class="quiz-item">
-    <div class="quiz-q">Q2（應用驗證）：你已有粉紅水母日常 Q 版 8 張。現在要做「粉紅水母寫實版第 1 張」當大頭貼用。你寫了這個延伸 prompt：<br><br>「保持原本那隻粉紅水母的所有設定（同一隻、同色域）。這次做寫實版：體型傘狀佔身體 50%、線條移除外輪廓、質感加水流陰影。其他不變。產 1 張。」<br><br>產出的圖：一隻寫實風的透明白真實水母（National Geographic 風），傘狀佔比 50%，觸手細長，眼睛消失（變成真實水母的無表情）。請問你的延伸 prompt 有什麼問題？</div>
-    <div class="quiz-opts">
-      <label class="quiz-opt"><input type="radio" name="q2" value="A"> <span>A. 應該重開新對話，這樣 AI 才能「重新學習」這隻水母</span></label>
-      <label class="quiz-opt"><input type="radio" name="q2" value="B"> <span>B. 「鎖」段太抽象（只寫「同一隻、同色域」），應改成具體列舉 5 指標，特別是「配色：粉 #F8A6C0 + 不是透明白」「個性：半瞇圓眼可愛神情」「半透明感保留」</span></label>
-      <label class="quiz-opt"><input type="radio" name="q2" value="C"> <span>C. 問題在傘狀佔比改 50% 太小，應該改 60% 就好</span></label>
-      <label class="quiz-opt"><input type="radio" name="q2" value="D"> <span>D. 應該換用 ChatGPT 而不是 Gemini，因為 Gemini 不擅長寫實風格</span></label>
-    </div>
-    <details class="quiz-ans">
-      <summary>看答案與解析</summary>
-      <div class="quiz-ans-body">
-        <p><strong>正確答案：B</strong></p>
-        <p style="margin-top:10px">A 錯（嚴重）：重開對話 = 丟失 8 張正解 context，違反 CH1-3 的「不要重開對話」鐵律，且重開後 AI 更容易自由發揮。</p>
-        <p style="margin-top:8px">B 對：「鎖」段寫「同一隻、同色域」這兩個詞 AI 自由發揮空間太大。AI 看到「寫實水母」會自動腦補 National Geographic 那種透明白無表情水母（這是 AI 訓練資料中「寫實水母」最常見的樣態）。鎖段必須改成：<br>
-        ・配色：粉 #F8A6C0 主色 + 淡紫 #E0C9F0（必須是粉色，不是 National Geographic 真實水母的透明白）<br>
-        ・個性：半瞇圓眼可愛溫和神情（不是真實水母的無表情）<br>
-        ・半透明感：60–70% 不透明度 + 漸變水彩風保留<br>
-        ・觸手條數：6 條</p>
-        <p style="margin-top:8px">C 錯：比例不是問題。寫實版傘狀佔 50% 是正確的設定，問題不在這裡。</p>
-        <p style="margin-top:8px">D 錯：平台差異不是原因，問題在 prompt 的「鎖」段太抽象。換平台不會解決這個問題，只是換個地方讓 AI 自由發揮。</p>
-        <p style="margin-top:10px"><strong>加分：</strong>補張 prompt 範本——「上一張寫實版的配色與個性跑掉了。配色變成透明白、眼睛消失。請參考原本日常 Q 版第 1 張的配色（粉 #F8A6C0）、個性（半瞇圓眼）、半透明感（60–70%），重畫一次寫實版第 1 張。比例與線條保持寫實，但配色 / 個性 / 透明度必須是原本的粉紅水母，不是真實水母。」</p>
-      </div>
-    </details>
-  </div>
-</section>
-
-<div class="nav-footer">
-  <a href="CH2-6.html" class="nav-btn nav-prev" aria-label="上一單元" data-nav-role="prev"><span aria-hidden="true">←</span> CH2-6 角色一致性進階</a>
-  <a href="CH2-8.html" class="nav-btn primary nav-next" aria-label="下一單元" data-nav-role="next">CH2-8 進階上架 + 結訓 <span aria-hidden="true">→</span></a>
 </div>
-
-</main>
-
-<footer class="footer">
-  <span class="footer-logo">弄一下工作室</span>
-  <div class="footer-div"></div>
-  <span class="footer-note">2026 春季</span>
-  <span class="footer-meta" data-platform-version="2026-Q2（Gemini 2.5 Flash Image / ChatGPT GPT-Image-1 免費版 / LINE Creators Market 2026 介面 / Photopea v4.x）" data-built-at="2026-05-09">本頁以 2026-Q2 製作，2026-05</span>
-</footer>
-
+<div class="handout-footer">AI 自製 LINE 貼圖 · CH2-7 · 多風格延伸 · 弄一下工作室</div>
+</div></figure><figure data-kind="示意"><div class="handout-card" id="handout-5check">
+<div class="handout-header">
+<div>
+<div class="handout-tag">素材 B · 列印帶走</div>
+<h3 class="handout-title">5 指標守同隻速查卡（水母版）</h3>
+</div>
+<button class="handout-print" type="button">列印</button>
+</div>
+<div class="handout-body">
+<div class="handout-intro">3 種風格延伸時，這 5 個指標全部守住才算「同一隻」。每產出一張延伸版，逐行勾一次。</div>
+<table class="handout-table">
+<thead>
+<tr>
+<th>指標</th>
+<th>粉紅水母的標準</th>
+<th>季節限定</th>
+<th>Q 版進階</th>
+<th>寫實版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>01 傘狀形狀</strong></td>
+<td>圓滑半球，不能尖錐 / 方形 / 扁平</td>
+<td class="handout-blank">□ 通過</td>
+<td class="handout-blank">□ 通過</td>
+<td class="handout-blank">□ 通過</td>
+</tr>
+<tr>
+<td><strong>02 眼睛形狀</strong></td>
+<td>半瞇圓眼神情溫和，不能大圓眼 / 細線 / 無表情</td>
+<td class="handout-blank">□ 通過</td>
+<td class="handout-blank">□ 通過</td>
+<td class="handout-blank">□ 通過</td>
+</tr>
+<tr>
+<td><strong>03 配色</strong></td>
+<td>主色粉 #F8A6C0 + 副色淡紫 #E0C9F0，不能換紅色或白色</td>
+<td class="handout-blank">□ 通過</td>
+<td class="handout-blank">□ 通過</td>
+<td class="handout-blank">□ 通過</td>
+</tr>
+<tr>
+<td><strong>04 觸手條數</strong></td>
+<td>6 條（數！），少 1 多 1 = 不及格</td>
+<td class="handout-blank">□ 通過</td>
+<td class="handout-blank">□ 通過</td>
+<td class="handout-blank">□ 通過</td>
+</tr>
+<tr>
+<td style="color:var(--c-main)"><strong>05 透明度一致</strong><br/><span style="font-size:.72rem;color:var(--c-muted)">水母獨有</span></td>
+<td>傘狀與觸手保持 60–70% 不透明度 + 漸變水彩風，不能變不透明色塊</td>
+<td class="handout-blank">□ 通過</td>
+<td class="handout-blank">□ 通過</td>
+<td class="handout-blank">□ 通過</td>
+</tr>
+</tbody>
+</table>
+<div class="handout-note">全 5 指標通過 → 做 3 秒測試。任 1 指標不過 → 立刻補張。橘貓組用簡化版（4 指標：耳朵 / 眼睛 / 配色 / 配件 × 3 風格 = 12 格）。</div>
+</div>
+<div class="handout-footer">AI 自製 LINE 貼圖 · CH2-7 · 5 指標速查 · 弄一下工作室</div>
+</div></figure><figure data-kind="示意"><div class="handout-card" id="handout-3sec">
+<div class="handout-header">
+<div>
+<div class="handout-tag">素材 C · 列印帶走</div>
+<h3 class="handout-title">路人 3 秒測試卡</h3>
+</div>
+<button class="handout-print" type="button">列印</button>
+</div>
+<div class="handout-body">
+<div class="handout-intro">把兩張圖（日常版 + 延伸版）並排給路人看，嚴格執行以下流程。</div>
+<ul class="handout-checklist">
+<li>
+<span class="cb">①</span>
+<div>
+<strong>找對人：</strong>沒看過你角色的人（不是你自己、不是同組學員、不是看你做了 30 分鐘的旁邊人）<br/>
+<span class="reason">家人 / 隔壁排學員 / 講師都可以。你的同組學員整堂課都互看螢幕，他不算「沒看過」。</span>
+</div>
+</li>
+<li>
+<span class="cb">②</span>
+<div>
+<strong>給他看 3 秒：</strong>日常版 + 延伸版並排（縮圖大小模擬 LINE 商店）<br/>
+<span class="reason">3 秒後把畫面移走，問一句：「這兩張是同一隻嗎？」</span>
+</div>
+</li>
+<li>
+<span class="cb">③</span>
+<div>
+<strong>答「是」</strong> → 通過，可進下一張<br/>
+<span class="reason">辨識度夠強，這張延伸版合格。</span>
+</div>
+</li>
+<li>
+<span class="cb">④</span>
+<div>
+<strong>答「不確定」/「好像是」</strong> → 補張，5 指標重查<br/>
+<span class="reason">辨識度不夠。回去找哪個指標跑掉了再補張。</span>
+</div>
+</li>
+<li>
+<span class="cb">⑤</span>
+<div>
+<strong>答「不是」</strong> → 整個延伸版重做<br/>
+<span class="reason">回去檢查延伸 prompt 的「鎖」段是不是漏了哪個指標（水母特別查透明度）。</span>
+</div>
+</li>
+</ul>
+<div class="handout-note">課後延伸練習：3 種風格全做完後，各找 1 個不同的朋友做 3 秒測試——3 個都答「是」才算 CH2-7 完整通關。</div>
+</div>
+<div class="handout-footer">AI 自製 LINE 貼圖 · CH2-7 · 3 秒測試 · 弄一下工作室</div>
+</div></figure><figure data-kind="示意"><div class="handout-card" id="handout-compare">
+<div class="handout-header">
+<div>
+<div class="handout-tag">素材 D · 列印帶走</div>
+<h3 class="handout-title">水母季節限定示範——過關 vs 跑掉對照</h3>
+</div>
+<button class="handout-print" type="button">列印</button>
+</div>
+<div class="handout-body">
+<div class="handout-intro">同一個延伸 prompt，有沒有寫「鎖」段的差異——對照你自己的產出用。</div>
+<div class="handout-compare-grid">
+<div class="handout-compare-col handout-good">
+<div class="handout-compare-label">A 組：過關（5 指標全守）</div>
+<div class="handout-img-placeholder">v07-jellyfish-xmas.png<br/>（聖誕限定版示範圖 — 講師課前準備）</div>
+<ul class="handout-compare-points">
+<li>傘狀圓滑半球（同基準）</li>
+<li>半瞇圓眼神情溫和（同基準）</li>
+<li>粉色主體保留，聖誕紅綠只在絲帶</li>
+<li>6 條觸手可數</li>
+<li>傘狀仍半透明漸變水彩</li>
+</ul>
+</div>
+<div class="handout-compare-col handout-bad">
+<div class="handout-compare-label">B 組：跑掉（透明度指標不過）</div>
+<div class="handout-img-placeholder">B 組示範圖<br/>（prompt 漏寫透明度指標的結果 — 講師課前準備）</div>
+<ul class="handout-compare-points">
+<li>傘狀變成不透明粉紅色塊</li>
+<li>漸變水彩消失，變成扁平色塊</li>
+<li>聖誕紅蓋住粉色主體</li>
+<li>觸手條數可能也跑掉</li>
+<li>路人 3 秒會說「不確定是不是同一隻」</li>
+</ul>
+</div>
+</div>
+<div class="handout-note">B 組的問題根源：延伸 prompt 只寫「同一隻粉紅水母，觸手纏聖誕絲帶」，沒有「鎖」段明確列出 5 指標。解法：補鎖段，特別是「透明度：60-70% 半透明 + 漸變水彩風」那一行。</div>
+</div>
+<div class="handout-footer">AI 自製 LINE 貼圖 · CH2-7 · 示範對照 · 弄一下工作室</div>
+</div></figure><p data-kind="眉標">(07) · 常見錯誤 · 3 條</p><h2>3 個最容易踩的坑</h2><section data-kind="重點"><section data-kind="重點"><section data-kind="重點"><p>錯誤 01</p></section><section data-kind="重點"><p>延伸 prompt 只寫「水母纏聖誕絲帶」，沒有「鎖」段，產出來的聖誕水母變成另一隻</p></section></section><section data-kind="重點"><section data-kind="重點"><section data-kind="重點"><p>現象</p></section><section data-kind="重點"><p>學員直覺季節限定很簡單，prompt 寫：「同一隻粉紅水母，觸手纏聖誕絲帶，比讚。」產出來的圖：觸手有纏絲帶，但半透明感不見了、觸手條數從 6 條變 4 條、傘狀變尖、漸變水彩變扁平卡通。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>原因</p></section><section data-kind="重點"><p>延伸 prompt 不寫「鎖」段，等於告訴 AI「這次是新一輪創作」。「同一隻」這個詞太抽象——AI 對抽象詞有自由發揮空間，對「圓滑半球傘狀 / 半瞇圓眼 / 粉 #F8A6C0 / 6 條觸手 / 半透明 60–70%」這種具體列舉才守得住。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>水母特有</p></section><section data-kind="重點"><p>橘貓的 4 指標（耳朵 / 眼睛 / 配色 / 配件）都是視覺上明顯可見的物件，AI 較容易守住；水母的「透明度」是視覺感受不是物件，最容易跑掉——產出來變成不透明粉紅塊還是「水母」，但已經不是「這隻水母」。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>解法</p></section><section data-kind="重點"><p>延伸 prompt 永遠用「鎖 + 改」兩段結構，鎖段明確列舉 5 個指標，「透明度一致」必須單獨列一行。產出後立刻 5 指標自查，任一條跑掉就補張。</p></section></section></section></section><section data-kind="重點"><section data-kind="重點"><section data-kind="重點"><p>錯誤 02</p></section><section data-kind="重點"><p>寫實版只改線條沒改比例，產出來「Q 版水母但畫風寫實」，朋友看覺得怪但說不上來</p></section></section><section data-kind="重點"><section data-kind="重點"><section data-kind="重點"><p>現象</p></section><section data-kind="重點"><p>學員寫寫實版 prompt：「這次做寫實版：移除外輪廓，改色塊上色加水流質感。其他不變。」產出的圖：Q 版傘狀佔 70% 的水母，但畫風是寫實風（無線條 / 有水流 / 有立體光影）。比例還是 Q 版，畫風是寫實——非驢非馬。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>原因</p></section><section data-kind="重點"><p>「寫實版」包含兩個獨立變化：風格變寫實（線條移除 / 加質感）+ 比例變寫實（傘狀佔比從 70% 改 50%、觸手變細變長）。學員只改了第 1 個沒改第 2 個，視覺上出現「寫實質感的卡通比例」，門外漢看到覺得「怪」但說不上來。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>解法</p></section><section data-kind="重點"><p>寫實版延伸 prompt 必須同時改兩件事：線條（移除外輪廓 + 加水流陰影）+ 比例（傘狀佔身體 50% + 觸手變細變長）。寫實版範本在素材 A 的模板 3，照抄即可。</p></section></section></section></section><section data-kind="重點"><section data-kind="重點"><section data-kind="重點"><p>錯誤 03</p></section><section data-kind="重點"><p>3 種風格全做完後沒做 3 秒測試，自己越看越覺得「都是同一隻」，結果朋友說「這 3 隻不一樣吧」</p></section></section><section data-kind="重點"><section data-kind="重點"><section data-kind="重點"><p>現象</p></section><section data-kind="重點"><p>學員 3 風格全做完，自己越看越滿意。傳給朋友看，朋友回：「咦這 3 隻不一樣對吧？特別是中間那隻看起來像粉紅軟糖，旁邊那隻看起來像章魚。」</p></section></section><section data-kind="重點"><section data-kind="重點"><p>原因</p></section><section data-kind="重點"><p>「創作者盲區」——你花 30 分鐘盯著自己的角色，視覺記憶會「腦補」一致性。朋友只看 3 秒，跟 LINE 商店用戶一樣。更具體的原因：延伸 prompt 可能漏寫了某個指標（最常見：寫實版漏寫「半透明感保留」，Q 版進階漏寫「6 條觸手」），但你用主套組記憶自動補回缺失感，朋友沒這個記憶。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>解法</p></section><section data-kind="重點"><p>3 風格全做完，必須找一個沒看過你角色的人（不是你、不是同組學員）做 3 秒測試。答「是」才通過；答「不確定」就補張，回去查哪個指標跑掉了（特別查「透明度一致」與「觸手條數 6 條」）。課後找 3 個朋友各做一次，3 個都答「是」才算完整通關。</p></section></section></section></section><p data-kind="眉標">(08) · 檢核題 · 2 條</p><h2>想清楚再按下一頁</h2><figure data-kind="互動" data-value="CH2-7.html#3"><div class="quiz-item">
+<div class="quiz-q">Q1（概念驗證）：CH1-3 教的「角色一致性檢查清單 5 條判準」（同隻 / 同風格 / 同比例 / 同視角 / 同色域），在 CH2-7 多風格延伸時，下列哪一條的應用方式正確？</div>
+<div class="quiz-opts">
+<label class="quiz-opt"><input name="q1" type="radio" value="A"/> <span>A. 5 條判準全部要守（跟 CH1-3 一樣），所以多風格延伸最後的 3 種風格圖必須完全一樣，只是動作不同</span></label>
+<label class="quiz-opt"><input name="q1" type="radio" value="B"/> <span>B. 5 條判準全部不重要（因為要做不同風格），延伸時可以自由發揮</span></label>
+<label class="quiz-opt"><input name="q1" type="radio" value="C"/> <span>C. 第 1 條「同一隻角色」絕對守住（水母靠 5 指標；橘貓靠 4 指標），第 2–5 條（同風格 / 同比例 / 同視角 / 同色域）才是這單元主動改變的對象</span></label>
+<label class="quiz-opt"><input name="q1" type="radio" value="D"/> <span>D. 第 1 條和第 5 條要守，第 2–4 條可以動。因為色域是視覺的根基</span></label>
+</div>
+<details class="quiz-ans">
+<summary>看答案與解析</summary>
+<div class="quiz-ans-body">
+<p><strong>正確答案：C</strong></p>
+<p style="margin-top:10px">A 錯：如果 5 條全守，Q 版 / 寫實版 / 季節限定根本做不出來——3 種風格的差異就建立在第 2–5 條的差異上。</p>
+<p style="margin-top:8px">B 錯：5 條判準不是「不重要」，第 1 條仍要守。完全不守 = 變成另一隻角色。</p>
+<p style="margin-top:8px">C 對：CH2-7 的核心結構就是「鎖 1 條（同隻）+ 動 4 條」。第 1 條靠指標守（水母 5 個 / 橘貓 4 個），第 2–5 條主動改才能做出 3 種風格差異。</p>
+<p style="margin-top:8px">D 錯：第 5 條色域<strong>反而是這單元主動改的</strong>——季節限定要加節慶飽和色，寫實版要往低飽和走。色域不動 = 季節限定看起來像日常款只是換了道具。</p>
+</div>
+</details>
+</div></figure><figure data-kind="互動" data-value="CH2-7.html#4"><div class="quiz-item">
+<div class="quiz-q">Q2（應用驗證）：你已有粉紅水母日常 Q 版 8 張。現在要做「粉紅水母寫實版第 1 張」當大頭貼用。你寫了這個延伸 prompt：<br/><br/>「保持原本那隻粉紅水母的所有設定（同一隻、同色域）。這次做寫實版：體型傘狀佔身體 50%、線條移除外輪廓、質感加水流陰影。其他不變。產 1 張。」<br/><br/>產出的圖：一隻寫實風的透明白真實水母（National Geographic 風），傘狀佔比 50%，觸手細長，眼睛消失（變成真實水母的無表情）。請問你的延伸 prompt 有什麼問題？</div>
+<div class="quiz-opts">
+<label class="quiz-opt"><input name="q2" type="radio" value="A"/> <span>A. 應該重開新對話，這樣 AI 才能「重新學習」這隻水母</span></label>
+<label class="quiz-opt"><input name="q2" type="radio" value="B"/> <span>B. 「鎖」段太抽象（只寫「同一隻、同色域」），應改成具體列舉 5 指標，特別是「配色：粉 #F8A6C0 + 不是透明白」「個性：半瞇圓眼可愛神情」「半透明感保留」</span></label>
+<label class="quiz-opt"><input name="q2" type="radio" value="C"/> <span>C. 問題在傘狀佔比改 50% 太小，應該改 60% 就好</span></label>
+<label class="quiz-opt"><input name="q2" type="radio" value="D"/> <span>D. 應該換用 ChatGPT 而不是 Gemini，因為 Gemini 不擅長寫實風格</span></label>
+</div>
+<details class="quiz-ans">
+<summary>看答案與解析</summary>
+<div class="quiz-ans-body">
+<p><strong>正確答案：B</strong></p>
+<p style="margin-top:10px">A 錯（嚴重）：重開對話 = 丟失 8 張正解 context，違反 CH1-3 的「不要重開對話」鐵律，且重開後 AI 更容易自由發揮。</p>
+<p style="margin-top:8px">B 對：「鎖」段寫「同一隻、同色域」這兩個詞 AI 自由發揮空間太大。AI 看到「寫實水母」會自動腦補 National Geographic 那種透明白無表情水母（這是 AI 訓練資料中「寫實水母」最常見的樣態）。鎖段必須改成：<br/>
+        ・配色：粉 #F8A6C0 主色 + 淡紫 #E0C9F0（必須是粉色，不是 National Geographic 真實水母的透明白）<br/>
+        ・個性：半瞇圓眼可愛溫和神情（不是真實水母的無表情）<br/>
+        ・半透明感：60–70% 不透明度 + 漸變水彩風保留<br/>
+        ・觸手條數：6 條</p>
+<p style="margin-top:8px">C 錯：比例不是問題。寫實版傘狀佔 50% 是正確的設定，問題不在這裡。</p>
+<p style="margin-top:8px">D 錯：平台差異不是原因，問題在 prompt 的「鎖」段太抽象。換平台不會解決這個問題，只是換個地方讓 AI 自由發揮。</p>
+<p style="margin-top:10px"><strong>加分：</strong>補張 prompt 範本——「上一張寫實版的配色與個性跑掉了。配色變成透明白、眼睛消失。請參考原本日常 Q 版第 1 張的配色（粉 #F8A6C0）、個性（半瞇圓眼）、半透明感（60–70%），重畫一次寫實版第 1 張。比例與線條保持寫實，但配色 / 個性 / 透明度必須是原本的粉紅水母，不是真實水母。」</p>
+</div>
+</details>
+</div></figure></main>
+<nav class="nav" aria-label="上一節與下一節"><a href="CH2-6.html">← 上一節：角色一致性進階——多角度 / 半身-全身 / 多角色合照</a><a class="primary" href="CH2-8.html">下一節：進階上架實作 + 結訓 →</a></nav>
+<footer class="footer"><span>弄一下工作室 · AI 自製 LINE 貼圖 從 0 到上架的 1</span></footer>
+<div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div></div>
 <script>
 const fill=document.getElementById('prog');
 const strip=document.querySelector('.progress-strip');
@@ -1118,5 +1204,8 @@ function buildPrompt(){
   }).catch(function(){btn.textContent='組合完成（手動複製）';});
 }
 </script>
+<script src="assets/course-shell/map.js"></script>
+<script>window.__COURSE_SHELL=Object.assign({"course": "line-stickers", "storeKey": "line-stickers_progress_v1", "prefKey": "line-stickers_prefs_v1", "page": {"type": "lesson", "key": "CH2-7.html", "rel": "", "ch": 2, "les": 7, "label": "第二章 2-7：多風格延伸——同角色 Q 版 / 寫實版 / 季節限定"}},{map:window.__COURSE_MAP});</script>
+<script src="assets/course-shell/course-shell.js" defer></script>
 </body>
 </html>
