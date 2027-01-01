@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -646,7 +648,7 @@ figure[data-kind="示意"] .scenario-bd p:last-child,figure[data-kind="互動"] 
 (function(){const K='linestickers_auth',H='0d9099fca21f914a1d4ad2b6dc42dd3e26e1cc9dc10996c235a9e3d8b6e36ab2';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="index.html">AI 自製 LINE 貼圖 從 0 到上架的 1</a><span class="tag">第二章 · 2-3</span></header>
-<main data-正文="" id="main"><p data-kind="眉標">CH 2.3 · 90 min</p><h1>APNG 組裝實戰（Photopea + APNG Assembler）</h1><p data-kind="導言">你從 CH2-2 帶來 5 張命名好的橘貓眨眼幀——接下來要把它們串成一個會動的 APNG，同時壓進 LINE 的 300KB 上限。最後 30 分鐘大概率全花在壓縮上，這節先告訴你會卡哪、再讓你動手。</p><figure data-kind="互動" data-value="CH2-3.html#1"><button class="print-btn" onclick="window.print()" type="button">列印這頁帶走</button></figure><p><a href="#handout-section">跳到 4 張紙本素材</a>
+<main data-正文="" id="main"><p data-kind="眉標">CH 2.3 · 90 min</p><h1>APNG 組裝實戰（Photopea + APNG Assembler）</h1><p data-kind="導言">你從 CH2-2 帶來 5 張命名好的橘貓眨眼幀——接下來要把它們串成一個會動的 APNG，同時壓進 LINE 的 300KB 上限。最後 30 分鐘大概率全花在壓縮上，這節先告訴你會卡哪、再讓你動手。</p><figure data-kind="互動" data-value="CH2-3.html#1"><button class="print-btn" onclick="window.print()" type="button">列印這頁帶走</button></figure><p><a data-kind="按鈕" href="#handout-section">跳到 4 張紙本素材</a>
 
 </p><figure data-kind="示意"><div class="outcomes">
 <div class="outcomes-label">學習成果</div>
@@ -654,7 +656,7 @@ figure[data-kind="示意"] .scenario-bd p:last-child,figure[data-kind="互動"] 
 <div class="outcome-item">能用 APNG Assembler 設定每幀 delay（120ms）+ loop count（4次）+ Maximum 壓縮，輸出合格 APNG</div>
 <div class="outcome-item">能用 EZGIF 預覽播放效果，判斷節奏 / 閃爍 / 循環是否正常，需要修改時知道回哪個工具</div>
 <div class="outcome-item">能照「壓縮 SOP 4 招」（全程維持 5 幀）把超標 APNG 壓到 ≤300KB</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>你手上有 5 張眨眼幀——現在要讓它動起來</h2><p data-kind="導言">從 CH2-2 帶來的</p><p data-kind="導言">你從 CH2-2 產出了 5 張橘貓眨眼關鍵幀，命名是 <code>orangecat_anim_blink_f01.png</code> 到 <code>orangecat_anim_blink_f05.png</code>。f01 眼睛全開、f02 瞇一半往下、f03 閉起來、f04 瞇一半往上、f05 全開（作為循環收尾）。5 張並排看起來完美，但 LINE 後台不收 5 張分開的 PNG——它要的是一個 <strong>.apng 副檔名的單一檔案</strong>，會自己循環播放。</p><section data-kind="重點"><p>⚠
+</div></figure><p data-kind="眉標">(01)</p><h2>你手上有 5 張眨眼幀——現在要讓它動起來</h2><p data-kind="眉標">從 CH2-2 帶來的</p><p data-kind="導言">你從 CH2-2 產出了 5 張橘貓眨眼關鍵幀，命名是 <code>orangecat_anim_blink_f01.png</code> 到 <code>orangecat_anim_blink_f05.png</code>。f01 眼睛全開、f02 瞇一半往下、f03 閉起來、f04 瞇一半往上、f05 全開（作為循環收尾）。5 張並排看起來完美，但 LINE 後台不收 5 張分開的 PNG——它要的是一個 <strong>.apng 副檔名的單一檔案</strong>，會自己循環播放。</p><section data-kind="重點"><p>⚠
 <strong>CH2-2 沒做完 5 張？前 5 分鐘先補幀。壓縮 SOP 跟你直覺可能不一樣——全程不刪幀。</strong><br/>如果你只產了 2–3 張，回 CH2-2 補缺的幀，命名統一改成 <code>orangecat_anim_blink_f01.png</code> → <code>_f05.png</code>。<strong>LINE 動態貼圖規格鎖死最少 5 幀，少於 5 幀上架會被退件。</strong><br/>壓縮時你可能會想「砍幾幀啊」——但 LINE 規格鎖死，<strong>砍到 4 幀以下直接被退件</strong>。本節壓縮 4 招全程不刪幀，靠降尺寸 / 減色 / 縮動作幅度 / 拉長 delay 來省空間。
 </p></section><p>這 90 分鐘要解決三個問題：</p><ol>
 <li><strong>5 張怎麼疊起來才不會「跳一下」</strong>——AI 產出的 5 張橘貓位置不在同一像素上，眼睛是閉了但身體會抖</li>
@@ -692,7 +694,7 @@ orangecat_anim_blink_f02.png   ← 瞇一半（往下）
 orangecat_anim_blink_f03.png   ← 閉起來
 orangecat_anim_blink_f04.png   ← 瞇一半（往上）
 orangecat_anim_blink_f05.png   ← 眼睛全開（同 f01，作為循環收尾）
-orangecat_anim_blink.apng       ← 上面 5 張組裝完的最終檔</pre><p data-kind="圖說">格式：<code>{角色名}_anim_{動作}_f{幀號}.png</code>。動作關鍵詞只用三類：<strong>blink</strong>（眨眼）/ <strong>wave</strong>（揮手）/ <strong>jump</strong>（跳起來）。不要自創命名，CH2-5 大型套組 24 張時你會找不到自己的檔案。</p><p data-kind="眉標">(03)</p><h2>操作示範 1／4：Photopea 把 5 張對齊位置（18 分鐘 · 最關鍵）</h2><p data-kind="導言">為什麼這段最關鍵</p><p data-kind="導言">AI 產出的 5 張橘貓位置不在同一像素上——可能第 1 張在畫布中央，第 2 張往左偏 5 px、第 3 張眼睛閉了但身體往下沉 3 px。組裝後播放，眼睛是在眨，但整隻橘貓會抖。學員以為自己關鍵幀產壞了，是位置沒對齊。</p><p><strong>核心心法：「不會動的部分」要定位鎖死</strong></p><p>5 張裡只有眼睛在動，所以這四件事必須完全一樣：</p><ol>
+orangecat_anim_blink.apng       ← 上面 5 張組裝完的最終檔</pre><p data-kind="圖說">格式：<code>{角色名}_anim_{動作}_f{幀號}.png</code>。動作關鍵詞只用三類：<strong>blink</strong>（眨眼）/ <strong>wave</strong>（揮手）/ <strong>jump</strong>（跳起來）。不要自創命名，CH2-5 大型套組 24 張時你會找不到自己的檔案。</p><p data-kind="眉標">(03)</p><h2>操作示範 1／4：Photopea 把 5 張對齊位置（18 分鐘 · 最關鍵）</h2><p data-kind="眉標">為什麼這段最關鍵</p><p data-kind="導言">AI 產出的 5 張橘貓位置不在同一像素上——可能第 1 張在畫布中央，第 2 張往左偏 5 px、第 3 張眼睛閉了但身體往下沉 3 px。組裝後播放，眼睛是在眨，但整隻橘貓會抖。學員以為自己關鍵幀產壞了，是位置沒對齊。</p><p><strong>核心心法：「不會動的部分」要定位鎖死</strong></p><p>5 張裡只有眼睛在動，所以這四件事必須完全一樣：</p><ol>
 <li><strong>背景無</strong>——全部透明，不要有人忘記去背</li>
 <li><strong>軀幹位置在同一像素上</strong>——橘貓的下巴 / 肚子 / 腳掌的位置不准移動</li>
 <li><strong>配色不變</strong>——不要第 3 張突然偏黃、第 5 張偏粉</li>
@@ -855,7 +857,7 @@ orangecat_anim_blink.apng       ← 上面 5 張組裝完的最終檔</pre><p da
 <p>壓縮 SOP：<strong>第 1 招</strong>降尺寸 370×320 → 320×270，540KB → <strong>第 2 招</strong>減色 256 → 128，450KB → <strong>第 3 招</strong>回 CH2-2 重產 5 張（prompt 加「跳起來幅度小、雙腳離地約 15 px、總共 5 張」），重做整套組裝，最終 295KB → 過關。<strong>全程 5 幀，沒有任何一刻動到「砍幀」這個念頭</strong>。</p>
 <p><strong>學到：</strong>4 招不是全用才有效——這次的關鍵是動作幅度（第 3 招），但要前 2 招試完才體會。<strong>真正的進階是知道「下次直接從 prompt 就指定小幅度動作」</strong>，省掉現在這 30 分鐘反覆。</p>
 </div>
-</div></figure><p data-kind="眉標">(08)</p><h2>動手——走完整套組裝流程，產出 1 個合格 APNG</h2><p data-kind="導言">本節核心驗收物</p><p data-kind="導言">把你在 CH2-2 產出的 5 張橘貓眨眼關鍵幀（或自選 blink / wave / jump 三類其一），走完整套流程，產出 1 個符合 LINE 規格的 APNG 檔。</p><section data-kind="步驟" data-label="1"><h3>準備（1 分鐘）</h3><p>在桌面建資料夾 <code>orangecat_part2/</code>（接續 CH1-4 的 <code>_part1/</code>）。</p></section><section data-kind="步驟" data-label="2"><h3>Photopea 對齊（6 分鐘）</h3><p>5 張關鍵幀用降 Opacity 疊圖法對齊，逐張 Export As PNG，命名 <code>orangecat_anim_blink_f01.png</code> 到 <code>_f05.png</code>。完成後 Quick Look 切 5 張驗證。</p></section><section data-kind="步驟" data-label="3"><h3>APNG Assembler 組裝（3 分鐘）</h3><p>拖 5 張進去，delay 120ms，loop 4 次，Compression Maximum，Assemble → 下載為 <code>orangecat_anim_blink.apng</code>。</p></section><section data-kind="步驟" data-label="4"><h3>EZGIF 預覽（2 分鐘）</h3><p>上傳預覽，確認節奏對、無閃爍、循環平滑。</p></section><section data-kind="步驟" data-label="5"><h3>規格檢查 + 壓縮 SOP（6 分鐘）</h3><p>Finder 看檔案大小：</p><ul>
+</div></figure><p data-kind="眉標">(08)</p><h2>動手——走完整套組裝流程，產出 1 個合格 APNG</h2><p data-kind="眉標">本節核心驗收物</p><p data-kind="導言">把你在 CH2-2 產出的 5 張橘貓眨眼關鍵幀（或自選 blink / wave / jump 三類其一），走完整套流程，產出 1 個符合 LINE 規格的 APNG 檔。</p><section data-kind="步驟" data-label="1"><h3>準備（1 分鐘）</h3><p>在桌面建資料夾 <code>orangecat_part2/</code>（接續 CH1-4 的 <code>_part1/</code>）。</p></section><section data-kind="步驟" data-label="2"><h3>Photopea 對齊（6 分鐘）</h3><p>5 張關鍵幀用降 Opacity 疊圖法對齊，逐張 Export As PNG，命名 <code>orangecat_anim_blink_f01.png</code> 到 <code>_f05.png</code>。完成後 Quick Look 切 5 張驗證。</p></section><section data-kind="步驟" data-label="3"><h3>APNG Assembler 組裝（3 分鐘）</h3><p>拖 5 張進去，delay 120ms，loop 4 次，Compression Maximum，Assemble → 下載為 <code>orangecat_anim_blink.apng</code>。</p></section><section data-kind="步驟" data-label="4"><h3>EZGIF 預覽（2 分鐘）</h3><p>上傳預覽，確認節奏對、無閃爍、循環平滑。</p></section><section data-kind="步驟" data-label="5"><h3>規格檢查 + 壓縮 SOP（6 分鐘）</h3><p>Finder 看檔案大小：</p><ul>
 <li>≤300KB → 直接過關</li>
 <li>&gt;300KB → 照壓縮 SOP 4 招順序試，目標壓到 ≤280KB（留 20KB buffer）</li>
 </ul></section><p><strong>預期成果結構</strong></p><pre data-kind="複製">orangecat_part2/
@@ -884,8 +886,7 @@ orangecat_anim_blink.apng       ← 上面 5 張組裝完的最終檔</pre><p da
 <tr><td>壓縮後動畫看起來糊 / 色帶嚴重</td><td>第 2 招減色降太多，回 256 色，從第 1 招降尺寸補回去</td></tr>
 <tr><td>90 分鐘到了，APNG 還沒組好</td><td>Part 2 上半場有 30 分鐘 buffer 可以續用；buffer 也用完的話先進 CH2-4，動態貼圖下課後補完</td></tr>
 </tbody>
-</table><p data-kind="眉標">(09)</p><h2>常見錯誤 3 條——卡住先看這裡</h2><section data-kind="重點"><p>常見錯誤 01
-APNG 4 招都用了還壓不到 300KB
+</table><p data-kind="眉標">(09)</p><h2>常見錯誤 3 條——卡住先看這裡</h2><section data-kind="重點"><p><strong>常見錯誤 01</strong></p><p>APNG 4 招都用了還壓不到 300KB
 
 
 
@@ -901,8 +902,7 @@ APNG 4 招都用了還壓不到 300KB
 <strong>短期：</strong>把難壓縮的這張改回靜態 PNG（8 張規格允許部分動態 + 部分靜態）。<strong>中期：</strong>回 CH2-2 重產，prompt 改成「眨眼動作 + 扁平卡通風」。<strong>長期：</strong>CH2-5 大型套組規劃時，8 張動態裡只挑 3–4 張做動畫，其他 4–5 張保持靜態——這是 LINE 通關的常見策略。
 
 
-</p></section><section data-kind="重點"><p>常見錯誤 02
-EZGIF 預覽看到動畫閃爍（每幀切換時跳一下）
+</p></section><section data-kind="重點"><p><strong>常見錯誤 02</strong></p><p>EZGIF 預覽看到動畫閃爍（每幀切換時跳一下）
 
 
 
@@ -918,8 +918,7 @@ APNG 能播但每幀切換瞬間有「閃一下」的感覺，像螢光燈快壞
 白底那張 → 回 Photopea 確認 Layer 透明，重新 Export；位置偏移 → 回第 1 段 Photopea 對齊，半透明疊圖法每張都確認三錨點；配色不一致 → 回 CH2-2 重產那張，prompt 加「色彩與第 1 張完全相同，色溫不變」。
 
 
-</p></section><section data-kind="重點"><p>常見錯誤 03
-Photopea 對齊後身體還是抖（Quick Look 切換時偏移明顯）
+</p></section><section data-kind="重點"><p><strong>常見錯誤 03</strong></p><p>Photopea 對齊後身體還是抖（Quick Look 切換時偏移明顯）
 
 
 

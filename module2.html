@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -597,7 +599,7 @@ figure[data-kind="示意"] .prac-list li::before,figure[data-kind="互動"] .pra
 <main id="main"><figure data-kind="示意"><div class="prereq-banner">
 <span aria-hidden="true" class="prereq-icon">ℹ</span>
 <p class="prereq-text"><strong>前置條件</strong>：需先完成 Part 1，並有至少一次 Creators Market 上架（過審或被退都算）。如果還沒跑完 Part 1，請先去 <a href="module1.html" style="color:var(--c-text)">入門班</a>。</p>
-</div></figure><p data-kind="眉標">Part 2 · 進階班</p><h1>一整天升級到 24 張動態 + 訊息貼圖</h1><p data-kind="導言">你已經有 8 張靜態貼圖和一次上架經驗了。這一整天，我們把它變成會動的、能打字的，還有一份 24 張的大套組企劃——讓你的角色走得更遠。</p><p data-kind="導言">8CH 單元</p><p data-kind="導言">8h課堂時長</p><p data-kind="導言">5 張+動態貼圖</p><p data-kind="導言">24 張套組企劃</p><p>Part 2 單元
+</div></figure><p data-kind="眉標">Part 2 · 進階班</p><h1>一整天升級到 24 張動態 + 訊息貼圖</h1><p data-kind="導言">你已經有 8 張靜態貼圖和一次上架經驗了。這一整天，我們把它變成會動的、能打字的，還有一份 24 張的大套組企劃——讓你的角色走得更遠。</p><p data-kind="眉標">8CH 單元</p><p data-kind="眉標">8h課堂時長</p><p data-kind="眉標">5 張+動態貼圖</p><p data-kind="導言">24 張套組企劃</p><p>Part 2 單元
 
 8 CH · 共 480 分鐘
 

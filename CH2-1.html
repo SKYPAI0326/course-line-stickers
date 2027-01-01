@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -639,13 +641,13 @@ figure[data-kind="示意"] .handout-checklist .reason,figure[data-kind="互動"]
 (function(){const K='linestickers_auth',H='0d9099fca21f914a1d4ad2b6dc42dd3e26e1cc9dc10996c235a9e3d8b6e36ab2';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="index.html">AI 自製 LINE 貼圖 從 0 到上架的 1</a><span class="tag">第二章 · 2-1</span></header>
-<main data-正文="" id="main"><p data-kind="眉標">CH 2.1</p><h1>動態貼圖原理 + APNG 規格</h1><p data-kind="導言">你已經做出 8 張靜態橘貓並送審了——現在要讓它「會動」。30 分鐘，3 個帶走點：APNG 跟 GIF 差在哪、三大規格數字、哪裡該動哪裡絕對不能動。</p><p><a href="#handout-spec-dynamic">跳到課堂紙本素材（可單張列印）</a>
+<main data-正文="" id="main"><p data-kind="眉標">CH 2.1</p><h1>動態貼圖原理 + APNG 規格</h1><p data-kind="導言">你已經做出 8 張靜態橘貓並送審了——現在要讓它「會動」。30 分鐘，3 個帶走點：APNG 跟 GIF 差在哪、三大規格數字、哪裡該動哪裡絕對不能動。</p><p><a data-kind="按鈕" href="#handout-spec-dynamic">跳到課堂紙本素材（可單張列印）</a>
 </p><figure data-kind="示意"><div class="outcomes">
 <div class="outcomes-label">學習成果 · OUTCOMES</div>
 <div class="outcome-item">能說出 APNG 與 GIF 的根本差異（alpha 透明 vs 1-bit 透明），以及 LINE 為什麼只收 APNG</div>
 <div class="outcome-item">能背出 LINE 動態貼圖三大規格：≤300KB / 5–20 幀 / ≤4 秒（口訣 3-5-4）</div>
 <div class="outcome-item">能識別橘貓眨眼、揮手、跳起來三類動作各自「會動的點」與「不該動的點」</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>橘貓 8 張靜態已完成——<em>現在要讓它會動</em></h2><p data-kind="導言">為什麼這很重要</p><p data-kind="導言">你已經跑完 Part 1 的完整流程：AI 產圖、去背、調規格、送審，可能已經過審、可能被退了幾張用 R1–R5 SOP 修補過。不管哪一種，你現在手上有一套「會固定不動」的 8 張橘貓。接下來這一整個上午，我們要做一件事：讓橘貓會動。</p><p>你手機 LINE 對話框裡那些「按下會眨眼」「揮手 3 秒才停下來」「跳上跳下還轉一圈」的，叫做動態貼圖。技術上是一個叫 APNG 的檔案格式，跟你以前看過的 GIF 動圖長得很像但不一樣——LINE 只收 APNG，不收 GIF。</p><p>聽到「動畫」兩個字，你可能立刻想到迪士尼一秒 24 幀那種。忘掉它。LINE 動態貼圖最低只要 5 幀、最高也只能 20 幀、總長度不能超過 4 秒——這不是要你做動畫師，是讓「橘貓眨一下眼」「橘貓揮一下手」這種 1–2 秒的小動作能動起來。</p><section data-kind="重點"><p>📌
+</div></figure><p data-kind="眉標">(01)</p><h2>橘貓 8 張靜態已完成——<em>現在要讓它會動</em></h2><p data-kind="眉標">為什麼這很重要</p><p data-kind="導言">你已經跑完 Part 1 的完整流程：AI 產圖、去背、調規格、送審，可能已經過審、可能被退了幾張用 R1–R5 SOP 修補過。不管哪一種，你現在手上有一套「會固定不動」的 8 張橘貓。接下來這一整個上午，我們要做一件事：讓橘貓會動。</p><p>你手機 LINE 對話框裡那些「按下會眨眼」「揮手 3 秒才停下來」「跳上跳下還轉一圈」的，叫做動態貼圖。技術上是一個叫 APNG 的檔案格式，跟你以前看過的 GIF 動圖長得很像但不一樣——LINE 只收 APNG，不收 GIF。</p><p>聽到「動畫」兩個字，你可能立刻想到迪士尼一秒 24 幀那種。忘掉它。LINE 動態貼圖最低只要 5 幀、最高也只能 20 幀、總長度不能超過 4 秒——這不是要你做動畫師，是讓「橘貓眨一下眼」「橘貓揮一下手」這種 1–2 秒的小動作能動起來。</p><section data-kind="重點"><p>📌
 <strong>本單元 30 分鐘只做三件事：</strong>（1）弄懂 APNG 跟 GIF 差在哪、為什麼 LINE 一定要 APNG；（2）把三大規格數字記下來（≤300KB / 5–20 幀 / ≤4 秒）；（3）學會判斷「橘貓哪裡該動、哪裡絕對不能動」。CH2-2 才是真正動手做關鍵幀，CH2-3 是組裝成 APNG。今天先把腦袋的地圖架好。
 </p></section><p data-kind="眉標">(02)</p><h2><em>6 條核心概念</em>——CH2-2 / CH2-3 會反覆用到</h2><p>這 30 分鐘只有 6 條核心概念。每條都會在 CH2-2 / CH2-3 反覆出現，現在先記住輪廓，操作時才能快速對號入座。</p><h3>動態貼圖檔（APNG）</h3><p>Animated PNG</p><p>把多張 PNG 串起來照順序播放、播完循環的檔案格式。LINE 動態貼圖只收 APNG，不收 GIF / MP4 / WebP。</p><figure data-kind="示意"><div class="tool-list">
 <div class="tool-list-item"><span class="tool-check">✓</span><span class="tool-text">第一次出現帶過全名「Animated PNG」</span></div>

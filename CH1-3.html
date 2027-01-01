@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -713,7 +715,7 @@ figure[data-kind="示意"] .handout-examples td,figure[data-kind="互動"] .hand
 (function(){const K='linestickers_auth',H='0d9099fca21f914a1d4ad2b6dc42dd3e26e1cc9dc10996c235a9e3d8b6e36ab2';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="index.html">AI 自製 LINE 貼圖 從 0 到上架的 1</a><span class="tag">第一章 · 1-3</span></header>
-<main data-正文="" id="main"><p data-kind="眉標">(03) · CH 1.3 · 75 分鐘</p><h1>8 張表情產出實戰</h1><p data-kind="導言">這 75 分鐘最關鍵的一段。在同一個 Gemini 對話視窗內，依序產出你的角色 8 種表情，並用「角色一致性檢查清單」5 條判準逐張自查——同一隻，不是同類型。</p><figure data-kind="互動" data-value="CH1-3.html#1"><button class="print-btn" onclick="window.print()" type="button">📄 列印這頁帶走</button></figure><p><a href="#handout-emotions">📄 跳到 4 張紙本素材（可單張列印）</a>
+<main data-正文="" id="main"><p data-kind="眉標">(03) · CH 1.3 · 75 分鐘</p><h1>8 張表情產出實戰</h1><p data-kind="導言">這 75 分鐘最關鍵的一段。在同一個 Gemini 對話視窗內，依序產出你的角色 8 種表情，並用「角色一致性檢查清單」5 條判準逐張自查——同一隻，不是同類型。</p><figure data-kind="互動" data-value="CH1-3.html#1"><button class="print-btn" onclick="window.print()" type="button">📄 列印這頁帶走</button></figure><p><a data-kind="按鈕" href="#handout-emotions">📄 跳到 4 張紙本素材（可單張列印）</a>
 </p><figure data-kind="示意"><div class="outcomes">
 <div class="outcomes-label">學習成果</div>
 <div class="outcome-item">能在同一個 Gemini 對話內依序產出 8 張同角色不同表情（笑、哭、生氣、得意、求拜託、無語、晚安、嚇到）</div>
@@ -728,7 +730,7 @@ figure[data-kind="示意"] .handout-examples td,figure[data-kind="互動"] .hand
 <li>能口述這 8 張裡哪一張最跑掉、跑哪一條判準</li>
 </ol>
 <p class="today-deliverables-note">額度耗盡也沒關係：先用課堂提供的橘貓備援圖走完後面流程，課後再補自己的角色。</p>
-</div></figure><p data-kind="眉標">(01) · 開場 · 5 分鐘</p><h2>會了 3 種手法，還是跑掉——為什麼？</h2><p data-kind="導言">為什麼這很重要</p><p data-kind="導言">CH1-2 你已經學了角色一致性的 3 種手法。這 75 分鐘要解決的問題是：「手法知道，但實際操作時還是會跑掉」。原因不是技術不夠，是操作順序和節奏出了問題。</p><p>橘貓上班族今天要產一整套表情組。你打開 Gemini，輸入「畫一隻圓滾滾的橘色虎斑貓，戴白領巾，正在大笑」——第一張很可愛，你開心地按下「再畫一張，這次是哭」。Gemini 給你一張哭的橘貓，但仔細一看：耳朵變尖了、領巾不見了、配色從橘色偏向紅褐。</p><p>第三張「生氣」更慘——AI 直接畫成另一隻貓，連品種都換了。</p><blockquote><p><strong>這 75 分鐘做一件事</strong>：在同一個 Gemini 對話內，依序產出 8 張同角色不同表情，並用 5 條判準的檢查清單自查每一張。<br/><br/>
+</div></figure><p data-kind="眉標">(01) · 開場 · 5 分鐘</p><h2>會了 3 種手法，還是跑掉——為什麼？</h2><p data-kind="眉標">為什麼這很重要</p><p data-kind="導言">CH1-2 你已經學了角色一致性的 3 種手法。這 75 分鐘要解決的問題是：「手法知道，但實際操作時還是會跑掉」。原因不是技術不夠，是操作順序和節奏出了問題。</p><p>橘貓上班族今天要產一整套表情組。你打開 Gemini，輸入「畫一隻圓滾滾的橘色虎斑貓，戴白領巾，正在大笑」——第一張很可愛，你開心地按下「再畫一張，這次是哭」。Gemini 給你一張哭的橘貓，但仔細一看：耳朵變尖了、領巾不見了、配色從橘色偏向紅褐。</p><p>第三張「生氣」更慘——AI 直接畫成另一隻貓，連品種都換了。</p><blockquote><p><strong>這 75 分鐘做一件事</strong>：在同一個 Gemini 對話內，依序產出 8 張同角色不同表情，並用 5 條判準的檢查清單自查每一張。<br/><br/>
     你不是來學畫畫的。你是來學「怎麼跟 AI 講同一句話 8 次，讓它記得這是同一隻」。
   </p></blockquote><p>8 張裡如果有 5 張以上跑掉，你的角色設定卡要回 CH1-2 重寫；如果跑掉 1–2 張，你會學到怎麼用「補張」技巧救回來。</p><p data-kind="眉標">(02) · 觀念 · 10 分鐘</p><h2>5 個觀念，貫穿整堂課</h2><figure data-kind="示意"><div class="checklist-card">
 <div class="checklist-card-header">
@@ -845,7 +847,7 @@ figure[data-kind="示意"] .handout-examples td,figure[data-kind="互動"] .hand
 <div class="tool-list-item"><span class="tool-check">✓</span><span class="tool-text">不要重開對話，前面正確的張也會丟掉</span></div>
 </div>
 </div>
-</div></figure><p data-kind="眉標">(03) · 操作示範 · 25 分鐘</p><h2>橘貓 8 輪完整示範——你先看，等下再動手</h2><p data-kind="導言">為什麼要花 25 分鐘看示範</p><p data-kind="導言">CH1-2 上完之後，「腦袋知道」大概 70%；但實際自己敲時還是會卡在「第 2 輪 prompt 到底怎麼寫」「第 3 張耳朵跑掉要不要馬上補」這些細節上。先花 25 分鐘看完整流程，你會看到真正在做的人會在哪裡停下來、會怎麼判斷。看完再動手，才不會卡在第 2 輪就放棄。</p><p>我會在 Gemini 同一個對話裡，從頭到尾示範產出橘貓的 8 張表情。你先不要動手，看完整個流程再開始。</p><p>示範用角色設定卡（第 1 輪完整版 prompt）：</p><figure data-kind="示意"><div class="code-block-wrapper">
+</div></figure><p data-kind="眉標">(03) · 操作示範 · 25 分鐘</p><h2>橘貓 8 輪完整示範——你先看，等下再動手</h2><p data-kind="眉標">為什麼要花 25 分鐘看示範</p><p data-kind="導言">CH1-2 上完之後，「腦袋知道」大概 70%；但實際自己敲時還是會卡在「第 2 輪 prompt 到底怎麼寫」「第 3 張耳朵跑掉要不要馬上補」這些細節上。先花 25 分鐘看完整流程，你會看到真正在做的人會在哪裡停下來、會怎麼判斷。看完再動手，才不會卡在第 2 輪就放棄。</p><p>我會在 Gemini 同一個對話裡，從頭到尾示範產出橘貓的 8 張表情。你先不要動手，看完整個流程再開始。</p><p>示範用角色設定卡（第 1 輪完整版 prompt）：</p><figure data-kind="示意"><div class="code-block-wrapper">
 <pre class="code-block" id="prompt-full">我要做一隻虛構卡通角色，角色設定如下：
 - 種族：圓滾滾的橘色虎斑貓
 - 體型：胖胖短手短腳，圓頭圓身，頭身比 2:1（大頭小身體）
@@ -1053,8 +1055,7 @@ figure[data-kind="示意"] .handout-examples td,figure[data-kind="互動"] .hand
 <strong>檔名命名規則（直接接 CH1-4 / CH1-5 不用再改）</strong><br/>
 <code>orangecat_01.png</code> 到 <code>orangecat_08.png</code>（橘貓示例）。把「orangecat」換成你自己的角色名，用英文或拼音。CH1-4 去背、CH1-5 上架都直接沿用這個命名，不需要再改。
     
-</p></section><p data-kind="眉標">(06) · 常見錯誤 3 條</p><h2>這 3 個坑，幾乎每堂課都有人踩</h2><section data-kind="重點"><p>錯誤 01
-重開新對話畫第 5 張，AI 把橘貓變成花貓
+</p></section><p data-kind="眉標">(06) · 常見錯誤 3 條</p><h2>這 3 個坑，幾乎每堂課都有人踩</h2><section data-kind="重點"><p><strong>錯誤 01</strong></p><p>重開新對話畫第 5 張，AI 把橘貓變成花貓
 
 
 
@@ -1070,8 +1071,7 @@ Gemini 的「同一隻角色」記憶只在同一個對話視窗內生效。重�
 絕對不重開對話。喝水、上廁所都可以，但對話視窗保持開著。不小心關掉了：到 Gemini 左側對話歷史找回原本對話續寫（不要按「新對話」）。對話歷史也找不回：把前 4 張 PNG 上傳到新對話當參考圖，再請 AI 依這 4 張畫第 5 張。
 
 
-</p></section><section data-kind="重點"><p>錯誤 02
-每輪都重貼完整角色設定卡，第 5 張就額度耗盡
+</p></section><section data-kind="重點"><p><strong>錯誤 02</strong></p><p>每輪都重貼完整角色設定卡，第 5 張就額度耗盡
 
 
 
@@ -1087,8 +1087,7 @@ Gemini 免費額度按「token 量 × 圖片產出次數」計算。長 prompt +
 第 1 輪用完整版（設定卡完整 5 段 + 表情 + 動作）。第 2–8 輪用簡化版：「保持剛才那隻角色的所有設定（同隻、同風格、同比例、同視角、同色域），這次表情是 XX，動作是 YY。其他不變。」整段控制在 50 字以內，8 張總 prompt 量省約 60% 額度。
 
 
-</p></section><section data-kind="重點"><p>錯誤 03
-8 張全部產完才開始檢查，發現第 3 張就跑掉了，整套要重來
+</p></section><section data-kind="重點"><p><strong>錯誤 03</strong></p><p>8 張全部產完才開始檢查，發現第 3 張就跑掉了，整套要重來
 
 
 

@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -657,7 +659,7 @@ figure[data-kind="示意"] tr:nth-child(even) td,figure[data-kind="互動"] tr:n
 (function(){const K='linestickers_auth',H='0d9099fca21f914a1d4ad2b6dc42dd3e26e1cc9dc10996c235a9e3d8b6e36ab2';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="index.html">AI 自製 LINE 貼圖 從 0 到上架的 1</a><span class="tag">第二章 · 2-6</span></header>
-<main data-正文="" id="main"><p data-kind="眉標">(06) · CH 2.6 · 55 分鐘</p><h1>角色一致性進階——多角度 / 半身-全身 / 多角色合照</h1><p data-kind="導言">24 張都正面看鏡頭，視覺會單調。這 55 分鐘你要學的是：主動換視角，同時守住其他 4 條判準。主示範角色是粉紅水母——半透明漸變讓視角延伸比橘貓更難，學會了水母，回去套橘貓反而輕鬆。當堂硬目標 3 張，不是 5 張。</p><figure data-kind="互動" data-value="CH2-6.html#1"><button class="print-btn" onclick="window.print()" type="button">列印這頁帶走</button></figure><p><a href="#handout-section">跳到 4 張紙本素材</a>
+<main data-正文="" id="main"><p data-kind="眉標">(06) · CH 2.6 · 55 分鐘</p><h1>角色一致性進階——多角度 / 半身-全身 / 多角色合照</h1><p data-kind="導言">24 張都正面看鏡頭，視覺會單調。這 55 分鐘你要學的是：主動換視角，同時守住其他 4 條判準。主示範角色是粉紅水母——半透明漸變讓視角延伸比橘貓更難，學會了水母，回去套橘貓反而輕鬆。當堂硬目標 3 張，不是 5 張。</p><figure data-kind="互動" data-value="CH2-6.html#1"><button class="print-btn" onclick="window.print()" type="button">列印這頁帶走</button></figure><p><a data-kind="按鈕" href="#handout-section">跳到 4 張紙本素材</a>
 </p><figure data-kind="示意"><div class="outcomes">
 <div class="outcomes-label">學習成果</div>
 <div class="outcome-item">能從 4 種視角（側面 / 半身 / 全身 / 後面）中自選 2 張，讓同一角色換視角後仍通過其他 4 條判準</div>
@@ -671,7 +673,7 @@ figure[data-kind="示意"] tr:nth-child(even) td,figure[data-kind="互動"] tr:n
 <li><strong>雙角色合照</strong>（你的角色 + 1 個夥伴）</li>
 </ol>
 <p class="today-deliverables-note">加上 Part 1 的 8 張表情，今天下課套組第一波就有 11 張。剩下 2 視角課後補，13 張就到手。</p>
-</div></figure><p data-kind="眉標">(01) · 破題 · 5 分鐘</p><h2>24 張都正面看鏡頭，<em>視覺單調</em>是真問題</h2><p data-kind="導言">為什麼這很重要</p><p data-kind="導言">CH2-5 你填好了 24 張選題框架。但如果 24 張都是水母正面飄著看鏡頭，套組看起來會像「24 張同一隻水母、只是換表情」。LINE 人氣套組裡總夾幾張換視角、多角色的張數——不是炫技，是對話情境真的需要。</p><p>「我先睡了」配一個側面緩緩飄走的水母，比正面瞇眼說晚安更貼切。「我們一起加油」配大水母 + 小水母群擁抱，比兩張臉硬擠在一起更有關係感。</p><p>但你立刻會想到：在 CH1-3 你學的 5 條判準裡，<strong>第 4 條就是「同視角」</strong>。現在要主動換視角，等於故意違反第 4 條。問題不是「能不能換」，是<strong>「換的時候怎麼守住其他 4 條」</strong>。</p><blockquote><p><strong>本單元當堂硬目標：3 張，不是 5 張。</strong><br/>
+</div></figure><p data-kind="眉標">(01) · 破題 · 5 分鐘</p><h2>24 張都正面看鏡頭，<em>視覺單調</em>是真問題</h2><p data-kind="眉標">為什麼這很重要</p><p data-kind="導言">CH2-5 你填好了 24 張選題框架。但如果 24 張都是水母正面飄著看鏡頭，套組看起來會像「24 張同一隻水母、只是換表情」。LINE 人氣套組裡總夾幾張換視角、多角色的張數——不是炫技，是對話情境真的需要。</p><p>「我先睡了」配一個側面緩緩飄走的水母，比正面瞇眼說晚安更貼切。「我們一起加油」配大水母 + 小水母群擁抱，比兩張臉硬擠在一起更有關係感。</p><p>但你立刻會想到：在 CH1-3 你學的 5 條判準裡，<strong>第 4 條就是「同視角」</strong>。現在要主動換視角，等於故意違反第 4 條。問題不是「能不能換」，是<strong>「換的時候怎麼守住其他 4 條」</strong>。</p><blockquote><p><strong>本單元當堂硬目標：3 張，不是 5 張。</strong><br/>
     半身（必做）+ 自選 1 視角 + 1 張雙角色合照。剩下 2 視角當進階挑戰或課後練習。視角技巧學會比張數重要——同一套模板回家補剩下 2 視角就能到 13 張。
   </p></blockquote><p>水母比一般角色更難：粉色透明傘狀身體 + 漸變水彩風讓「後面視角的漸變方向」「半身視角的透明度梯度」很容易在 AI 重畫時跑掉。本單元有水母專屬的 prompt 模板，學會了套回你自己的角色也一樣能用。</p><p data-kind="眉標">(02) · 概念 · 8 分鐘</p><h2>5 條判準的<em>動態鎖定</em>——解鎖第 4 條，強鎖其他 4 條</h2><h3>動態鎖定框架 本單元核心概念</h3><p>CH1-3 的 5 條判準原本是「全部都鎖」。本單元做的事是<strong>主動解鎖第 4 條（視角）</strong>，但<strong>強鎖其他 4 條</strong>。換視角後還能立刻被認出是同一隻角色 = 過關。</p><figure data-kind="示意"><div class="tool-list">
 <div class="tool-list-item"><span class="tool-check">解鎖</span><span class="tool-text">第 4 條：視角（主動切換）</span></div>
@@ -692,7 +694,7 @@ figure[data-kind="示意"] tr:nth-child(even) td,figure[data-kind="互動"] tr:n
 <div class="tool-list-item"><span class="tool-check">✓</span><span class="tool-text">錨點 1（量級）：「大水母的傘比每隻小水母的整個身體還大」</span></div>
 <div class="tool-list-item"><span class="tool-check">✓</span><span class="tool-text">錨點 2（位置）：「小水母的傘頂到大水母的觸鬚中段位置」</span></div>
 <div class="tool-list-item"><span class="tool-check">✗</span><span class="tool-text">單錨點容易跑：只寫「小水母約是大水母的 1/3 大」</span></div>
-</div></figure><p>水母的辨識錨點是「粉色傘 + 漸變水彩 + 圓眼睛 + 軟身體」三組：形狀 + 色域漸變 + 特徵。後面視角只能靠「傘的形狀（半圓貝殼狀）」+「漸變方向（淺粉在頂端、深粉在傘緣）」+「觸鬚數量」三組——所以後面視角最難，能用的辨識錨點最少。每輪 prompt 都要顯式列出「保留特徵 X、Y、Z」，不要讓 AI 自己判斷。</p><p data-kind="眉標">(03) · 示範 · 17 分鐘</p><h2>水母 4 視角 + 雙角色合照——<em>5 輪 prompt 完整示範</em></h2><p data-kind="導言">示範原則</p><p data-kind="導言">我在 Gemini 同一個對話內示範水母 4 視角全部跑一輪 + 1 張雙角色合照，讓你看完整流程。你這時不要動手——等你動手時只做「自選 2 視角 + 1 合照」= 3 張。</p><p><strong>示範用基準圖</strong>：開始示範前，我會把 Part 1 CH1-3 學員產出的「粉紅水母正面笑臉」（<code>jellyfish_01-laugh.png</code>）上傳到 Gemini 對話。這張是<strong>永遠的參考錨點</strong>——後面 4 個視角 + 雙角色合照全部以這張為基準，不是「上一張」。</p><section data-kind="步驟" data-label="1"><h3>側面視角（profile）</h3><pre data-kind="複製">保持這隻角色（參考上傳的第 1 張正面笑臉粉紅水母），這次把它畫成正側面，
+</div></figure><p>水母的辨識錨點是「粉色傘 + 漸變水彩 + 圓眼睛 + 軟身體」三組：形狀 + 色域漸變 + 特徵。後面視角只能靠「傘的形狀（半圓貝殼狀）」+「漸變方向（淺粉在頂端、深粉在傘緣）」+「觸鬚數量」三組——所以後面視角最難，能用的辨識錨點最少。每輪 prompt 都要顯式列出「保留特徵 X、Y、Z」，不要讓 AI 自己判斷。</p><p data-kind="眉標">(03) · 示範 · 17 分鐘</p><h2>水母 4 視角 + 雙角色合照——<em>5 輪 prompt 完整示範</em></h2><p data-kind="眉標">示範原則</p><p data-kind="導言">我在 Gemini 同一個對話內示範水母 4 視角全部跑一輪 + 1 張雙角色合照，讓你看完整流程。你這時不要動手——等你動手時只做「自選 2 視角 + 1 合照」= 3 張。</p><p><strong>示範用基準圖</strong>：開始示範前，我會把 Part 1 CH1-3 學員產出的「粉紅水母正面笑臉」（<code>jellyfish_01-laugh.png</code>）上傳到 Gemini 對話。這張是<strong>永遠的參考錨點</strong>——後面 4 個視角 + 雙角色合照全部以這張為基準，不是「上一張」。</p><section data-kind="步驟" data-label="1"><h3>側面視角（profile）</h3><pre data-kind="複製">保持這隻角色（參考上傳的第 1 張正面笑臉粉紅水母），這次把它畫成正側面，
 朝向畫面右側。配色一樣（粉色透明傘 + 漸變水彩風，淺粉在頂端、深粉在傘緣）、
 傘的形狀一樣（半圓貝殼狀）、觸鬚數量一樣（4–6 條柔軟漸變觸鬚）、圓眼睛還在。
 表情中性（不大笑也不哭，淡淡微笑）。柔和邊緣、無粗黑線。背景純白。</pre><p><strong>水母特殊難點：</strong>側面看「漸變方向」要從淺粉（頂端）漸到深粉（傘緣），不能左右漸變。必須顯式列出配色漸變 / 傘形 / 觸鬚 / 圓眼睛 4 組水母專屬錨點。</p></section><section data-kind="步驟" data-label="2"><h3>半身視角（chest-up）——水母版 = 傘頂 + 觸鬚根部</h3><pre data-kind="複製">保持這隻角色（同第 1 張粉紅水母），這次畫成半身——只入鏡傘頂 + 觸鬚根部
@@ -776,9 +778,8 @@ figure[data-kind="示意"] tr:nth-child(even) td,figure[data-kind="互動"] tr:n
 
 <strong>夥伴選擇不知道從哪開始？</strong> 三選一：(a) 同類群（小水母群 / 兩隻貓 / 一群魚）— 最簡單，不需要學新角色特徵；(b) 朋友角色（海星 / 倉鼠 / 兔子）— 需要描述第二個角色；(c) 道具（咖啡杯 / 雨傘 / 海草）— 沒有「另一個角色的辨識壓力」，次之。第一次建議選 (a)。
     
-</p></section><p data-kind="眉標">(05) · 驗證 · 5 分鐘</p><h2>下課前確認——<em>3 張 + 11 張大集合</em></h2><p data-kind="導言">3 件事才算完成</p><p data-kind="導言">把你的 3 張新圖對照動態判準逐張自查（至少 12/15 個勾）；確認 Gemini 對話視窗從第 1 張正面笑臉到第 3 張雙角色合照都在同一個對話內；能說出自己 3 張裡哪一張最跑掉、跑在哪條判準。</p><p>把 Part 1 的 8 張表情 + 本單元 3 張（半身 + 自選視角 + 雙角色合照）排在一起，看一遍：</p><table><tbody><tr><th>視覺有無變豐富</th><td>應該明顯感覺到，8 張正面 + 3 張新視角的套組比 11 張正面有更多層次</td></tr><tr><th>看起來是同一套</th><td>同隻 / 同風格 / 同色域應該全過——3 張新圖不應該看起來像另一套</td></tr><tr><th>還缺什麼類型</th><td>對照 CH2-5 的 24 張框架，看出剩下 13 張要補哪些主題（節慶 / 戀愛 / 加分等）</td></tr><tr><th>課後練習</th><td>補完另外 2 個視角，把 11 張變 13 張，離 24 張只剩 11 張距離</td></tr></tbody></table><blockquote><p><strong>進度視覺化</strong>：Part 1 8 張表情 → + 本單元 3 張 = 11 張當堂集 → 課後補 2 視角 = 13 張 → CH2-7 多風格延伸後繼續累積 → 最終 24 張。每個里程碑都是真實完成的作品，不是規劃。
-  </p></blockquote><p data-kind="眉標">(06) · 常見錯誤</p><h2>3 個最容易卡住的地方</h2><section data-kind="重點"><p>錯誤 01
-後面視角 prompt 只寫「水母的背影」，AI 給的漸變反向、觸鬚變多
+</p></section><p data-kind="眉標">(05) · 驗證 · 5 分鐘</p><h2>下課前確認——<em>3 張 + 11 張大集合</em></h2><p data-kind="眉標">3 件事才算完成</p><p data-kind="導言">把你的 3 張新圖對照動態判準逐張自查（至少 12/15 個勾）；確認 Gemini 對話視窗從第 1 張正面笑臉到第 3 張雙角色合照都在同一個對話內；能說出自己 3 張裡哪一張最跑掉、跑在哪條判準。</p><p>把 Part 1 的 8 張表情 + 本單元 3 張（半身 + 自選視角 + 雙角色合照）排在一起，看一遍：</p><table><tbody><tr><th>視覺有無變豐富</th><td>應該明顯感覺到，8 張正面 + 3 張新視角的套組比 11 張正面有更多層次</td></tr><tr><th>看起來是同一套</th><td>同隻 / 同風格 / 同色域應該全過——3 張新圖不應該看起來像另一套</td></tr><tr><th>還缺什麼類型</th><td>對照 CH2-5 的 24 張框架，看出剩下 13 張要補哪些主題（節慶 / 戀愛 / 加分等）</td></tr><tr><th>課後練習</th><td>補完另外 2 個視角，把 11 張變 13 張，離 24 張只剩 11 張距離</td></tr></tbody></table><blockquote><p><strong>進度視覺化</strong>：Part 1 8 張表情 → + 本單元 3 張 = 11 張當堂集 → 課後補 2 視角 = 13 張 → CH2-7 多風格延伸後繼續累積 → 最終 24 張。每個里程碑都是真實完成的作品，不是規劃。
+  </p></blockquote><p data-kind="眉標">(06) · 常見錯誤</p><h2>3 個最容易卡住的地方</h2><section data-kind="重點"><p><strong>錯誤 01</strong></p><p>後面視角 prompt 只寫「水母的背影」，AI 給的漸變反向、觸鬚變多
 
 
 
@@ -794,8 +795,7 @@ figure[data-kind="示意"] tr:nth-child(even) td,figure[data-kind="互動"] tr:n
 強制列三組水母錨點：漸變方向用「物理位置」描述（從傘的頂端是淺粉、傘緣是深粉，從後面看也保持這個方向）；觸鬚數量（4–6 條）；傘形（半圓貝殼狀）。第一次跑掉是常態（成功率約 50%），補張 1 次正常。
 
 
-</p></section><section data-kind="重點"><p>錯誤 02
-雙角色合照只寫「水母 + 小水母」，小水母變得跟大水母一樣大
+</p></section><section data-kind="重點"><p><strong>錯誤 02</strong></p><p>雙角色合照只寫「水母 + 小水母」，小水母變得跟大水母一樣大
 
 
 
@@ -811,8 +811,7 @@ AI 對「角色 A + 角色 B」的預設是「兩個都同樣重要、同樣大�
 雙錨點交叉句型（量級 + 位置）同時寫：「大水母的傘比每隻小水母的整個身體還大；小水母的傘頂到大水母的觸鬚中段位置」。第一次先選體型差距明顯的組合。
 
 
-</p></section><section data-kind="重點"><p>錯誤 03
-Part 1 對話關了，新對話只寫文字描述，AI 給的是另一個版本的水母
+</p></section><section data-kind="重點"><p><strong>錯誤 03</strong></p><p>Part 1 對話關了，新對話只寫文字描述，AI 給的是另一個版本的水母
 
 
 

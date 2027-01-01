@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -645,13 +647,13 @@ figure[data-kind="示意"] .handout-example-img,figure[data-kind="互動"] .hand
 (function(){const K='linestickers_auth',H='0d9099fca21f914a1d4ad2b6dc42dd3e26e1cc9dc10996c235a9e3d8b6e36ab2';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="index.html">AI 自製 LINE 貼圖 從 0 到上架的 1</a><span class="tag">第一章 · 1-1</span></header>
-<main data-正文="" id="main"><p data-kind="眉標">CH 1.1</p><h1>開場 + LINE 貼圖規格 + 免費工具地圖</h1><p data-kind="導言">20 分鐘把兩張地圖印進腦袋——規格速查卡 + 5 個工具的角色。這 20 分鐘聽懂了，後面 220 分鐘你都會跟得上。</p><p><a href="#handout-spec">📄 跳到 4 張紙本素材（可單張列印）</a>
+<main data-正文="" id="main"><p data-kind="眉標">CH 1.1</p><h1>開場 + LINE 貼圖規格 + 免費工具地圖</h1><p data-kind="導言">20 分鐘把兩張地圖印進腦袋——規格速查卡 + 5 個工具的角色。這 20 分鐘聽懂了，後面 220 分鐘你都會跟得上。</p><p><a data-kind="按鈕" href="#handout-spec">📄 跳到 4 張紙本素材（可單張列印）</a>
 </p><figure data-kind="示意"><div class="outcomes">
 <div class="outcomes-label">學習成果 · OUTCOMES</div>
 <div class="outcome-item">能說出 LINE 靜態、動態、訊息三類貼圖的規格差異（尺寸 / 格式 / 大小上限）</div>
 <div class="outcome-item">能列出本課 5 個免費工具（Gemini / ChatGPT / Pixian.AI / Photopea / Creators Market）各自負責哪一站</div>
 <div class="outcome-item">能在 60 秒內寫下自己的角色候選人 + 工具選擇 + 一句話設定</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>橘貓站在白板前發呆——<em>這就是這堂課要解決的事</em></h2><p data-kind="導言">為什麼這很重要</p><p data-kind="導言">橘貓上班族今天上工，看著 LINE Creators Market 後台跳出一行字：「主貼圖請上傳 370×320 px、檔案大小 ≤1MB 的 PNG 檔。」它只想做貼圖，誰知道什麼是 PNG、什麼是 px、什麼是 MB。這堂課要解決的就是這件事。</p><p>這 4 個小時要搞清楚兩件事；畫圖交給 AI：</p><p><strong>第一，LINE 要你交什麼格式的東西</strong>（規格速查卡，這堂課就教完）。<strong>第二，每一關用哪個工具</strong>（5 個免費工具的地圖，這堂課就講完）。</p><p>把這兩張地圖印進腦袋，後面 5 個單元都是按地圖走。沒有這兩張地圖，後面會像橘貓一樣站在白板前發呆。</p><section data-kind="重點"><p>📌
+</div></figure><p data-kind="眉標">(01)</p><h2>橘貓站在白板前發呆——<em>這就是這堂課要解決的事</em></h2><p data-kind="眉標">為什麼這很重要</p><p data-kind="導言">橘貓上班族今天上工，看著 LINE Creators Market 後台跳出一行字：「主貼圖請上傳 370×320 px、檔案大小 ≤1MB 的 PNG 檔。」它只想做貼圖，誰知道什麼是 PNG、什麼是 px、什麼是 MB。這堂課要解決的就是這件事。</p><p>這 4 個小時要搞清楚兩件事；畫圖交給 AI：</p><p><strong>第一，LINE 要你交什麼格式的東西</strong>（規格速查卡，這堂課就教完）。<strong>第二，每一關用哪個工具</strong>（5 個免費工具的地圖，這堂課就講完）。</p><p>把這兩張地圖印進腦袋，後面 5 個單元都是按地圖走。沒有這兩張地圖，後面會像橘貓一樣站在白板前發呆。</p><section data-kind="重點"><p>📌
 <strong>為什麼這堂這麼短卻最重要：</strong>這 20 分鐘要把後面 5 個單元的「地基詞彙」一次釘穩。後面每堂課都會反覆用到主貼圖 / 主圖 / Tab 圖這三個詞，現在就要記清楚。
 </p></section><p data-kind="眉標">(02)</p><h2><em>5 個關鍵詞</em>——後面 5 堂課會反覆用</h2><p>這 5 個詞是這門課從頭到尾的共通語言，現在先記清楚，到 CH1-4 才不會在「主圖是哪一張」這種問題上卡住。</p><h3>主貼圖 套組核心</h3><p>套組裡你實際在聊天室傳出去的那 8 / 16 / 24 / 32 / 40 張。</p><figure data-kind="示意"><div class="tool-list">
 <div class="tool-list-item"><span class="tool-check">✓</span><span class="tool-text">尺寸：370×320 px</span></div>

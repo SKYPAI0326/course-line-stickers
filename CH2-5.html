@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -670,7 +672,7 @@ figure[data-kind="示意"] li::before,figure[data-kind="互動"] li::before{cont
 <li>加分 4 格的個人特色定位（別人不會做的 4 個場景）</li>
 </ol>
 <div class="today-deliverables-note">本單元只產出選題企劃表，不產實際圖。24 張完整作品集是 PRAC2 課後作業。</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>從 8 張升到 <em>24 張</em>，第一個反應是「畫什麼」</h2><p data-kind="導言">為什麼這很重要</p><p data-kind="導言">你在 Part 1 做完 8 張靜態，今天上午又做好動態 APNG 和訊息貼圖。現在我說：「LINE 套組也可以選 24 張。」你愣了 3 秒。不是技術問題——你已經能做了。卡的是<strong>選題</strong>：8 張你用直覺挑高頻表情，但 24 張光憑直覺會出現三個症狀：畫到第 12 張不知道還能畫什麼、到第 18 張開始重複前面、整套看起來「多但不豐富」。</p><p>這 45 分鐘做一件事：<strong>不從零想 24 張</strong>。我給你一個現成框架——日常 ×8、節慶 ×4、職場 ×4、戀愛 ×4、加分 ×4——你照表填，當堂填完一份 24 張選題企劃表。</p><blockquote><p><strong>當堂硬目標</strong>：前 16 格（日常 8 + 節慶 4 + 職場 4）完整一句話描述 + 後 8 格（戀愛 4 + 加分 4）方向關鍵詞。平均每格 110 秒，聽起來緊，但框架解鎖角度後你反而會停不下來。
+</div></figure><p data-kind="眉標">(01)</p><h2>從 8 張升到 <em>24 張</em>，第一個反應是「畫什麼」</h2><p data-kind="眉標">為什麼這很重要</p><p data-kind="導言">你在 Part 1 做完 8 張靜態，今天上午又做好動態 APNG 和訊息貼圖。現在我說：「LINE 套組也可以選 24 張。」你愣了 3 秒。不是技術問題——你已經能做了。卡的是<strong>選題</strong>：8 張你用直覺挑高頻表情，但 24 張光憑直覺會出現三個症狀：畫到第 12 張不知道還能畫什麼、到第 18 張開始重複前面、整套看起來「多但不豐富」。</p><p>這 45 分鐘做一件事：<strong>不從零想 24 張</strong>。我給你一個現成框架——日常 ×8、節慶 ×4、職場 ×4、戀愛 ×4、加分 ×4——你照表填，當堂填完一份 24 張選題企劃表。</p><blockquote><p><strong>當堂硬目標</strong>：前 16 格（日常 8 + 節慶 4 + 職場 4）完整一句話描述 + 後 8 格（戀愛 4 + 加分 4）方向關鍵詞。平均每格 110 秒，聽起來緊，但框架解鎖角度後你反而會停不下來。
   </p></blockquote><p>下課時你帶走的是「24 張要畫什麼」的明確答案，不是 24 張實際的圖——那是 PRAC2 課後作業。</p><p data-kind="眉標">(02)</p><h2>KEY CONCEPTS · <em>5 條</em>貫穿全單元的核心觀念</h2><h3>24 張選題框架（5 類別）</h3><p>核心模板 · 比例固定不自行修改</p><p>日常 ×8 / 節慶 ×4 / 職場 ×4 / 戀愛 ×4 / 加分 ×4 = 24 張。比例固定的目的是「強迫你想到平常不會想的場景」。自己把戀愛 4 改成日常 4 就退回到 8 張的多樣度。</p><figure data-kind="示意"><div class="tool-list">
 <div class="tool-list-item"><span class="tool-check">✓</span><span class="tool-text">比例固定，內涵彈性——戀愛 4 可改親密互動，職場 4 可改主要日常活動</span></div>
 <div class="tool-list-item"><span class="tool-check">✓</span><span class="tool-text">5 類別提供 5 個外部維度把套組撐開，而不是重複同一個維度堆量</span></div>
@@ -928,8 +930,7 @@ figure[data-kind="示意"] li::before,figure[data-kind="互動"] li::before{cont
 <li>標好 2–3 張動態 APNG 候選</li>
 <li>1 張動態 APNG 候選判準小卡（帶回家做 PRAC2 用）</li>
 <li>對「框架填表」vs「從零想 24 張」的差別有體感認識（不再覺得 24 張是天文數字）</li>
-</ul><p data-kind="眉標">(07)</p><h2>PITFALLS · <em>3 個</em>最常見的填表錯誤</h2><section data-kind="重點"><p>PITFALL 01
-自行改 5 類別比例，把不熟悉的類別換掉
+</ul><p data-kind="眉標">(07)</p><h2>PITFALLS · <em>3 個</em>最常見的填表錯誤</h2><section data-kind="重點"><p><strong>PITFALL 01</strong></p><p>自行改 5 類別比例，把不熟悉的類別換掉
 
 
 
@@ -945,8 +946,7 @@ figure[data-kind="示意"] li::before,figure[data-kind="互動"] li::before{cont
 比例固定，內涵彈性：戀愛 4 改成「親密互動」（家人 / 朋友 / 毛小孩），職場 4 改成「主要日常活動」（退休族 → 種菜 / 帶孫；學生 → 上課 / 考試）。框架不動，題目可以調整。
 
 
-</p></section><section data-kind="重點"><p>PITFALL 02
-加分 4 格寫成日常 4 張的強化版，沒有個人特色
+</p></section><section data-kind="重點"><p><strong>PITFALL 02</strong></p><p>加分 4 格寫成日常 4 張的強化版，沒有個人特色
 
 
 
@@ -962,8 +962,7 @@ figure[data-kind="示意"] li::before,figure[data-kind="互動"] li::before{cont
 三問法：(1) 職業有什麼術語只有同行懂？(2) 角色有什麼物理特性可做成動作？(3) 最近 3 個月最有感的生活場景是什麼？選 1 個方向延伸 4 格（不用 4 格各走不同方向，1 個方向有故事性）。填完後問自己：「朋友收到這套，看到這 4 張會不會秒懂我是做 X 行的？」
 
 
-</p></section><section data-kind="重點"><p>PITFALL 03
-24 格全寫情緒詞，沒有場景物件 + 動作描述，PRAC2 無法施作
+</p></section><section data-kind="重點"><p><strong>PITFALL 03</strong></p><p>24 格全寫情緒詞，沒有場景物件 + 動作描述，PRAC2 無法施作
 
 
 

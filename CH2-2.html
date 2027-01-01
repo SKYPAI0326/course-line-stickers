@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -639,7 +641,6 @@ figure[data-kind="示意"] .fill-form-preview,figure[data-kind="互動"] .fill-f
 figure[data-kind="示意"] .fill-form-preview:empty::before,figure[data-kind="互動"] .fill-form-preview:empty::before{content:"按下方按鈕後，組合好的 Prompt 會出現在這裡，並自動複製到剪貼簿";color:#586c80;font-style:italic}
 figure[data-kind="示意"] .print-btn,figure[data-kind="互動"] .print-btn{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--c-muted);background:transparent;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:5px 12px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;letter-spacing:.04em}
 figure[data-kind="示意"] .print-btn:hover,figure[data-kind="互動"] .print-btn:hover{color:var(--c-text);border-color:var(--c-text)}
-figure[data-kind="示意"] .handout-label,figure[data-kind="互動"] .handout-label{font-size:.72rem;color:var(--c-muted);letter-spacing:.12em;font-weight:500}
 figure[data-kind="示意"] .handout-title,figure[data-kind="互動"] .handout-title{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;color:var(--c-text);margin-top:4px}
 figure[data-kind="示意"] .handout-body,figure[data-kind="互動"] .handout-body{padding:20px}
 figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:var(--c-text)}
@@ -696,7 +697,7 @@ figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:var(--
 <li>1 個你自己寫過的「中間幀補張 prompt」</li>
 </ol>
 <p class="today-deliverables-note">進階挑戰：揮手 4 幀 / 跳起來 5 幀模板帶回家課後練習。CH2-3 組裝 APNG 前必須先有眨眼 5 張。</p>
-</div></figure><p data-kind="眉標">(01)</p><h2>動態貼圖的核心難題：序列一致性</h2><p data-kind="導言">為什麼這很重要</p><p data-kind="導言">Part 1 的 8 張表情是「並列」——每張獨立看、每張可各自補張。動態貼圖的關鍵幀是「序列」——相鄰兩幀要連續播放，任一幀跑掉整組動畫就抖。標準完全不同。</p><p>橘貓上班族 Part 1 你已經會產 8 張一致的表情了。今天你想讓他「眨眼」——直覺會想：「不就 2 張嗎？睜眼 + 閉眼」。錯。LINE 動態貼圖最少 5 幀，眨眼也不例外——你需要 <strong>5 幀</strong>：睜眼 → 半閉 → 全閉 → 半開 → 睜眼。少一幀都不能上架。</p><p>核心技巧：先產 <strong>f01（睜眼）和 f03（全閉）</strong>這 2 張關鍵幀，然後用「補張 prompt」請 AI 從這兩張延伸出 3 張中間幀（f02 半閉、f04 半開、f05 結尾睜眼），補滿到 5 張。</p><figure data-kind="示意"><div class="frame-strip">
+</div></figure><p data-kind="眉標">(01)</p><h2>動態貼圖的核心難題：序列一致性</h2><p data-kind="眉標">為什麼這很重要</p><p data-kind="導言">Part 1 的 8 張表情是「並列」——每張獨立看、每張可各自補張。動態貼圖的關鍵幀是「序列」——相鄰兩幀要連續播放，任一幀跑掉整組動畫就抖。標準完全不同。</p><p>橘貓上班族 Part 1 你已經會產 8 張一致的表情了。今天你想讓他「眨眼」——直覺會想：「不就 2 張嗎？睜眼 + 閉眼」。錯。LINE 動態貼圖最少 5 幀，眨眼也不例外——你需要 <strong>5 幀</strong>：睜眼 → 半閉 → 全閉 → 半開 → 睜眼。少一幀都不能上架。</p><p>核心技巧：先產 <strong>f01（睜眼）和 f03（全閉）</strong>這 2 張關鍵幀，然後用「補張 prompt」請 AI 從這兩張延伸出 3 張中間幀（f02 半閉、f04 半開、f05 結尾睜眼），補滿到 5 張。</p><figure data-kind="示意"><div class="frame-strip">
 <div class="frame-card key-frame">
 <div class="frame-num">f01</div>
 <div class="frame-label">睜眼<br/>起點關鍵幀</div>
@@ -744,7 +745,7 @@ figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:var(--
 </div>
 </div></figure><section data-kind="重點"><p>★
 <strong>當堂硬目標</strong>：完成 1 組眨眼 5 幀並過 5 條判準（合規 LINE 最少 5 幀的最小可上架單位）。揮手 4 frame / 跳起來 5 frame 為進階挑戰，prompt 模板帶回家課後練習。
-</p></section><p data-kind="眉標">(02)</p><h2>眨眼 5 幀 Prompt 模板（當堂硬目標）</h2><p data-kind="導言">示範起點</p><p data-kind="導言">今天的 Gemini 對話不從零開始——延續 CH1-3 那個「橘貓 8 張表情」的對話。那個對話裡 AI 對橘貓的 context 已很穩，比重開新對話省至少 50% 額度。CH1-3 用 ChatGPT 或對話已關掉？看下方備援 SOP。</p><section data-kind="步驟" data-label="1"><h3>產 f01（睜眼 · 起點關鍵幀）</h3><p>產出後<strong>立刻 5 條判準自查</strong>，5 條過了再繼續 f03，沒過就補張重產 f01。</p><pre data-kind="複製">延續上面對話的橘貓上班族（同隻角色、同風格、同比例、同視角、同色域）。
+</p></section><p data-kind="眉標">(02)</p><h2>眨眼 5 幀 Prompt 模板（當堂硬目標）</h2><p data-kind="眉標">示範起點</p><p data-kind="導言">今天的 Gemini 對話不從零開始——延續 CH1-3 那個「橘貓 8 張表情」的對話。那個對話裡 AI 對橘貓的 context 已很穩，比重開新對話省至少 50% 額度。CH1-3 用 ChatGPT 或對話已關掉？看下方備援 SOP。</p><section data-kind="步驟" data-label="1"><h3>產 f01（睜眼 · 起點關鍵幀）</h3><p>產出後<strong>立刻 5 條判準自查</strong>，5 條過了再繼續 f03，沒過就補張重產 f01。</p><pre data-kind="複製">延續上面對話的橘貓上班族（同隻角色、同風格、同比例、同視角、同色域）。
 這次請畫眨眼動畫的 f01：橘貓站立正面，眼睛完整睜開（圓睜的圓眼），
 表情中性，嘴巴微閉。背景純白。
 
@@ -908,7 +909,7 @@ figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:var(--
 <div class="scenario-card-val">「正向情緒高強度」代表動作。3 種裡視覺最豐富、檔案最大、APNG 壓縮挑戰最高。做完有「整套都會做」的自信。</div>
 </div>
 </div>
-</div></figure><p data-kind="眉標">(05)</p><h2>動手練習：產你自己角色的眨眼 5 幀</h2><p data-kind="導言">操作節奏</p><p data-kind="導言">0–25 分鐘：眨眼 5 張（2 關鍵幀 + 3 中間幀補張 + 自查 + 救張）。25–30 分鐘：時間夠則挑揮手 4 張，否則檢查眨眼並補弱項。</p><blockquote><p><strong>必做</strong>：每幀產出後立刻 5 條判準自查，發現跑掉立刻補張。<strong>不要 5 張連發完才檢查</strong>——f02 跑掉繼續產，後面全受污染（呼應常見錯誤 3）。</p></blockquote><h3>額度耗盡備援 SOP</h3><figure data-kind="示意"><div class="sop-block">
+</div></figure><p data-kind="眉標">(05)</p><h2>動手練習：產你自己角色的眨眼 5 幀</h2><p data-kind="眉標">操作節奏</p><p data-kind="導言">0–25 分鐘：眨眼 5 張（2 關鍵幀 + 3 中間幀補張 + 自查 + 救張）。25–30 分鐘：時間夠則挑揮手 4 張，否則檢查眨眼並補弱項。</p><blockquote><p><strong>必做</strong>：每幀產出後立刻 5 條判準自查，發現跑掉立刻補張。<strong>不要 5 張連發完才檢查</strong>——f02 跑掉繼續產，後面全受污染（呼應常見錯誤 3）。</p></blockquote><h3>額度耗盡備援 SOP</h3><figure data-kind="示意"><div class="sop-block">
 <div class="sop-header">
 <span class="sop-badge">第一層備援</span>
 <span class="sop-title">切 ChatGPT 接續</span>
@@ -948,8 +949,7 @@ figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:var(--
 <td>可能是判準放太鬆。把 f01 和 f05 並排，5 條重對一遍。5 張全 1 次過很少見，正常會補 1–2 張。</td>
 </tr>
 </tbody>
-</table><p data-kind="眉標">(06)</p><h2>3 個常見錯誤</h2><section data-kind="重點"><p>錯誤 1
-中間幀畫太多（80% 當 50%）——把「補張中間幀」誤解成「再產一張新關鍵幀」
+</table><p data-kind="眉標">(06)</p><h2>3 個常見錯誤</h2><section data-kind="重點"><p><strong>錯誤 1</strong></p><p>中間幀畫太多（80% 當 50%）——把「補張中間幀」誤解成「再產一張新關鍵幀」
 
 
 
@@ -965,8 +965,7 @@ AI 收到「半閉」這種模糊詞，偏向「更明顯的動作」（接近�
 補張 prompt 必寫量化：「眼皮從上往下蓋正好 50%，黑色瞳孔露出下半。不要畫『幾乎全閉』」。產完後並排 f01/f02/f03，確認 0% → 50% → 100% 平滑過渡。
 
 
-</p></section><section data-kind="重點"><p>錯誤 2
-眨眼中途重開新對話，f01–f03 變成 f04–f05 的不同角色
+</p></section><section data-kind="重點"><p><strong>錯誤 2</strong></p><p>眨眼中途重開新對話，f01–f03 變成 f04–f05 的不同角色
 
 
 
@@ -982,8 +981,7 @@ AI 收到「半閉」這種模糊詞，偏向「更明顯的動作」（接近�
 整個 Part 2 上半場（CH2-1 → CH2-2 → CH2-3）就用一個對話。對話不小心關掉：到 Gemini 左側對話歷史找回原對話，繼續續寫。找不回：開新對話，<strong>第一件事</strong>上傳 CH1-3 的 8 張表情圖當參考，再接續。<br/>口訣：「同隻角色 = 同個對話」。
 
 
-</p></section><section data-kind="重點"><p>錯誤 3
-眨眼 5 幀連發不檢查，f02 跑掉繼續產 f03–f05，全錯
+</p></section><section data-kind="重點"><p><strong>錯誤 3</strong></p><p>眨眼 5 幀連發不檢查，f02 跑掉繼續產 f03–f05，全錯
 
 
 
@@ -1064,7 +1062,7 @@ Gemini 同對話的 context 是累積的——前面所有圖都被 AI 當作「
 <p style="margin-top:6px">D 錯：f02 的 context 已污染，f04 補不回來。動畫不能「留跑掉的張」。</p>
 </div>
 </details>
-</div></figure><p data-kind="眉標">(08)</p><h2>講義（可印出帶走）</h2><figure data-kind="互動" data-value="CH2-2.html#4"><button class="print-btn" onclick="window.print()">列印全頁講義</button></figure><figure data-kind="示意"><div class="handout-label">講義 1 / 4</div></figure><figure data-kind="示意"><div class="handout-title">眨眼 5 幀 Prompt 模板（含補張三步走）</div></figure><figure data-kind="示意"><div class="handout-body">
+</div></figure><p data-kind="眉標">(08)</p><h2>講義（可印出帶走）</h2><figure data-kind="互動" data-value="CH2-2.html#4"><button class="print-btn" onclick="window.print()">列印全頁講義</button></figure><p data-kind="眉標">講義 1 / 4</p><figure data-kind="示意"><div class="handout-title">眨眼 5 幀 Prompt 模板（含補張三步走）</div></figure><figure data-kind="示意"><div class="handout-body">
 <p style="font-size:.88rem;color:var(--c-muted);margin-bottom:14px">把 <strong>【角色名】</strong> 換成你的角色名稱，把 <strong>【角色描述】</strong> 換成你的角色設定卡描述，再貼到 Gemini 即可。</p>
 <div class="steps-wrap">
 <div class="step-block">
@@ -1103,7 +1101,7 @@ Gemini 同對話的 context 是累積的——前面所有圖都被 AI 當作「
 </div>
 </div>
 </div>
-</div></figure><figure data-kind="示意"><div class="handout-label">講義 2 / 4</div></figure><figure data-kind="示意"><div class="handout-title">關鍵幀命名速查（與 CH2-3 APNG 組裝對接）</div></figure><figure data-kind="示意"><div class="handout-body">
+</div></figure><p data-kind="眉標">講義 2 / 4</p><figure data-kind="示意"><div class="handout-title">關鍵幀命名速查（與 CH2-3 APNG 組裝對接）</div></figure><figure data-kind="示意"><div class="handout-body">
 <p style="font-size:.88rem;color:var(--c-muted);margin-bottom:14px">把 <code style="font-size:.85em;background:var(--c-surface);padding:1px 4px">{角色名}</code> 換成你角色的英文或拼音名稱，例如橘貓叫 <code style="font-size:.85em;background:var(--c-surface);padding:1px 4px">neko</code> 則第一張是 <code style="font-size:.85em;background:var(--c-surface);padding:1px 4px">neko_anim_blink_f01.png</code>。CH2-3 直接沿用，不需要改檔名。</p>
 <table>
 <thead>
@@ -1127,7 +1125,7 @@ Gemini 同對話的 context 是累積的——前面所有圖都被 AI 當作「
 </tbody>
 </table>
 <p style="font-size:.82rem;color:var(--c-muted);margin-top:12px">建議存放路徑：<code style="font-size:.85em;background:var(--c-surface);padding:1px 4px">line-stickers/{角色名}/animation/</code></p>
-</div></figure><figure data-kind="示意"><div class="handout-label">講義 3 / 4</div></figure><figure data-kind="示意"><div class="handout-title">角色一致性 5 條判準（動畫版）</div></figure><figure data-kind="示意"><div class="handout-body">
+</div></figure><p data-kind="眉標">講義 3 / 4</p><figure data-kind="示意"><div class="handout-title">角色一致性 5 條判準（動畫版）</div></figure><figure data-kind="示意"><div class="handout-body">
 <p style="font-size:.88rem;color:var(--c-muted);margin-bottom:14px">動畫版比 Part 1 表情組嚴 3 倍——任一幀跑 1 條 = 整組要補。優先順序由高到低：</p>
 <div class="vocab-list">
 <div class="vocab-row">
@@ -1155,7 +1153,7 @@ Gemini 同對話的 context 是累積的——前面所有圖都被 AI 當作「
 <div aria-hidden="true" class="callout-icon">!</div>
 <div class="callout-body"><strong>動畫版實戰決策</strong>：第 1、4 條（同隻 / 同視角）任一不過 = 必須補張；第 2、3、5 條微跑是否放行，取決於「相鄰兩幀並排播放是否有抖動感」——肉眼有感 = 補；無感 = 放行。</div>
 </div>
-</div></figure><figure data-kind="示意"><div class="handout-label">講義 4 / 4</div></figure><figure data-kind="示意"><div class="handout-title">中間幀補張口訣 + 4 種跑法補張範本</div></figure><figure data-kind="示意"><div class="handout-body">
+</div></figure><p data-kind="眉標">講義 4 / 4</p><figure data-kind="示意"><div class="handout-title">中間幀補張口訣 + 4 種跑法補張範本</div></figure><figure data-kind="示意"><div class="handout-body">
 <div class="callout" style="margin-bottom:20px">
 <div aria-hidden="true" class="callout-icon">★</div>
 <div class="callout-body"><strong>口訣：中間幀不是模糊張，是量化張。</strong>「半閉」= 「眼皮 50%、瞳孔露下半」。「中間」= 「介於 f01 / f03 之間的某個 % 值」。讓 AI 看不懂 % 就會自由發揮。</div>

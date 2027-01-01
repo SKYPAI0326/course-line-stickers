@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -624,7 +626,7 @@ figure[data-kind="示意"] ul,figure[data-kind="互動"] ul{padding:6px 0 10px 2
 <div class="outcome-item">提交 24 張主貼圖（靜態 + 動態 + 訊息混合），含至少 5 張動態 APNG、至少 1 張訊息貼圖</div>
 <div class="outcome-item">附上架截圖（多套組則多張）+ CH2-5 完成版 24 張選題企劃表</div>
 <div class="outcome-item">CH2-8 結訓 SOP 卡填寫完成版（含 3 個月 / 6 個月 / 1 年延伸計畫）</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>4 件交付物</h2><p data-kind="導言">作業說明</p><p data-kind="導言">Part 2 的作業量比 Part 1 多，但不需要一次做完——24 張可以分批產出。先把已完成的部分準備好，確認動態和訊息貼圖各有一張合格，再逐步補齊其餘張數。</p><figure data-kind="示意"><div class="handout-checklist">
+</div></figure><p data-kind="眉標">(01)</p><h2>4 件交付物</h2><p data-kind="眉標">作業說明</p><p data-kind="導言">Part 2 的作業量比 Part 1 多，但不需要一次做完——24 張可以分批產出。先把已完成的部分準備好，確認動態和訊息貼圖各有一張合格，再逐步補齊其餘張數。</p><figure data-kind="示意"><div class="handout-checklist">
 <div class="handout-checklist-label">PRAC 2 提交清單</div>
 <div class="handout-item">
 <div class="handout-num">01</div>

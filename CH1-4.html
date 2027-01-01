@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -669,14 +671,14 @@ figure[data-kind="示意"] .handout-footer,figure[data-kind="互動"] .handout-f
 (function(){const K='linestickers_auth',H='0d9099fca21f914a1d4ad2b6dc42dd3e26e1cc9dc10996c235a9e3d8b6e36ab2';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="index.html">AI 自製 LINE 貼圖 從 0 到上架的 1</a><span class="tag">第一章 · 1-4</span></header>
-<main data-正文="" id="main"><p data-kind="眉標">CH 1.4 · 40 min</p><h1>透明背景 + 尺寸調整（規格符合）</h1><p data-kind="導言">橘貓表情 8 張做出來了，但 LINE 後台一張都不收——規格全錯。這 40 分鐘你要把「AI 看起來很美但規格全錯的圖」，全部改成「LINE 後台會收的版本」。</p><figure data-kind="互動" data-value="CH1-4.html#1"><button class="print-btn" onclick="window.print()" type="button">📄 列印這頁帶走</button></figure><p><a href="#handout-rescue">📄 跳到 4 張紙本素材（可單張列印）</a>
+<main data-正文="" id="main"><p data-kind="眉標">CH 1.4 · 40 min</p><h1>透明背景 + 尺寸調整（規格符合）</h1><p data-kind="導言">橘貓表情 8 張做出來了，但 LINE 後台一張都不收——規格全錯。這 40 分鐘你要把「AI 看起來很美但規格全錯的圖」，全部改成「LINE 後台會收的版本」。</p><figure data-kind="互動" data-value="CH1-4.html#1"><button class="print-btn" onclick="window.print()" type="button">📄 列印這頁帶走</button></figure><p><a data-kind="按鈕" href="#handout-rescue">📄 跳到 4 張紙本素材（可單張列印）</a>
 
 </p><figure data-kind="示意"><div class="outcomes">
 <div class="outcomes-label">學習成果</div>
 <div class="outcome-item">能用 Pixian 把 8 張圖去背為透明背景 PNG，邊緣無鋸齒、無殘影</div>
 <div class="outcome-item">能在 Photopea 內把單張調到 370×320 px、檔案 ≤1MB；能匯出主圖（240×240）+ Tab 圖（96×74）</div>
 <div class="outcome-item">三類檔案命名統一（{角色名}_01–08 / _main / _tab），下一單元上架時可直接拖進後台</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>90% 完工的錯覺——規格全錯</h2><p data-kind="導言">為什麼這很重要</p><p data-kind="導言">AI 產出的圖通常是 1024×1024 px、JPEG 格式、底色不透明、檔案 1.8MB。LINE 主貼圖規格：PNG 透明背景、370×320 px、≤1MB。<strong>四項全錯</strong>。這 40 分鐘最大的敵人不是技術，是時間管理——一張圖去背順利只要 30 秒，卡住的話 10 分鐘下不來。</p><p>你在上一單元產出了 8 張橘貓表情，看著螢幕覺得 90% 完工。但你開啟其中一張「橘貓得意」，發現背景是一塊淺米色帶漸變的方塊——不是透明的。接下來這 40 分鐘，你要走完三件事：去背、改尺寸、統一命名。這段比 AI 繪圖更容易卡你——很多人以為畫圖最難，其實是去背 + 規格才是真關卡。</p><p>直接告訴你結論：三層救援階梯 + 不該救的圖直接重產決策樹，照著走絕對不會超時。</p><section data-kind="重點"><p>▲
+</div></figure><p data-kind="眉標">(01)</p><h2>90% 完工的錯覺——規格全錯</h2><p data-kind="眉標">為什麼這很重要</p><p data-kind="導言">AI 產出的圖通常是 1024×1024 px、JPEG 格式、底色不透明、檔案 1.8MB。LINE 主貼圖規格：PNG 透明背景、370×320 px、≤1MB。<strong>四項全錯</strong>。這 40 分鐘最大的敵人不是技術，是時間管理——一張圖去背順利只要 30 秒，卡住的話 10 分鐘下不來。</p><p>你在上一單元產出了 8 張橘貓表情，看著螢幕覺得 90% 完工。但你開啟其中一張「橘貓得意」，發現背景是一塊淺米色帶漸變的方塊——不是透明的。接下來這 40 分鐘，你要走完三件事：去背、改尺寸、統一命名。這段比 AI 繪圖更容易卡你——很多人以為畫圖最難，其實是去背 + 規格才是真關卡。</p><p>直接告訴你結論：三層救援階梯 + 不該救的圖直接重產決策樹，照著走絕對不會超時。</p><section data-kind="重點"><p>▲
 <strong>5 分鐘還救不起來，就回上一單元重產</strong><br/>去背超過 5 分鐘還沒搞定 → 立刻關掉 Photopea，回 Gemini 重產同表情。重產一張 AI 圖只要 90 秒，你在去背卡的 10 分鐘可以重產 6 張。<strong>省時不省力</strong>這四個字記下來。
 </p></section><p data-kind="眉標">(02)</p><h2>先把 6 個關鍵詞釘死</h2><p>這單元用到的術語，後面操作會反覆引用：</p><table>
 <thead>
@@ -823,7 +825,7 @@ Tab 圖（鍵盤底部選貼圖小圖示）：
 <li><strong>失敗 C</strong>：370×320 但 JPG（沒透明背景，貼到對話框是白方塊）</li>
 </ul>
 </span></div>
-</div></figure><p data-kind="眉標">(05)</p><h2>動手做——8 分鐘完成規格化</h2><p>把你在上一單元產出的 8 張橘貓表情（或你自己的角色 8 張），全部去背為透明背景 PNG，調整為 LINE 規格。同時匯出主圖 + Tab 圖。</p><p data-kind="導言">預期成果：桌面出現一個資料夾</p><pre data-kind="複製">orangecat_part1/
+</div></figure><p data-kind="眉標">(05)</p><h2>動手做——8 分鐘完成規格化</h2><p>把你在上一單元產出的 8 張橘貓表情（或你自己的角色 8 張），全部去背為透明背景 PNG，調整為 LINE 規格。同時匯出主圖 + Tab 圖。</p><p data-kind="眉標">預期成果：桌面出現一個資料夾</p><pre data-kind="複製">orangecat_part1/
 ├── orangecat_01.png  (370×320, ≤1MB)
 ├── orangecat_02.png  (370×320, ≤1MB)
 ├── orangecat_03.png  (370×320, ≤1MB)
@@ -844,8 +846,7 @@ Tab 圖（鍵盤底部選貼圖小圖示）：
 </ul><section data-kind="重點"><p>💬
 
 <strong>卡關備案</strong>
-</p><table><tbody><tr><th>Pixian 一直轉圈不出結果</th><td>重整頁面，或換 Erase.bg</td></tr><tr><th>Pixian 跳出「monthly limit reached」</th><td>切到 Erase.bg，本課 8 張完全在 Erase.bg 也能完成</td></tr><tr><th>Photopea 卡頓到動不了</th><td>關掉所有其他分頁（特別是 Gemini / ChatGPT），重整 Photopea</td></tr><tr><th>8 張裡有 2 張怎樣都救不起來</th><td>不要繼續硬幹。回上一單元重產這 2 張同表情，再回來處理去背</td></tr><tr><th>全部做完但時間已到</th><td>主貼圖 8 張完成就先進下一單元上架，主圖 + Tab 圖邊上架邊補</td></tr></tbody></table></section><p data-kind="眉標">(06)</p><h2>常見錯誤 3 條——踩過才能理解</h2><section data-kind="重點"><p>錯誤 01
-Pixian 下載 Preview 版本，LINE 退「解析度不足」
+</p><table><tbody><tr><th>Pixian 一直轉圈不出結果</th><td>重整頁面，或換 Erase.bg</td></tr><tr><th>Pixian 跳出「monthly limit reached」</th><td>切到 Erase.bg，本課 8 張完全在 Erase.bg 也能完成</td></tr><tr><th>Photopea 卡頓到動不了</th><td>關掉所有其他分頁（特別是 Gemini / ChatGPT），重整 Photopea</td></tr><tr><th>8 張裡有 2 張怎樣都救不起來</th><td>不要繼續硬幹。回上一單元重產這 2 張同表情，再回來處理去背</td></tr><tr><th>全部做完但時間已到</th><td>主貼圖 8 張完成就先進下一單元上架，主圖 + Tab 圖邊上架邊補</td></tr></tbody></table></section><p data-kind="眉標">(06)</p><h2>常見錯誤 3 條——踩過才能理解</h2><section data-kind="重點"><p><strong>錯誤 01</strong></p><p>Pixian 下載 Preview 版本，LINE 退「解析度不足」
 
 
 
@@ -861,8 +862,7 @@ Pixian.AI 免費版預設下載是 <strong>Preview</strong>（縮水到 0.25MP�
 每次下載前確認 Output Settings「Resolution」= <strong>Full</strong> 或 <strong>Original</strong>，不是 Preview。已下載錯的：回 Pixian 重跑（同檔案重跑不耗額度）。
 
 
-</p></section><section data-kind="重點"><p>錯誤 02
-Photopea Image Size 直接改 370×320，圖被壓扁變形
+</p></section><section data-kind="重點"><p><strong>錯誤 02</strong></p><p>Photopea Image Size 直接改 370×320，圖被壓扁變形
 
 
 
@@ -878,8 +878,7 @@ Photopea Image Size 直接改 370×320，圖被壓扁變形
 分兩步：先 <strong>Canvas Size</strong> 改 370×320（保留原圖，只改畫布），再 <strong>Free Transform</strong>（Cmd+T）等比縮放對準中央。
 
 
-</p></section><section data-kind="重點"><p>錯誤 03
-檔名用中文 + 空格 + 大寫，LINE 後台上傳卡關
+</p></section><section data-kind="重點"><p><strong>錯誤 03</strong></p><p>檔名用中文 + 空格 + 大寫，LINE 後台上傳卡關
 
 
 
